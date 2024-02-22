@@ -1,0 +1,178 @@
+import { TGIdNamePair, TInvoicingItem } from "./index.ts";
+
+export type TService = {
+  id?: number;
+  name?: string;
+  cost?: number;
+  price?: number;
+  status_id?: number;
+  create_time?: string;
+  description?: string;
+  Status?: TGIdNamePair;
+};
+
+export type TInventory = {
+  id?: number;
+  name?: string;
+  cost?: number;
+  price?: number;
+  quantity?: number;
+  status_id?: number;
+  create_time?: string;
+  description?: string;
+  Status?: TGIdNamePair;
+  quantity_alert?: number;
+};
+
+export type TProjects = {
+  id?: number;
+  name?: string;
+  lenght?: string;
+  latitude?: string;
+  Status?: TGIdNamePair;
+  Province?: TGIdNamePair;
+};
+
+export type TClients = {
+  id?: number;
+  name?: string;
+  email?: string;
+  status?: string;
+  address?: string;
+  document?: string;
+  Type?: TGIdNamePair;
+  contact_name?: string;
+  phone_number?: string;
+  Status?: TGIdNamePair;
+  contact_email?: string;
+  contact_phone?: string;
+  Document_Type?: TGIdNamePair;
+};
+
+export type TSuppliers = {
+  id?: number;
+  name?: string;
+  email?: string;
+  status?: string;
+  address?: string;
+  document?: string;
+  Type?: TGIdNamePair;
+  contact_name?: string;
+  phone_number?: string;
+  Status?: TGIdNamePair;
+  contact_email?: string;
+  contact_phone?: string;
+  Document_Type?: TGIdNamePair;
+};
+
+export type TPucharshing = {
+  id?: number;
+};
+
+export type TUsers = {
+  id?: number;
+  email?: string;
+  document?: string;
+  last_name?: string;
+  first_name?: string;
+  Type?: TGIdNamePair;
+  create_time?: string;
+  Status?: TGIdNamePair;
+};
+
+export type TDetailedUser = {
+  email?: string;
+  document?: string;
+  last_name?: string;
+  Type?: TGIdNamePair;
+  first_name?: string;
+  id?: number | string;
+  create_time?: string;
+  user_picture?: string;
+  Status?: TGIdNamePair;
+  Document_Type?: TGIdNamePair;
+  Pools?: Array<{ Area: TGIdNamePair }>;
+  Routes?: Array<{ Route?: { id?: string | number } }>;
+};
+
+export type TEmployee = {
+  id?: number;
+  salary?: string;
+  document?: string;
+  last_name?: string;
+  first_name?: string;
+  Type?: TGIdNamePair;
+  birth_date?: string;
+  contract_date?: string;
+  Salary_type?: TGIdNamePair;
+  Nacionality?: TGIdNamePair;
+  Document_Type?: TGIdNamePair;
+};
+
+export type TAreas = {
+  id?: number;
+  name?: string;
+  description?: string;
+  total_users?: number;
+  total_orders?: number;
+  permissons?: Array<{ id: number }>;
+  _count?: { Users: number; Orders: number };
+};
+
+export type TInvoice = {
+  id?: number;
+  notes?: string;
+  order_id?: string;
+  create_time?: Date;
+  total_ammount?: string;
+  total_discount?: number;
+  payment_type_id?: number;
+  billing_type_id?: number;
+  Billing_type?: TGIdNamePair;
+  Payment_type?: { name?: string };
+  Employee?: { id?: number | string };
+  Invoice_Details?: Array<TInvoicingItem>;
+  Client?: { id?: number; company_name?: string; RNC?: string };
+};
+
+export type TEquipment = {
+  name?: string;
+  Year?: string;
+  brand?: string;
+  model?: string;
+  plate?: string;
+  Type?: TGIdNamePair;
+  id?: string | number;
+  description?: string;
+  chasis_number?: string;
+  hourly_consume?: string;
+  travel_consume?: string;
+  default_consume?: string;
+  Operator?: { first_name: string; last_name: string; id: number };
+};
+
+export type TPayrolls = {
+  id?: string | number;
+  create_time?: string;
+  Hours_ammount?: string;
+  Payment_type?: TGIdNamePair;
+  extra_hours_unitary?: string;
+  total_payment_ammount?: string;
+  extra_hours_percentual?: string;
+};
+
+export type TPricingsTableItem = {
+  id: string | number;
+  name: string;
+  total: number;
+  quantity: number;
+  description: string;
+  singlePrice: string;
+};
+
+export type TEquipmentType = {
+  name?: string;
+  id?: string | number;
+  description?: string;
+  _count: { Equipments?: number };
+};
