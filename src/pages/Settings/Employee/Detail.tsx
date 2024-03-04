@@ -58,7 +58,7 @@ export default function ContextDetailsPage(): ReactNode {
     resolver: zodResolver(EmployeeFormSchema),
     defaultValues: {
       id: id,
-      salary: "",
+      salary: 0,
       document: "",
       last_name: "",
       first_name: "",
@@ -135,14 +135,16 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   useEffect(() => {
+ 
     if (data && !isFetching) {
       setValue("id", id);
-      setValue("salary", data.salary ?? "");
+      setValue("salary", data.salary ? Number(data.salary) : 0);
       setValue("document", data.document ?? "");
       setValue("last_name", data.last_name ?? "");
       setValue("first_name", data.first_name ?? "");
       setValue("birth_date", data.birth_date ?? "");
       setValue("contract_date", new Date(data.contract_date ?? "").toString() ?? "");
+      setValue("salary_type", data?.Salary_type?.id ? String(data?.Salary_type?.id): "")
 
       // setValue("document_type_id");
     }

@@ -34,6 +34,11 @@ export type TProjects = {
 };
 
 export type TClients = {
+  Billing_type?: {
+    id: number
+  };
+  currency?: string
+  payment_type_id?: number;
   id?: number;
   name?: string;
   email?: string;
@@ -132,7 +137,9 @@ export type TInvoice = {
   Payment_type?: { name?: string };
   Employee?: { id?: number | string };
   Invoice_Details?: Array<TInvoicingItem>;
-  Client?: { id?: number; company_name?: string; RNC?: string };
+  Client?: { id?: number; company_name?: string; RNC?: string; name?: string };
+  Created_by?: { first_name?: string; last_name?: string; };
+
 };
 
 export type TEquipment = {

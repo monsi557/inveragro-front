@@ -238,5 +238,9 @@
      "search_employee": "Buscar Empleado",
      "eqp_equipments": "Equipos pertenecientes al tipo",
      "lenght": "Longitud",
-     "pro_name": "Nombre del Proyecto"
+     "pro_name": "Nombre del Proyecto",
+     "bill": "Factura",
+     "bill_type": "Tipo de factura",
+     "currency":"Moneda",
+     "pay_type":"tipo de pago"
 }

@@ -141,4 +141,8 @@ export type TActionCommonBillings = {
   BillingId?: string | number;
   EmployeeId?: string | number;
   content?: TPricingsTableItem[];
+  notes?: string;
+  total_discount?: number;
+  rnc?: string;
+  currency_type_id?: number
 };

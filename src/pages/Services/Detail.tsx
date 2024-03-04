@@ -31,7 +31,6 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getServiceById(id),
     queryKey: [`Action-Status-Page-${id}`],
   });
-
   // State
   const [status, setStatus] = useState(4);
   const [poolValue, setPoolValue] = useState(1);
@@ -110,6 +109,7 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("price", data.price ? data.price : 0);
       setValue("description", data.description ?? "");
       setValue("status_id", data.status_id ? data.status_id + "" : "4");
+      setValue("id", id ? id : 0)
       setValue("Pool_id", "1");
 
       setStatus(data.status_id ?? 4);

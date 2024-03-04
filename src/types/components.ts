@@ -6,6 +6,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 import type { NavigateFunction } from "react-router-dom";
 import type { TFunction } from "i18next";
 import type { IUser } from "./store.ts";
+import { InvoiceFormType } from "@/configs/Forms.ts";
 
 export interface ITranslatableComponent {
   changeLang?: Function;
@@ -159,6 +160,9 @@ export interface ITClientTableProps extends ITranslatableComponent {
 export interface CommonSideCardProps<G> extends ITranslatableComponent {
   dataCollectorFn?: Function;
   data?: G;
+  setInvoiceData: Function;
+  invoiceData: InvoiceFormType;
+  error: any
 }
 
 export type TAdminDashboardStats = {

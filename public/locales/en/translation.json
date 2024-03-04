@@ -238,5 +238,9 @@
      "search_employee": "Search Employee",
      "eqp_equipments": "Equipment Type Equipments",
      "lenght": "Length",
-     "pro_name": "Project Name"
+     "pro_name": "Project Name",
+     "bill": "Bill",
+     "bill_type": "Bill type",
+     "currency":"currency",
+     "pay_type":"Pay Type"
 }

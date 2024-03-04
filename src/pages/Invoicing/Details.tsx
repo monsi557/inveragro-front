@@ -1,24 +1,30 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
 import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
 import { Card, CardBody, CardHeader, Input } from "@nextui-org/react";
-import { type ReactNode, useState, useEffect } from "react";
-import { getUniqueInvoice } from "@/api/invoicing";
+import { type ReactNode, useState, useEffect, useRef } from "react";
+import { createInvoice, getUniqueInvoice, updateInvoice } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
-import { useAppStore } from "@/configs";
+import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 
 import type { TActionCommonBillings, TClients, TPricingsTableItem } from "@/types";
+import { toast } from "sonner";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
   const { t } = useLang();
   const user = useAppStore((s) => s.user);
-  const { id, isNew } = useActualContextID();
-
+  const { id, isNew, nav } = useActualContextID();
   // Queryed Hooks
   const { data, isFetching } = useQuery({
     queryFn: () => getUniqueInvoice(id),
     queryKey: [`Inventory-Profile-details`, id],
   });
+
+
 
   // Internal State
   const [discount, setDiscount] = useState(0);
@@ -29,20 +35,80 @@ export default function ContextDetailsPage(): ReactNode {
     ...defaultInvoiceData,
     EmployeeId: user?.id,
     BillingId: id,
+    // Billing_data: content
   });
+  const [errors, setErrors] = useState<object>([])
 
   // SUC => Single Use Consts
   const isFormal = invoiceData.billing_type_id === "1";
 
   // Functions
 
-  function legalSave() {}
+  // Ref's
+
+  // Form Hook
+
+  async function legalSave() {
+    let updatedata: InvoiceFormType = {
+      notes: "",
+      client_Id: Number(invoiceData.ClientId),
+      suppliers_Id: 1,
+      currency_rate: 0,
+      created_by_id: Number(invoiceData?.ClientId),
+      total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
+      total_discount: discount,
+      billing_type_id: Number(invoiceData?.billing_type_id),
+      payment_type_id: Number(invoiceData?.payment_type_id),
+      currency_type_id: Number(invoiceData?.currency_type_id),
+      detail_type_id: 0,
+      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc: ""
+    }
+  
+    try {
+      InvoiceFormSchema.parse(updatedata);
+      // Los datos son válidos, haz algo con ellos
+      if (isNew) {
+      toast.promise(createInvoice(updatedata), {
+        loading: t("loading"),
+        error: () => {
+          setIsLoading(() => false);
+          return t("err_cre_serv");
+        },
+        success: () => {
+          nav("/Invoicing/List", { unstable_viewTransition: true });
+          return t("dn_cre_serv");
+        },
+      });}
+      else {
+        toast.promise(updateInvoice(updatedata, data.id), {
+          loading: t("loading"),
+          error: () => {
+            setIsLoading(() => false);
+            return t("err_cre_serv");
+          },
+          success: () => {
+            nav("/Invoicing/List", { unstable_viewTransition: true });
+            return t("dn_cre_serv");
+          },
+        });
+      }
+    } catch (error) {
+      // Los datos no son válidos, actualiza los errores
+      if (error instanceof z.ZodError) {
+        console.log(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}))
+        setErrors(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}));
+      }
+    }
+
+  }
 
   function macroClick() {
+
     if (!editMode) {
       setEditMode((old) => !old);
       return;
     }
+   
   }
 
   function deleteItem(item?: TPricingsTableItem): void {
@@ -55,12 +121,18 @@ export default function ContextDetailsPage(): ReactNode {
     switch (property) {
       case "quantity":
         clone[manipulatedIdx]["quantity"] = parseInt(value);
+        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
+        break;
+      case "name":
+        clone[manipulatedIdx]["name"] = value;
         break;
       case "description":
         clone[manipulatedIdx]["description"] = value;
         break;
+
       case "singlePrice":
         clone[manipulatedIdx]["singlePrice"] = value;
+        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
         break;
       case "total":
         clone[manipulatedIdx]["total"] = parseFloat(value);
@@ -89,8 +161,24 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Effect
 
-  useEffect(() => {
+  useEffect(() => { 
     if (data && !isFetching) {
+      setDiscount(data?.total_discount ? data?.total_discount : 0)
+      setInvoiceData({ ...invoiceData, 
+        clientData: data.Client,
+        total: data.total_ammount, 
+        subTotal: data.subTotal !== undefined ? data.subtotal : 0,  
+        iTbis: data.iTbis !== undefined ? data?.iTbis: 0,
+        billing_type_id: data?.billing_type_id,
+        payment_type_id: data?.payment_type_id,
+        currency_type_id: data?.currency_type_id,
+        rnc: data?.rnc
+
+
+
+
+      })
+
     }
     setIsLoading((_) => false);
   }, [data]);
@@ -110,7 +198,7 @@ export default function ContextDetailsPage(): ReactNode {
       subTotal: commonPrice(parseFloat(subTotal + "")),
       total: commonPrice(parseFloat(preSum + ITBIS + "")),
     }));
-  }, [content, discount, invoiceData.billing_type_id]);
+  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id]);
 
   return (
     <section className="text-foreground">
@@ -130,9 +218,11 @@ export default function ContextDetailsPage(): ReactNode {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-3">
-        <ClientCard t={t} dataCollectorFn={clientDataCollector} data={invoiceData.clientData} />
+      <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2">
+        <ClientCard t={t} dataCollectorFn={clientDataCollector} data={invoiceData.clientData} invoiceData={invoiceData} setInvoiceData={setInvoiceData} errors={errors}/>
+
       </section>
+
 
       <BillingTable
         t={t}

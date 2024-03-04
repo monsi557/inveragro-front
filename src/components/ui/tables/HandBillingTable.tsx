@@ -1,5 +1,5 @@
 import { Button, Input, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
-import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo } from "react";
+import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useEffect } from "react";
 import { Plus, XCircle } from "@phosphor-icons/react";
 import { commonPrice } from "@/utils";
 
@@ -11,10 +11,13 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const columns: GTableHeader<TPricingsTableItem> = [
     { name: t("delete"), uid: "Actions", className: "text-left" },
     { name: t("quantity"), uid: "quantity" },
+    { name: t("name"), uid: "name" },
     { name: t("desc"), uid: "description" },
     { name: t("price"), uid: "singlePrice", className: "text-end" },
     { name: t("import"), uid: "total", className: "text-end" },
   ];
+
+
 
   const renderCell = useCallback(
     function (item: TPricingsTableItem, columnKey: Key, id?: string | number) {
@@ -29,10 +32,25 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
                 className="w-full"
                 variant="bordered"
                 value={item.quantity + ""}
-                onChange={({ target: { value } }) => updateItemQty(value, id, "quantity")}
+                onChange={({ target: { value } }) => {
+                  updateItemQty(value, id, "quantity")
+                }}
               />
             </div>
           );
+          case "name":
+            return (
+              <div className="text-center w-28">
+              <Input
+                min={1}
+                size="sm"
+                className="w-full"
+                variant="bordered"
+                value={item.name + ""}
+                onChange={({ target: { value } }) => updateItemQty(value, id, "name")}
+              />
+              </div>
+            );
         case "description":
           return (
             <Input

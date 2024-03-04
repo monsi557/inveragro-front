@@ -15,6 +15,7 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
+  getKeyValue
 } from "@nextui-org/react";
 
 import type { GTableHeader, TInvoice } from "@/types";
@@ -163,15 +164,26 @@ export default function ContextListPage(): ReactNode {
 
   const renderCell = useCallback((item: TInvoice, columnKey: Key) => {
     switch (columnKey) {
+      case "Employee": 
+      return <p className="text-center">{item[columnKey]?.id}</p>;
+
+      case "Client":
+      return <p className="text-center">{item[columnKey]?.name}</p>;
+
+      case "Billing_type":
+      return <p className="text-center">{item[columnKey]?.name}</p>;
+
+      case "Payment_type":
+        return <p className="text-center">{item[columnKey]?.name}</p>;
+        
       default:
         return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 
   const bottomContent = useMemo(() => {
-    const totalPages =
-      showingItems === 50 && flatData.length % 5 === 0 && flatData.length % 2 === 0 ? pages + 1 : pages;
-    return flatData.length > 0 ? (
+    const totalPages = showingItems === 50 && flatData.length % 5 === 0 && flatData.length % 2 === 0 ? pages + 1 : pages;
+    return flatData?.length > 0 ? (
       <div className="flex items-center justify-between px-2 py-2">
         <span className="inline-flex gap-2 text-default-400">
           <p className="outline-none appearance-none text-default-400">{t("swn")}</p>
@@ -209,6 +221,7 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
+   
     <Table
       isCompact
       topContent={topContent}

@@ -110,7 +110,7 @@ export const EmployeeFormSchema = Z.object({
   document: Z.string().min(1),
   nacionality_id: Z.string(),
   contract_date: Z.string(),
-  salary: Z.string().min(3),
+  salary: Z.number().min(3),
   salary_type: Z.string(),
   birth_date: Z.string(),
   status_id: Z.string(),
@@ -148,9 +148,9 @@ export const EquipmentFormSchema = Z.object({
   description: Z.string(),
   operator_id: Z.string(),
   chasis_number: Z.string(),
-  hourly_consume: Z.string(),
-  travel_consume: Z.string(),
-  default_consume: Z.string(),
+  hourly_consume: Z.number(),
+  travel_consume: Z.number(),
+  default_consume: Z.number(),
 });
 
 export type EquipmentFormType = Z.infer<typeof EquipmentFormSchema>;
@@ -163,3 +163,26 @@ export const EquipmentTypeFormSchema = Z.object({
 });
 
 export type EquipmentTypeFormType = Z.infer<typeof EquipmentTypeFormSchema>;
+
+
+
+export const InvoiceFormSchema = Z.object({
+ 
+  notes:Z.string(),
+  client_Id: Z.number(),
+  suppliers_Id: Z.number(),
+  currency_rate:Z.number(),
+  created_by_id: Z.number(),
+  total_ammount: Z.number(),
+  total_discount: Z.number(),
+  billing_type_id: Z.number(),
+  payment_type_id: Z.number(),
+  currency_type_id: Z.number(),
+  detail_type_id: Z.number(),
+  rnc:  Z.string()
+}).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
+  message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
+  path: ['rnc']
+});
+
+export type InvoiceFormType = Z.infer<typeof InvoiceFormSchema>;

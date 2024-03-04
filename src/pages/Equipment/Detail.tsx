@@ -38,9 +38,9 @@ export default function ContextDetailsPage(): ReactNode {
       description: "",
       operator_id: "",
       chasis_number: "",
-      hourly_consume: "",
-      travel_consume: "",
-      default_consume: "",
+      hourly_consume: 0,
+      travel_consume: 0,
+      default_consume: 0,
       Year: new Date().toString(),
     },
   });
@@ -100,9 +100,9 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("operator_id", data.Operator ? data.Operator.id.toString() : "");
       setValue("type_id", data.Type ? data.Type.id.toString() : "");
       setValue("Year", data.Year ? data.Year.toString() : "");
-      setValue("default_consume", data.default_consume ?? "");
-      setValue("hourly_consume", data.hourly_consume ?? "");
-      setValue("travel_consume", data.travel_consume ?? "");
+      setValue("default_consume", data.default_consume ? Number(data.default_consume): 0);
+      setValue("hourly_consume", data.hourly_consume ? Number(data.hourly_consume): 0);
+      setValue("travel_consume", data.travel_consume ? Number(data.travel_consume) : 0);
       setValue("chasis_number", data.chasis_number ?? "");
       setValue("description", data.description ?? "");
       setValue("brand", data.brand ?? "");
@@ -216,7 +216,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <Input
               size="md"
-              type="text"
+              type="number"
               radius="md"
               control={control}
               variant="bordered"
@@ -233,7 +233,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <Input
               size="md"
-              type="text"
+              type="number"
               radius="md"
               control={control}
               variant="bordered"
@@ -250,7 +250,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <Input
               size="md"
-              type="text"
+              type="number"
               radius="md"
               control={control}
               variant="bordered"
@@ -267,7 +267,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <Input
               size="md"
-              type="text"
+              type="number"
               radius="md"
               control={control}
               variant="bordered"
