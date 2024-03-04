@@ -161,8 +161,8 @@ export interface CommonSideCardProps<G> extends ITranslatableComponent {
   dataCollectorFn?: Function;
   data?: G;
   setInvoiceData: Function;
-  invoiceData: InvoiceFormType;
-  error: any
+  invoiceData: InvoiceFormType | any ;
+  errors: any
 }
 
 export type TAdminDashboardStats = {

@@ -297,7 +297,7 @@ export default function ContextDetailsPage(): ReactNode {
               defaultValue={isNew ? "" : " "}
               aria-label="travel_consume_services_form"
               errorMessage={formState.errors.operator_id?.message}
-              endContent={<SearchEmployee t={t} dataCollectorFn={dataCollectingFN} />}
+              endContent={<SearchEmployee t={t} dataCollectorFn={dataCollectingFN} setInvoiceData={()=>{}} invoiceData={[]} errors={undefined} />}
             />
 
             <Select

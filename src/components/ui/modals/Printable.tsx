@@ -1,5 +1,4 @@
 import { Printer } from "@phosphor-icons/react";
-import { useRef, type ReactNode } from "react";
 import { generateSerial } from "@/utils";
 // import { Invoice } from "@/components";
 import jsPDF from "jspdf";
@@ -27,17 +26,18 @@ import {
 } from "@nextui-org/react";
 
 import type { IBillingModalProps } from "@/types";
+import { ReactNode } from "react";
 
 export default function PritnerModal({ t, billData }: IBillingModalProps): ReactNode {
   // Hooks
   const { isOpen, onOpenChange } = useDisclosure();
 
   // Ref's
-  const printvoice = useRef<HTMLDivElement>(null);
+  //const printvoice = useRef<HTMLDivElement>(null);
 
   async function doPress() {
-    console.log(Object.keys(billData?.content[0]))
-    const element = printvoice.current;
+
+   // const element = printvoice.current;
     // console.log(element)
     // if (element) {
     //   const pdf = new jsPDF({ unit: "px" });
@@ -52,9 +52,9 @@ export default function PritnerModal({ t, billData }: IBillingModalProps): React
     
     // Or use javascript directly:
     autoTable(doc, {
-      head: [Object.keys(billData?.content[0])],
+      head: [Object.keys(billData?.content !== undefined ? billData?.content[0] : [{}])],
       body: [
-       Object.values(billData?.content[0]),
+       Object.values(billData?.content !== undefined ? billData?.content[0] : [{}]),
         // ...
       ],
     })
@@ -109,7 +109,7 @@ export default function PritnerModal({ t, billData }: IBillingModalProps): React
                   </TableHeader>
                   <TableBody items={rows}>
                     {(item) => (
-                      <TableRow key={item.key}>
+                      <TableRow key={item.id}>
                         {(columnKey) => <TableCell>{getKeyValue(item, columnKey)}</TableCell>}
                       </TableRow>
                     )}

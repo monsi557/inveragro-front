@@ -15,7 +15,6 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
-  getKeyValue
 } from "@nextui-org/react";
 
 import type { GTableHeader, TInvoice } from "@/types";

@@ -1,5 +1,5 @@
 import { Button, Input, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
-import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useEffect } from "react";
+import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo } from "react";
 import { Plus, XCircle } from "@phosphor-icons/react";
 import { commonPrice } from "@/utils";
 

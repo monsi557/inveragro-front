@@ -1,15 +1,13 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
 import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
 import { Card, CardBody, CardHeader, Input } from "@nextui-org/react";
-import { type ReactNode, useState, useEffect, useRef } from "react";
+import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, getUniqueInvoice, updateInvoice } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
 import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 
 import type { TActionCommonBillings, TClients, TPricingsTableItem } from "@/types";
 import { toast } from "sonner";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
 
@@ -219,7 +217,7 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
 
       <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2">
-        <ClientCard t={t} dataCollectorFn={clientDataCollector} data={invoiceData.clientData} invoiceData={invoiceData} setInvoiceData={setInvoiceData} errors={errors}/>
+        <ClientCard t={t} dataCollectorFn={clientDataCollector} data={invoiceData.clientData} invoiceData={invoiceData ? invoiceData: undefined} setInvoiceData={setInvoiceData} errors={errors}/>
 
       </section>
 

@@ -24,7 +24,6 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
 
   // Input manager sampled status
   const [rnc, setRnc] = useState<string>("");
-  const [invoiceRnc, setInvoiceRnc] = useState<string>("");
   const [name, setName] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
   const [direction, setDirection] = useState<string>("");
@@ -142,7 +141,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
             }}
             labelPlacement="outside"
             errorMessage={errors?.currency_type_id}
-            selectedKeys={invoiceData?.currency_type_id !== undefined || invoiceData?.currency_type_id !== null ? String(invoiceData?.currency_type_id) : "1"}
+            selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "1"}
           >
             <SelectItem key={1} value={1}>
               DOP
@@ -194,7 +193,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
 
         {Number(invoiceData?.billing_type_id) === 1 ? <div className="grid grid-cols-1" dir="ltr">
 
-            <Input value={invoiceData.rnc} onChange={(e) => {
+            <Input value={invoiceData?.rnc} onChange={(e) => {
           
               setInvoiceData({ ...invoiceData, rnc: e.target.value })
            
