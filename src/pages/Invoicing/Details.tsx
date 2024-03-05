@@ -45,7 +45,6 @@ export default function ContextDetailsPage(): ReactNode {
   // Ref's
 
   // Form Hook
-
   async function legalSave() {
     let updatedata: InvoiceFormType = {
       notes: "",
@@ -59,7 +58,9 @@ export default function ContextDetailsPage(): ReactNode {
       payment_type_id: Number(invoiceData?.payment_type_id),
       currency_type_id: Number(invoiceData?.currency_type_id),
       detail_type_id: 0,
-      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc: ""
+      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc: "",
+      invoice_items: content
+      
     }
   
     try {
@@ -113,10 +114,18 @@ export default function ContextDetailsPage(): ReactNode {
     setContent((old) => structuredClone(old)?.filter((x) => x.id !== item?.id));
   }
 
-  function updateItemQty(value: string, item: string | number, property: string): void {
+  function updateItemQty(value: any, item: any, property: string): void {
     const clone = structuredClone(content);
     const manipulatedIdx = clone.findIndex((x) => x.id === item);
     switch (property) {
+      case "item":
+       // clone[manipulatedIdx]["quantity"] = parseInt(value);
+       clone[manipulatedIdx]["name"] = value.name;
+       clone[manipulatedIdx]["itemId"] = value.id;
+        clone[manipulatedIdx]["singlePrice"] = value.price;
+         clone[manipulatedIdx]["description"] = value.description;
+        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
+        break;
       case "quantity":
         clone[manipulatedIdx]["quantity"] = parseInt(value);
         clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
@@ -139,11 +148,38 @@ export default function ContextDetailsPage(): ReactNode {
     setContent((_) => [...clone]);
   }
 
+  // function updateItemInvoice(value: string, item: string | number, property: string): void {
+  //   const clone = structuredClone(content);
+  //   const manipulatedIdx = clone.findIndex((x) => x.id === item);
+  //   switch (property) {
+  //     case "quantity":
+  //       clone[manipulatedIdx]["quantity"] = parseInt(value);
+  //       clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
+  //       break;
+  //     case "name":
+  //       clone[manipulatedIdx]["name"] = value;
+  //       break;
+  //     case "description":
+  //       clone[manipulatedIdx]["description"] = value;
+  //       break;
+
+  //     case "singlePrice":
+  //       clone[manipulatedIdx]["singlePrice"] = value;
+  //       clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
+  //       break;
+  //     case "total":
+  //       clone[manipulatedIdx]["total"] = parseFloat(value);
+  //       break;
+  //   }
+  //   setContent((_) => [...clone]);
+  // }
+
   function handleAdd() {
     setContent((old) => [
       ...old,
       {
         id: old.length + 1,
+        itemId: null,
         singlePrice: "0",
         description: "",
         quantity: 1,
@@ -158,10 +194,22 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   // Effect
-
   useEffect(() => { 
     if (data && !isFetching) {
       setDiscount(data?.total_discount ? data?.total_discount : 0)
+      const items = data.Details.map((e:any, index:number)=>{
+        return {
+          id: index + 1,
+          singlePrice:e.Product_or_Service.price,
+          description:e.Product_or_Service.description,
+          quantity: e.quantity, 
+          name: e.Product_or_Service.name,
+          itemId: e.Product_or_Service.id,
+          total: Number(e.quantity) * Number(e.Product_or_Service.price)
+
+        }
+      })       
+      setContent(items) 
       setInvoiceData({ ...invoiceData, 
         clientData: data.Client,
         total: data.total_ammount, 
@@ -228,6 +276,7 @@ export default function ContextDetailsPage(): ReactNode {
         handleAdd={handleAdd}
         handleDelete={deleteItem}
         updateItemQty={updateItemQty}
+      
       />
 
       <section className="grid grid-cols-2 mt-2" dir="rtl">

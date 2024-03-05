@@ -1,9 +1,11 @@
-import { Button, Input, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
-import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo } from "react";
+import { Button, Input, Select, SelectItem, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
+import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useState, useEffect } from "react";
 import { Plus, XCircle } from "@phosphor-icons/react";
 import { commonPrice } from "@/utils";
 
+
 import type { GTableHeader, IBillingTableProps, TPricingsTableItem } from "@/types";
+import { getServicesandProduct } from "@/api/invoicing";
 
 export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const { t, content, updateItemQty, handleDelete, handleAdd } = props;
@@ -11,16 +13,22 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const columns: GTableHeader<TPricingsTableItem> = [
     { name: t("delete"), uid: "Actions", className: "text-left" },
     { name: t("quantity"), uid: "quantity" },
-    { name: t("name"), uid: "name" },
-    { name: t("desc"), uid: "description" },
+    { name: t("name"), uid: "name", className: "w-min-{200px}" },
+    { name: t("desc"), uid: "description", className: "w-full" },
     { name: t("price"), uid: "singlePrice", className: "text-end" },
     { name: t("import"), uid: "total", className: "text-end" },
   ];
 
-
-
+  const [items, setItems] = useState([])
+  useEffect(() => {
+    getServicesandProduct().then((res: any): any => {
+      setItems(res)
+      // console.log(res)
+    })
+  }, [])
   const renderCell = useCallback(
     function (item: TPricingsTableItem, columnKey: Key, id?: string | number) {
+    console.log(item)
       switch (columnKey) {
         case "quantity":
           return (
@@ -38,34 +46,60 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
               />
             </div>
           );
-          case "name":
-            return (
-              <div className="text-center w-28">
-              <Input
+        case "name":
+          return (
+            <div className="text-center w-56">
+              {/* <Input
                 min={1}
                 size="sm"
                 className="w-full"
                 variant="bordered"
                 value={item.name + ""}
                 onChange={({ target: { value } }) => updateItemQty(value, id, "name")}
-              />
-              </div>
-            );
+              /> */}
+              <Select
+                isRequired
+                size="sm"
+                variant="bordered"
+                placeholder="Select an animal"
+                defaultSelectedKeys={["cat"]}
+                className="w-full "
+              selectedKeys={String(item.itemId)}
+                onChange={(e) => {
+                const res:any = items.filter((art:any) => art.id === Number(e.target.value))
+               
+              // setItems(newItems)
+                updateItemQty(res[0] , id, "item");
+               // updateItemQty(res[0]?.description, id, "description");
+                }}
+              >
+                {items.map((item:any) => (
+                  <SelectItem key={item.id} value={item} >
+                    {item.name} 
+                  </SelectItem>
+                ))}
+              </Select>
+
+            </div>
+          );
         case "description":
           return (
+            
             <Input
+            readOnly
               min={1}
               size="sm"
               className="w-full"
               variant="bordered"
               value={item.description + ""}
-              onChange={({ target: { value } }) => updateItemQty(value, id, "description")}
+              onChange={({ target: { value } }) => updateItemQty(value, id, "singlePrice")}
             />
           );
         case "singlePrice":
           return (
             <div className="flex content-end justify-end w-full">
               <Input
+               readOnly
                 size="sm"
                 className="w-24"
                 startContent="$"

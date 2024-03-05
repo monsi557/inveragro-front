@@ -175,6 +175,7 @@ export type TPricingsTableItem = {
   quantity: number;
   description: string;
   singlePrice: string;
+  itemId: number | null;
 };
 
 export type TEquipmentType = {

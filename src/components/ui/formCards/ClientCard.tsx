@@ -134,6 +134,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
         <CardBody className="grid grid-cols-2 gap-4">
           <Select
                   isRequired
+                  variant="bordered"
             label={t("select_currency")}
             className="max-w-xs"
             onChange={({ target: { value } }) => {
@@ -153,6 +154,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
           </Select>
           <Select
                 isRequired
+                variant="bordered"
             label={t("pay_type")}
             className="max-w-xs"
             onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
@@ -170,6 +172,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
           </Select>
           <Select
              isRequired
+             variant="bordered"
             label={t("bill_type")}
             className="max-w-xs"
             onChange={({ target: { value } }) => {
@@ -183,10 +186,10 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
             selectedKeys={invoiceData?.billing_type_id !== undefined || invoiceData?.billing_type_id !== null ? String(invoiceData?.billing_type_id) : "1"}
           >
             <SelectItem key={1} value={1}>
-            {t("Proforma")}
+            {t("Informal")}
             </SelectItem>
             <SelectItem key={2} value={2}>
-            {t("Informal")}
+            {t("Formal")}
             </SelectItem>
 
           </Select>

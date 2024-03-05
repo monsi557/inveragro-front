@@ -12,6 +12,15 @@ export async function getAllInvoice(csr?: number, query?: string): TIncType<IGPA
   return response;
 }
 
+export async function getServicesandProduct() {
+  const [response, error] = await appFetch<IGPAP<TInvoice>>({
+    httpMethod: "GET",
+    uri: `Selectors/Inventory`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 export async function getUniqueInvoice(id?: string): TIncType<any> {
   if (id === "new") return {};
   const [response, error] = await appFetch<any>({

@@ -155,9 +155,14 @@ export default function ContextListPage(): ReactNode {
       </section>
     );
   }, [isFetching, filterValue, changeLang]);
-
+  
   const renderCell = useCallback((item: TProjects, columnKey: Key) => {
     switch (columnKey) {
+      case "Status":
+        return  <p className="text-center">{item?.Status?.name}</p>
+    case "Province":
+      return <p className="text-center">{item?.Province?.name}</p>
+      
       default:
         return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
@@ -202,7 +207,7 @@ export default function ContextListPage(): ReactNode {
       <p className="text-sm">{t("sw_nf")}</p>
     );
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
-
+ // console.log(items)
   return (
     <Table
       isCompact

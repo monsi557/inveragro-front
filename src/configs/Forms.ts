@@ -120,6 +120,13 @@ export type EmployeeFormType = Z.infer<typeof EmployeeFormSchema>;
 
 export const ProjectFormSchema = Z.object({
   id: Z.any(),
+  status_id: Z.number(),
+  name: Z.string(),
+  description: Z.string(),
+  lenght: Z.string(),
+  latitude: Z.string(),
+  province_id: Z.number(),
+  responsible_id: Z.number()
 });
 
 export type ProjectFormType = Z.infer<typeof ProjectFormSchema>;
@@ -179,7 +186,8 @@ export const InvoiceFormSchema = Z.object({
   payment_type_id: Z.number(),
   currency_type_id: Z.number(),
   detail_type_id: Z.number(),
-  rnc:  Z.string()
+  rnc:  Z.string(),
+  invoice_items: Z.any()
 }).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
   message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
   path: ['rnc']

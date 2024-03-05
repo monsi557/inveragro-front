@@ -21,7 +21,7 @@ import {
   TableCell,
   getKeyValue,
   Card,
-  CardHeader,
+  //CardHeader,
   CardBody,
 } from "@nextui-org/react";
 
@@ -51,13 +51,26 @@ export default function PritnerModal({ t, billData }: IBillingModalProps): React
     //autoTable(doc, { html: '#my-table' })
     
     // Or use javascript directly:
+    
+    const it = billData?.content !== undefined ? billData?.content.map((e)=> {
+      return Object.values(e)
+    }) : []
+    doc.text("microG", 100, 10)
     autoTable(doc, {
       head: [Object.keys(billData?.content !== undefined ? billData?.content[0] : [{}])],
-      body: [
-       Object.values(billData?.content !== undefined ? billData?.content[0] : [{}]),
-        // ...
-      ],
+      body: it
     })
+    doc.text("Descuentos:", 15, 240)
+    doc.text(billData?.total_discount !== undefined ? String(billData?.total_discount): "0", 80, 240)
+
+    doc.text("ITbis:", 15, 250)
+    doc.text(String(billData?.iTbis), 80, 250)
+    
+    doc.text("Subtotal:", 15, 260)
+    doc.text(String(billData?.subTotal), 80, 260)
+
+    doc.text("Total:", 15, 270)
+    doc.text(String(billData?.total), 80, 270)
     
     doc.save('table.pdf')
   }
@@ -116,11 +129,17 @@ export default function PritnerModal({ t, billData }: IBillingModalProps): React
                   </TableBody>
                 </Table>
                 <Card>
-                  <CardHeader>
-                    Costos
-                  </CardHeader>
+                  {/* <CardHeader>
+                   
+                  </CardHeader> */}
                   <CardBody>
-                    subtotal
+                     Descuento: {billData?.total_discount ?? 0}
+                    <br/>
+                    Subtotal: {billData?.subTotal ?? 0}
+                    <br/>
+                    ITbis: {billData?.iTbis ?? 0}
+                    <br/>
+                    Total: {billData?.total} 
                   </CardBody>
                 </Card>
               </ModalBody>
