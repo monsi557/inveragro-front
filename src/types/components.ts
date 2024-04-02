@@ -163,6 +163,10 @@ export interface CommonSideCardProps<G> extends ITranslatableComponent {
   setInvoiceData: Function;
   invoiceData: InvoiceFormType | any ;
   errors: any
+  columns?:Array<any>
+  rows?:Array<any>
+  setIndirectCosts?:any;
+  indirectCosts?:any
 }
 
 export type TAdminDashboardStats = {

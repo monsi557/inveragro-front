@@ -14,11 +14,18 @@ import {
   CardHeader,
   Select,
   SelectItem,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableColumn,
+  TableCell,
+  getKeyValue,
 } from "@nextui-org/react";
 
 import type { CommonSideCardProps, TClients } from "@/types";
 
-export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceData, invoiceData, errors }: CommonSideCardProps<TClients>): ReactElement {
+export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceData, invoiceData, errors, indirectCosts, setIndirectCosts }: CommonSideCardProps<TClients>): ReactElement {
   // Hooks
   const { isOpen, onOpenChange } = useDisclosure();
 
@@ -28,7 +35,19 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
   const [phone, setPhone] = useState<string>("");
   const [direction, setDirection] = useState<string>("");
   const [document_type_id, setDocument_type_id] = useState<string>("");
+  
 
+  const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
+    // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
+    const nuevosCostosIndirectos = {
+      ...indirectCosts,
+      [propiedad]: { cant: cantidad, price: precio , total: precio * cantidad}
+    };
+
+    // Actualizar el estado de los costos indirectos con el nuevo objeto creado
+    setIndirectCosts(nuevosCostosIndirectos);
+   
+  };
 
   // Functions
   function rowHandleClick(incData?: TClients) {
@@ -48,161 +67,295 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
       setDirection(() => data.address ?? "");
       setPhone(() => data.phone_number ?? "");
       setDocument_type_id(() => (data && data.Document_Type ? data.Document_Type.id + "" : ""));
+     
     }
-
+    setInvoiceData((old: any)=>({...old, indirectCosts }))
   }, [data, setInvoiceData]);
+
+  const rows = [
+    {
+      key: "technical_direction",
+      name: "Dirección Técnica",
+      cant: 0,
+      price: 0,
+      unit: "P.A",
+
+    },
+    {
+      key: "administrative_expenses",
+      name: "Gastos Administrativos",
+      cant: 0,
+      price: 0,
+      unit: "P.A"
+
+    },
+    {
+      key: "transport",
+      name: "Transporte",
+      cant: 0,
+      price: 0,
+      unit: "P.A"
+
+    },
+    {
+      key: "social_security",
+      name: "Seguro Social",
+      cant: 0,
+      price: 0,
+      unit: "P.A"
+    },
+    {
+      key: "reimbursable_insurance",
+      name: "Seguros Reembolsable",
+      cant: 0,
+      price: 0,
+      unit: "P.A"
+    },
+    {
+      key: "tax",
+      name: "Impuesto de ley 686",
+      cant: 0,
+      price: 0,
+      unit: "P.A"
+    },
+  ];
+
+  const columns = [
+    {
+      key: "name",
+      label: t("Costos Indirectos"),
+    },
+    {
+      key: "cant",
+      label: "Cant.",
+    },
+    {
+      key: "unit",
+      label: "Unidad",
+    },
+    {
+      key: "price",
+      label: "Costo",
+    },
+    {
+      key: "total",
+      label: "Total",
+    },
+  ];
 
   return (
     <>
-      <Card isBlurred className="border border-foreground">
-        <CardBody className="grid grid-cols-1">
-          <div className="flex justify-between">
-            <p className="text-xl font-medium leading-tight">{t("clie_data")}</p>
-            <Button isIconOnly variant="bordered" onPress={onOpenChange}>
-              <MagnifyingGlass size={20} />
-            </Button>
-          </div>
-          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-            <Input
-              readOnly
-              value={name}
-              label={t("name")}
-              variant="bordered"
-              onChange={() => { }}
-              labelPlacement="outside"
-              onValueChange={() => { }}
-            />
-            <Input
-              readOnly
-              value={rnc}
-              variant="bordered"
-              onChange={() => { }}
-              label={t("client_doc")}
-              labelPlacement="outside"
-              onValueChange={() => { }}
-              endContent={
-                <>
-                  <label className="sr-only" htmlFor="doc_id_type">
-                    Document Id Type
-                  </label>
-                  <select
-                    disabled
-                    id="doc_id_type"
-                    value={document_type_id}
-                    onChange={({ target: { value } }) => setDocument_type_id(value)}
-                    className="border-0 rounded-md outline-none bg-background text-small"
-                  >
-                    <option key={1} value={1}>
-                      CED
-                    </option>
-                    <option key={2} value={2}>
-                      PASS
-                    </option>
-                    <option key={3} value={3}>
-                      RNC
-                    </option>
-                  </select>
-                </>
-              }
-            />
+      <div className="grid md:grid-cols-2 grid-cols-1 gap-4 mb-4">
 
-            <Input
-              readOnly
-              value={phone}
-              variant="bordered"
-              onChange={() => { }}
-              labelPlacement="outside"
-              onValueChange={() => { }}
-              label={t("phone_number")}
-            />
-            <Input
-              readOnly
-              value={direction}
-              variant="bordered"
-              onChange={() => { }}
-              labelPlacement="outside"
-              onValueChange={() => { }}
-              label={t("comp_address")}
-            />
-          </div>
-        </CardBody>
-      </Card>
-      <Card className=" border border-foreground" isBlurred>
-        <CardHeader className="flex justify-between px-4">
-          <h4 className="text-xl font-medium leading-tight">{t("bill")}</h4>
-        </CardHeader>
-        <CardBody className="grid grid-cols-2 gap-4">
-          <Select
-                  isRequired
-                  variant="bordered"
-            label={t("select_currency")}
-            className="max-w-xs"
-            onChange={({ target: { value } }) => {
-              setInvoiceData({ ...invoiceData, currency_type_id: value !== undefined ? value : 1 })
-            }}
-            labelPlacement="outside"
-            errorMessage={errors?.currency_type_id}
-            selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "1"}
-          >
-            <SelectItem key={1} value={1}>
-              DOP
-            </SelectItem>
-            <SelectItem key={2} value={2}>
-              US
-            </SelectItem>
-
-          </Select>
-          <Select
-                isRequired
+        <Card isBlurred >
+          <CardBody className="grid grid-cols-1">
+            <div className="flex justify-between">
+              <p className="text-xl font-medium leading-tight">{t("clie_data")}</p>
+              <Button isIconOnly variant="bordered" onPress={onOpenChange}>
+                <MagnifyingGlass size={20} />
+              </Button>
+            </div>
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+              <Input
+                readOnly
+                value={name}
+                label={t("name")}
                 variant="bordered"
-            label={t("pay_type")}
-            className="max-w-xs"
-            onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
-            labelPlacement="outside"
-            errorMessage={errors?.payment_type_id}
-            selectedKeys={invoiceData?.payment_type_id !== undefined || invoiceData?.payment_type_id !== null ? String(invoiceData?.payment_type_id) : "1"}
-          > 
-            <SelectItem key={1} value={1}>
-              EFECTIVO
-            </SelectItem>
-            <SelectItem key={2} value={2}>
-              TARJETA
-            </SelectItem>
+                onChange={() => { }}
+                labelPlacement="outside"
+                onValueChange={() => { }}
+              />
+              <Input
+                readOnly
+                value={rnc}
+                variant="bordered"
+                onChange={() => { }}
+                label={t("client_doc")}
+                labelPlacement="outside"
+                onValueChange={() => { }}
+                endContent={
+                  <>
+                    <label className="sr-only" htmlFor="doc_id_type">
+                      Document Id Type
+                    </label>
+                    <select
+                      disabled
+                      id="doc_id_type"
+                      value={document_type_id}
+                      onChange={({ target: { value } }) => setDocument_type_id(value)}
+                      className="border-0 rounded-md outline-none bg-background text-small"
+                    >
+                      <option key={1} value={1}>
+                        CED
+                      </option>
+                      <option key={2} value={2}>
+                        PASS
+                      </option>
+                      <option key={3} value={3}>
+                        RNC
+                      </option>
+                    </select>
+                  </>
+                }
+              />
 
-          </Select>
-          <Select
-             isRequired
-             variant="bordered"
-            label={t("bill_type")}
-            className="max-w-xs"
-            onChange={({ target: { value } }) => {
-              setInvoiceData({ ...invoiceData, billing_type_id: value !== undefined ? value : 1 })  
-              // if(Number(invoiceData?.billing_type_id) === 2){
-              //     setInvoiceData({ ...invoiceData, rnc: ""})
-              // }
-            }}
-            labelPlacement="outside"
-            errorMessage={errors?.billing_type_id}
-            selectedKeys={invoiceData?.billing_type_id !== undefined || invoiceData?.billing_type_id !== null ? String(invoiceData?.billing_type_id) : "1"}
-          >
-            <SelectItem key={1} value={1}>
-            {t("Informal")}
-            </SelectItem>
-            <SelectItem key={2} value={2}>
-            {t("Formal")}
-            </SelectItem>
+              <Input
+                readOnly
+                value={phone}
+                variant="bordered"
+                onChange={() => { }}
+                labelPlacement="outside"
+                onValueChange={() => { }}
+                label={t("phone_number")}
+              />
+              <Input
+                readOnly
+                value={direction}
+                variant="bordered"
+                onChange={() => { }}
+                labelPlacement="outside"
+                onValueChange={() => { }}
+                label={t("comp_address")}
+              />
+            </div>
+          </CardBody>
+        </Card>
+        <Card isBlurred>
+          <CardHeader className="flex justify-between px-4">
+            <h4 className="text-xl font-medium leading-tight">{t("bill")}</h4>
+          </CardHeader>
+          <CardBody className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Select
+              isRequired
+              variant="bordered"
+              label={t("select_currency")}
+              onChange={({ target: { value } }) => {
+                setInvoiceData({ ...invoiceData, currency_type_id: value !== undefined ? value : 1 })
+              }}
+              labelPlacement="outside"
+              errorMessage={errors?.currency_type_id}
+              selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "1"}
+            >
+              <SelectItem key={1} value={1}>
+                DOP
+              </SelectItem>
+              <SelectItem key={2} value={2}>
+                US
+              </SelectItem>
 
-          </Select>
+            </Select>
+            <Select
+              isRequired
+              variant="bordered"
+              label={t("pay_type")}
 
-        {Number(invoiceData?.billing_type_id) === 1 ? <div className="grid grid-cols-1" dir="ltr">
+              onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
+              labelPlacement="outside"
+              errorMessage={errors?.payment_type_id}
+              selectedKeys={invoiceData?.payment_type_id !== undefined || invoiceData?.payment_type_id !== null ? String(invoiceData?.payment_type_id) : "1"}
+            >
+              <SelectItem key={1} value={1}>
+                EFECTIVO
+              </SelectItem>
+              <SelectItem key={2} value={2}>
+                TARJETA
+              </SelectItem>
 
-            <Input value={invoiceData?.rnc} onChange={(e) => {
-          
-              setInvoiceData({ ...invoiceData, rnc: e.target.value })
-           
-            }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
-          </div>: ""}
-        </CardBody>
+            </Select>
+            <Select
+              isRequired
+              variant="bordered"
+              label={t("bill_type")}
+              onChange={({ target: { value } }) => {
+                setInvoiceData({ ...invoiceData, billing_type_id: value !== undefined ? value : 1 })
+                // if(Number(invoiceData?.billing_type_id) === 2){
+                //     setInvoiceData({ ...invoiceData, rnc: ""})
+                // }
+              }}
+              labelPlacement="outside"
+              errorMessage={errors?.billing_type_id}
+              selectedKeys={invoiceData?.billing_type_id !== undefined || invoiceData?.billing_type_id !== null ? String(invoiceData?.billing_type_id) : "1"}
+            >
+              <SelectItem key={1} value={1}>
+                {t("Informal")}
+              </SelectItem>
+              <SelectItem key={2} value={2}>
+                {t("Formal")}
+              </SelectItem>
+
+            </Select>
+
+            {Number(invoiceData?.billing_type_id) === 1 ? <div className="grid grid-cols-1" dir="ltr">
+
+              <Input value={invoiceData?.rnc} onChange={(e) => {
+
+                setInvoiceData({ ...invoiceData, rnc: e.target.value })
+
+              }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
+            </div> : ""}
+          </CardBody>
+
+        </Card>
+      </div>
+
+      <Card >
+        <Table aria-label="Example table with dynamic content">
+          <TableHeader columns={columns}>
+            {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
+          </TableHeader>
+          <TableBody items={rows}>
+            {(item) => (
+              <TableRow key={item.key}>
+                {(columnKey) => {
+                  if (columnKey === "total") {
+                    return (
+                      <TableCell>{indirectCosts[item.key].total}</TableCell>
+                    )
+                  }
+                  else if (columnKey === "cant") {
+                    return (
+                      <TableCell>
+                        <Input
+                          size="sm"
+                          type="number"
+                          placeholder="0"
+                          variant="bordered"
+                          value={indirectCosts[item.key].cant.toString()} // Mostrar la cantidad actual de technical_direction
+                          onChange={({ target: { value } }) => {
+                            const nuevaCantidad = value; // Convertir el valor a un número entero
+                            actualizarCostosIndirectos(item.key, nuevaCantidad, indirectCosts[item.key].price);
+                          }}
+                        /></TableCell>
+                    )
+                  }
+                  else if (columnKey === "price") {
+                    return (
+                      <TableCell>
+                        <Input
+                          type="number"
+                          placeholder="0.00"
+                          size="sm"
+                          variant="bordered"
+                          value={indirectCosts[item.key].price.toString()} // Mostrar el precio actual de technical_direction
+                          onChange={({ target: { value } }) => {
+                          
+                            const nuevoPrecio = value; // Convertir el valor a un número entero
+                            actualizarCostosIndirectos(item.key, indirectCosts[item.key].cant, nuevoPrecio);
+                          }}
+                        /></TableCell>
+                    )
+                  }
+                  else {
+                    return (
+                      <TableCell>{getKeyValue(item, columnKey)}</TableCell>
+                    )
+                  }
+                }
+                }
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
       </Card>
 
       <Modal

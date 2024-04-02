@@ -15,6 +15,8 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
+  Tabs,
+  Tab,
 } from "@nextui-org/react";
 
 import type { GTableHeader, TInvoice } from "@/types";
@@ -220,7 +222,8 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-   
+    <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
+    <Tab key="DOP" title={t("DOP")}>
     <Table
       isCompact
       topContent={topContent}
@@ -238,11 +241,39 @@ export default function ContextListPage(): ReactNode {
           </TableColumn>
         )}
       </TableHeader>
-      <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+      <TableBody items={items.filter((item)=> item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
         {(item) => (
           <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
         )}
       </TableBody>
     </Table>
+    </Tab>
+    <Tab key="USD" title={t("USD")}>
+    <Table
+      isCompact
+      topContent={topContent}
+      topContentPlacement="outside"
+      bottomContent={bottomContent}
+      onRowAction={rowClickHandler}
+      bottomContentPlacement="outside"
+      aria-label="Invoice's Maintenance Table"
+      classNames={{ wrapper: "max-h-[382px]" }}
+    >
+      <TableHeader columns={columns}>
+        {(column) => (
+          <TableColumn key={column.uid} className={column.className}>
+            {column.name}
+          </TableColumn>
+        )}
+      </TableHeader>
+      <TableBody items={items.filter((item)=> item?.currency_type_id === 2)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+        {(item) => (
+          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+        )}
+      </TableBody>
+    </Table>
+    </Tab>
+  </Tabs>
+    
   );
 }

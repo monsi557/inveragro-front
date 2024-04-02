@@ -162,7 +162,7 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
 
       <section className="mt-2 mb-4">
-        <Card isBlurred className="border border-foreground">
+        <Card isBlurred className="">
           <CardBody className="grid grid-cols-1">
             <div className="flex justify-between w-full gap-4">
               <p className="mb-2 text-xl">{t("emp_data")}</p>

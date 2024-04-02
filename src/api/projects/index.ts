@@ -27,8 +27,10 @@ export async function updateProject(data?: ProjectFormType): TIncType<TSMR> {
   const [response, error] = await appFetch<any>({
     httpMethod: "PATCH",
     uri: `Projects/Update/${data?.id}`,
+    body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
+ 
   if (error) throw new Error(error.message);
   return response;
 }

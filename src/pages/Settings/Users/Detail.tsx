@@ -176,7 +176,7 @@ export default function ContextDetailsPage(): ReactNode {
 
       {/* Single Data */}
       <section className="mt-2 mb-4">
-        <Card isBlurred className="border border-foreground">
+        <Card isBlurred className="">
           <CardBody className="grid grid-cols-1">
             <p>{t("user_data")}</p>
             <form
@@ -358,7 +358,7 @@ export default function ContextDetailsPage(): ReactNode {
 
       {/* Permissons && Areas */}
       <section className="mt-2 mb-4">
-        <Card isBlurred className="border border-foreground">
+        <Card isBlurred className="">
           <CardBody className="grid grid-cols-1">
             <div className="flex justify-between">
               <p>{t("user_routes_n_areas")}</p>
@@ -394,7 +394,7 @@ export default function ContextDetailsPage(): ReactNode {
                 ))}
               </Accordion>
               {/* Areas */}
-              <Card isBlurred className="mt-4 border border-foreground">
+              <Card isBlurred className="mt-4 ">
                 <div className="w-full my-2">
                   <ScrollShadow hideScrollBar className="w-full flex py-0.5 px-2 gap-1 h-[270px]">
                     <Listbox

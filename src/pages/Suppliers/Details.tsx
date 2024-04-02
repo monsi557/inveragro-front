@@ -122,7 +122,7 @@ export default function ContextDetailsPage(): ReactNode {
         <IsEditButton t={t} is={editMode} pressAction={editMode ? legalSave : macroClick} />
       </section>
 
-      <Card isBlurred className="border border-foreground">
+      <Card isBlurred className="">
         <CardBody>
           <div className="flex justify-between w-full gap-4">
             <p className="mb-2 text-xl">{t("supl_data")}</p>

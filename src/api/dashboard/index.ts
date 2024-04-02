@@ -14,7 +14,7 @@ export async function getDashboardStadistics(time?: string): TIncType<TAdminDash
 export async function getDOPInvoices(csr?: number): TIncType<IGPAP<TInvoice>> {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",
-    uri: `Dashboard/GetInvoicesUS?currPage=${csr}`,
+    uri: `Dashboard/GetInvoicesDOP?currPage=${csr}`,
   });
   if (error) throw new Error(error.message);
   return response;

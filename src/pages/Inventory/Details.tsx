@@ -118,7 +118,7 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
       {/* Single Data */}
       <section className="mt-2 mb-4">
-        <Card isBlurred className="border border-foreground">
+        <Card isBlurred className="">
           <CardBody className="grid grid-cols-1">
             <p>{t("inve_data")}</p>
             <form

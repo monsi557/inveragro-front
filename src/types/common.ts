@@ -145,5 +145,6 @@ export type TActionCommonBillings = {
   total_discount?: number;
   rnc?: string;
   currency_type_id?: number
+  indirectCosts?:any
   
 };

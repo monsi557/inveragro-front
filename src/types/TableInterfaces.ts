@@ -102,7 +102,7 @@ export type TDetailedUser = {
 
 export type TEmployee = {
   id?: number;
-  salary?: string;
+  salary?: string | number;
   document?: string;
   last_name?: string;
   first_name?: string;
@@ -112,6 +112,7 @@ export type TEmployee = {
   Salary_type?: TGIdNamePair;
   Nacionality?: TGIdNamePair;
   Document_Type?: TGIdNamePair;
+  phone_number?:string;
 };
 
 export type TAreas = {
@@ -139,6 +140,7 @@ export type TInvoice = {
   Invoice_Details?: Array<TInvoicingItem>;
   Client?: { id?: number; company_name?: string; RNC?: string; name?: string };
   Created_by?: { first_name?: string; last_name?: string; };
+  currency_type_id?: number;
 
 };
 
@@ -166,6 +168,8 @@ export type TPayrolls = {
   extra_hours_unitary?: string;
   total_payment_ammount?: string;
   extra_hours_percentual?: string;
+  Employee?: TEmployee;
+  Document?:TEmployee;
 };
 
 export type TPricingsTableItem = {

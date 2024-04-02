@@ -1,6 +1,6 @@
 import { getDashboardStadistics } from "@/api/dashboard";
 import { ArrowsClockwise } from "@phosphor-icons/react";
-import { ChartAreaCard, StatsCard } from "@/components";
+import {  StatsCard } from "@/components";
 import { Button, Tab, Tabs } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
@@ -76,12 +76,7 @@ export default function HomePage(): ReactNode {
           ammount={commonPrice(data?.totalDOPAmmount?._sum.total_ammount ?? "")}
         />
       </section>
-      <section className="grid grid-cols-1 gap-4 pt-4 pb-2 md:grid-cols-4">
-        <ChartAreaCard />
-        <ChartAreaCard />
-        <ChartAreaCard />
-        <ChartAreaCard />
-      </section>
+    
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("dop")}>
           <AdminDOPSTable t={t} />

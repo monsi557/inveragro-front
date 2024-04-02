@@ -38,7 +38,25 @@ export default function ContextListPage(): ReactNode {
   });
 
   // Constants
-  const columns: GTableHeader<TPayrolls> = [{ name: t("payroll_id"), uid: "id", className: "" }];
+  const columns: GTableHeader<TPayrolls> = [
+    { name: t("payroll_id"), uid: "id", className: "" },
+    {
+      name: t("Employee"),
+      uid: "Employee"
+    },
+    {
+      name: t("document"),
+      uid: "Document"
+    },
+    {
+      name: t("total_payment"),
+      uid: "total_payment_ammount"
+    },
+    {
+      name: t("create_time"),
+      uid:"create_time"
+  }
+  ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
 
@@ -113,7 +131,7 @@ export default function ContextListPage(): ReactNode {
             className="pt-1"
             variant="bordered"
             value={filterValue}
-            placeholder={t("sbid")}
+            placeholder={t("sbname")}
             labelPlacement="outside"
             onValueChange={onSearchChange}
             onClear={() => setFilterValue("")}
@@ -155,8 +173,12 @@ export default function ContextListPage(): ReactNode {
 
   const renderCell = useCallback((item: TPayrolls, columnKey: Key) => {
     switch (columnKey) {
+      case "Employee":
+        return <p>{item[columnKey]?.first_name + " " + item[columnKey]?.first_name}</p>;
+        case "Document":
+        return <p>{item["Employee"]?.document}</p>;
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

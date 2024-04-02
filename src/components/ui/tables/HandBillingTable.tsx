@@ -28,7 +28,6 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   }, [])
   const renderCell = useCallback(
     function (item: TPricingsTableItem, columnKey: Key, id?: string | number) {
-    console.log(item)
       switch (columnKey) {
         case "quantity":
           return (
@@ -49,14 +48,6 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
         case "name":
           return (
             <div className="text-center w-56">
-              {/* <Input
-                min={1}
-                size="sm"
-                className="w-full"
-                variant="bordered"
-                value={item.name + ""}
-                onChange={({ target: { value } }) => updateItemQty(value, id, "name")}
-              /> */}
               <Select
                 isRequired
                 size="sm"
@@ -64,7 +55,7 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
                 placeholder="Select an animal"
                 defaultSelectedKeys={["cat"]}
                 className="w-full "
-              selectedKeys={String(item.itemId)}
+                selectedKeys={String(item.itemId)}
                 onChange={(e) => {
                 const res:any = items.filter((art:any) => art.id === Number(e.target.value))
                
@@ -155,11 +146,11 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   return (
     <Table
       isCompact
-      topContent={topContent}
+      bottomContent={topContent}
       aria-label="Billing's Table"
       topContentPlacement="outside"
       bottomContentPlacement="outside"
-      classNames={{ wrapper: "min-h-[250px] max-h-[382px] bg-transparent border border-foreground" }}
+      classNames={{ wrapper: "min-h-[250px] max-h-[382px] bg-transparent" }}
     >
       <TableHeader columns={columns}>
         {(column) => (

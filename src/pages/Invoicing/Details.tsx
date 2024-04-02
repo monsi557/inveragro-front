@@ -33,9 +33,44 @@ export default function ContextDetailsPage(): ReactNode {
     ...defaultInvoiceData,
     EmployeeId: user?.id,
     BillingId: id,
+
     // Billing_data: content
   });
   const [errors, setErrors] = useState<object>([])
+  const [indirectCosts, setIndirectCosts] = useState<any>(
+    {
+      technical_direction: {
+        cant: 0,
+        price: 0,
+        total: 0
+      },
+      administrative_expenses: {
+        cant: 0,
+        price: 0,
+        total: 0
+      },
+      transport: {
+        cant: 0,
+        price: 0,
+        total: 0
+      },
+      social_security: {
+        cant: 0,
+        price: 0,
+        total: 0
+      },
+      reimbursable_insurance: {
+        cant: 0,
+        price: 0,
+        total: 0
+      },
+      tax: {
+        cant: 0,
+        price: 0,
+        total: 0
+      }
+    }
+  )
 
   // SUC => Single Use Consts
   const isFormal = invoiceData.billing_type_id === "1";
@@ -58,26 +93,27 @@ export default function ContextDetailsPage(): ReactNode {
       payment_type_id: Number(invoiceData?.payment_type_id),
       currency_type_id: Number(invoiceData?.currency_type_id),
       detail_type_id: 0,
-      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc: "",
+      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc : "",
       invoice_items: content
-      
+
     }
-  
+
     try {
       InvoiceFormSchema.parse(updatedata);
       // Los datos son válidos, haz algo con ellos
       if (isNew) {
-      toast.promise(createInvoice(updatedata), {
-        loading: t("loading"),
-        error: () => {
-          setIsLoading(() => false);
-          return t("err_cre_serv");
-        },
-        success: () => {
-          nav("/Invoicing/List", { unstable_viewTransition: true });
-          return t("dn_cre_serv");
-        },
-      });}
+        toast.promise(createInvoice(updatedata), {
+          loading: t("loading"),
+          error: () => {
+            setIsLoading(() => false);
+            return t("err_cre_serv");
+          },
+          success: () => {
+            nav("/Invoicing/List", { unstable_viewTransition: true });
+            return t("dn_cre_serv");
+          },
+        });
+      }
       else {
         toast.promise(updateInvoice(updatedata, data.id), {
           loading: t("loading"),
@@ -107,7 +143,7 @@ export default function ContextDetailsPage(): ReactNode {
       setEditMode((old) => !old);
       return;
     }
-   
+
   }
 
   function deleteItem(item?: TPricingsTableItem): void {
@@ -119,16 +155,16 @@ export default function ContextDetailsPage(): ReactNode {
     const manipulatedIdx = clone.findIndex((x) => x.id === item);
     switch (property) {
       case "item":
-       // clone[manipulatedIdx]["quantity"] = parseInt(value);
-       clone[manipulatedIdx]["name"] = value.name;
-       clone[manipulatedIdx]["itemId"] = value.id;
+        // clone[manipulatedIdx]["quantity"] = parseInt(value);
+        clone[manipulatedIdx]["name"] = value.name;
+        clone[manipulatedIdx]["itemId"] = value.id;
         clone[manipulatedIdx]["singlePrice"] = value.price;
-         clone[manipulatedIdx]["description"] = value.description;
-        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
+        clone[manipulatedIdx]["description"] = value.description;
+        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]);
         break;
       case "quantity":
         clone[manipulatedIdx]["quantity"] = parseInt(value);
-        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
+        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]);
         break;
       case "name":
         clone[manipulatedIdx]["name"] = value;
@@ -139,7 +175,7 @@ export default function ContextDetailsPage(): ReactNode {
 
       case "singlePrice":
         clone[manipulatedIdx]["singlePrice"] = value;
-        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
+        clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]);
         break;
       case "total":
         clone[manipulatedIdx]["total"] = parseFloat(value);
@@ -148,43 +184,18 @@ export default function ContextDetailsPage(): ReactNode {
     setContent((_) => [...clone]);
   }
 
-  // function updateItemInvoice(value: string, item: string | number, property: string): void {
-  //   const clone = structuredClone(content);
-  //   const manipulatedIdx = clone.findIndex((x) => x.id === item);
-  //   switch (property) {
-  //     case "quantity":
-  //       clone[manipulatedIdx]["quantity"] = parseInt(value);
-  //       clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
-  //       break;
-  //     case "name":
-  //       clone[manipulatedIdx]["name"] = value;
-  //       break;
-  //     case "description":
-  //       clone[manipulatedIdx]["description"] = value;
-  //       break;
-
-  //     case "singlePrice":
-  //       clone[manipulatedIdx]["singlePrice"] = value;
-  //       clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]) ;
-  //       break;
-  //     case "total":
-  //       clone[manipulatedIdx]["total"] = parseFloat(value);
-  //       break;
-  //   }
-  //   setContent((_) => [...clone]);
-  // }
-
   function handleAdd() {
     setContent((old) => [
       ...old,
       {
         id: old.length + 1,
         itemId: null,
+        name: "",
         singlePrice: "0",
         description: "",
         quantity: 1,
         total: 0,
-        name: "",
+
       },
     ]);
   }
@@ -194,37 +205,35 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   // Effect
-  useEffect(() => { 
+  useEffect(() => {
     if (data && !isFetching) {
       setDiscount(data?.total_discount ? data?.total_discount : 0)
-      const items = data.Details.map((e:any, index:number)=>{
-        return {
-          id: index + 1,
-          singlePrice:e.Product_or_Service.price,
-          description:e.Product_or_Service.description,
-          quantity: e.quantity, 
-          name: e.Product_or_Service.name,
-          itemId: e.Product_or_Service.id,
-          total: Number(e.quantity) * Number(e.Product_or_Service.price)
+      if (data.Details) {
+        const items = data.Details.map((e: any, index: number) => {
+          return {
+            id: index + 1,
+            name: e.Product_or_Service.name,
+            singlePrice: e.Product_or_Service.price,
+            description: e.Product_or_Service.description,
+            quantity: e.quantity,
+            itemId: e.Product_or_Service.id,
+            total: Number(e.quantity) * Number(e.Product_or_Service.price)
 
-        }
-      })       
-      setContent(items) 
-      setInvoiceData({ ...invoiceData, 
+          }
+        })
+        setContent(items)
+      }
+      setInvoiceData({
+        ...invoiceData,
         clientData: data.Client,
-        total: data.total_ammount, 
-        subTotal: data.subTotal !== undefined ? data.subtotal : 0,  
-        iTbis: data.iTbis !== undefined ? data?.iTbis: 0,
+        total: data.total_ammount,
+        subTotal: data.subTotal !== undefined ? data.subtotal : 0,
+        iTbis: data.iTbis !== undefined ? data?.iTbis : 0,
         billing_type_id: data?.billing_type_id,
         payment_type_id: data?.payment_type_id,
         currency_type_id: data?.currency_type_id,
         rnc: data?.rnc
-
-
-
-
       })
-
     }
     setIsLoading((_) => false);
   }, [data]);
@@ -240,11 +249,12 @@ export default function ContextDetailsPage(): ReactNode {
 
     setInvoiceData((old) => ({
       ...old,
+      indirectCosts: indirectCosts,
       iTbis: commonPrice(parseFloat(ITBIS + "")),
-      subTotal: commonPrice(parseFloat(subTotal + "")),
-      total: commonPrice(parseFloat(preSum + ITBIS + "")),
+      subTotal: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + subTotal + "")),
+      total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total +preSum + ITBIS + "")),
     }));
-  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id]);
+  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts]);
 
   return (
     <section className="text-foreground">
@@ -264,8 +274,8 @@ export default function ContextDetailsPage(): ReactNode {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2">
-        <ClientCard t={t} dataCollectorFn={clientDataCollector} data={invoiceData.clientData} invoiceData={invoiceData ? invoiceData: undefined} setInvoiceData={setInvoiceData} errors={errors}/>
+      <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-1">
+        <ClientCard t={t} dataCollectorFn={clientDataCollector} data={invoiceData.clientData} invoiceData={invoiceData ? invoiceData : undefined} setInvoiceData={setInvoiceData} errors={errors} indirectCosts={indirectCosts} setIndirectCosts={setIndirectCosts} />
 
       </section>
 
@@ -276,11 +286,11 @@ export default function ContextDetailsPage(): ReactNode {
         handleAdd={handleAdd}
         handleDelete={deleteItem}
         updateItemQty={updateItemQty}
-      
+
       />
 
       <section className="grid grid-cols-2 mt-2" dir="rtl">
-        <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full border border-foreground" isBlurred>
+        <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full" isBlurred>
           <CardHeader className="flex justify-between px-4">
             <h4 className="text-xl font-medium leading-tight">{t("total")}</h4>
           </CardHeader>

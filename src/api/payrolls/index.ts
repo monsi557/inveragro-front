@@ -1,11 +1,11 @@
-import { appFetch, queryfy } from "@/utils";
+import { appFetch} from "@/utils";
 
 import type { IGPAP, TIncType, TPayrolls, TSMR } from "@/types";
 
 export async function getAllPayrolls(csr?: number, query?: string): TIncType<IGPAP<TPayrolls>> {
   const [response, error] = await appFetch<IGPAP<TPayrolls>>({
     httpMethod: "GET",
-    uri: `Invoice/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Payroll/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;
@@ -14,9 +14,19 @@ export async function getAllPayrolls(csr?: number, query?: string): TIncType<IGP
 export async function createPayroll(data?: any): TIncType<TSMR> {
   const [response, error] = await appFetch<any>({
     httpMethod: "POST",
-    uri: `Projects/Create`,
+    uri: `Payroll/Create`,
     body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+export async function getUniquePayroll(id?: string): TIncType<any> {
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Payrol/GetUnique/${id}`,
   });
   if (error) throw new Error(error.message);
   return response;

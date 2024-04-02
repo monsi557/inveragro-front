@@ -139,7 +139,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Card isBlurred className="border border-foreground" isDisabled={isDisabled}>
+    <Card isBlurred className="" isDisabled={isDisabled}>
       <CardHeader>
         <div className="flex justify-between w-full gap-4">
           <p className="text-xl">{t("empl_projects")}</p>

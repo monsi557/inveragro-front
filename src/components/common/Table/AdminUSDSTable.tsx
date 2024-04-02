@@ -40,7 +40,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     { name: t("billing_type"), uid: "Billing_type", className: "text-center" },
     { name: t("total_ammount"), uid: "total_ammount", className: "text-center" },
     { name: t("has_discount"), uid: "total_discount", className: "text-center" },
-    { name: t("created_by"), uid: "Employee", className: "text-center" },
+    { name: t("created_by"), uid: "Client", className: "text-center" },
     { name: t("create_time"), uid: "create_time", className: "text-center" },
   ];
 
@@ -91,6 +91,10 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   const renderCell = useCallback((item: TInvoice, columnKey: Key) => {
     switch (columnKey) {
+      case "Billing_type":
+        return <p>{item[columnKey]?.name}</p>;
+        case "Client":
+          return <p>{item[columnKey]?.name}</p>;
       default:
         return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
@@ -137,7 +141,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Card isBlurred className="border border-foreground" isDisabled={isDisabled}>
+    <Card isBlurred  isDisabled={isDisabled}>
       <CardHeader>
         <div className="flex justify-between w-full gap-4">
           <p className="text-xl">{t("USD_invoices")}</p>

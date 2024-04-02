@@ -44,7 +44,6 @@ export default function ContextDetailsPage(): ReactNode {
   const { id, isNew, nav } = useActualContextID();
 
   // Queryed Hooks
-
   const { data, isFetching } = useQuery({
     queryKey: [`Employee-Profile-details`, id],
     queryFn: () => getUniqueProject(id),
@@ -99,7 +98,6 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   function handleManifest(data: ProjectFormType) {
-    console.log(data)
     setIsLoading(true);
     if (isNew) {
       toast.promise(createProject(data), {
@@ -134,6 +132,14 @@ export default function ContextDetailsPage(): ReactNode {
 
   useEffect(() => {
     if (data && !isFetching) {
+      setValue("id", id);
+      setValue("name", data?.name);
+      setValue("description", data?.description);
+      setValue("latitude", data?.latitude);
+      setValue("lenght", data?.lenght);
+      setValue("province_id", data?.province_id);
+      setValue("status_id", data?.status_id);
+      setValue("responsible_id", data?.responsible_id);
     }
     setIsLoading((_) => false);
   }, [data]);
@@ -149,7 +155,7 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
 
       <section className="mt-2 mb-4">
-        <Card isBlurred className="border border-foreground">
+        <Card isBlurred className="">
           <CardBody className="grid grid-cols-1">
             <p>{t("pro_data")}</p>
             <form
