@@ -50,10 +50,10 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getUniquePayroll(id),
     queryKey: [`Inventory-Profile-details`, id],
   });
+console.log(data, isFetching)
 
 
-
-  const [isLoading, setIsLoading] = useState(isFetching);
+  //const [isLoading, setIsLoading] = useState(isFetching);
 
   function macroClick() {
 
