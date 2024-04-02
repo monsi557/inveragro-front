@@ -245,7 +245,7 @@ export default function ContextDetailsPage(): ReactNode {
               labelPlacement="outside"
               aria-label="name_services_form"
               defaultValue={isNew ? "" : " "}
-              errorMessage={formState.errors.default_consume?.message}
+             // errorMessage={formState.errors.default_consume?.message}
             />
 
             <Input
@@ -262,7 +262,7 @@ export default function ContextDetailsPage(): ReactNode {
               label={t("hrly_consume")}
               aria-label="name_services_form"
               defaultValue={isNew ? "" : " "}
-              errorMessage={formState.errors.hourly_consume?.message}
+            //  errorMessage={formState.errors.hourly_consume?.message}
             />
 
             <Input
@@ -279,7 +279,7 @@ export default function ContextDetailsPage(): ReactNode {
               label={t("travel_consume")}
               defaultValue={isNew ? "" : " "}
               aria-label="travel_consume_services_form"
-              errorMessage={formState.errors.travel_consume?.message}
+             // errorMessage={formState.errors.travel_consume?.message}
             />
 
             <NInput
