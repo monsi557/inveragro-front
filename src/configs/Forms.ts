@@ -110,7 +110,7 @@ export const EmployeeFormSchema = Z.object({
   document: Z.string().min(1),
   nacionality_id: Z.string(),
   contract_date: Z.string(),
-  salary: Z.number().min(3),
+  salary: Z.any(),
   salary_type: Z.string(),
   birth_date: Z.string(),
   status_id: Z.string(),

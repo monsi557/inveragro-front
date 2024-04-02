@@ -332,7 +332,7 @@ export default function ContextDetailsPage(): ReactNode {
                 labelPlacement="outside"
                 aria-label="salary_user_form"
                 defaultValue={editMode ? "" : " "}
-                errorMessage={formState.errors.salary?.message || formState.errors.salary_type?.message}
+               // errorMessage={formState.errors.salary?.message || formState.errors.salary_type?.message}
               />
 
               <Select
