@@ -319,7 +319,7 @@ export default function ContextDetailsPage(): ReactNode {
 
               <Input
                 size="lg"
-                type="text"
+                type="number"
                 radius="md"
                 name="salary"
                 startContent="$"

@@ -284,7 +284,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <NInput
               size="md"
-              type="text"
+              type="number"
               radius="md"
               disabled={true}
               variant="bordered"

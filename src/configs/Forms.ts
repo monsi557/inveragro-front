@@ -155,9 +155,9 @@ export const EquipmentFormSchema = Z.object({
   description: Z.string(),
   operator_id: Z.string(),
   chasis_number: Z.string(),
-  hourly_consume: Z.number(),
-  travel_consume: Z.number(),
-  default_consume: Z.number(),
+  hourly_consume: Z.any(),
+  travel_consume: Z.any(),
+  default_consume: Z.any(),
 });
 
 export type EquipmentFormType = Z.infer<typeof EquipmentFormSchema>;
