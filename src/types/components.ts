@@ -1,6 +1,6 @@
 import type { IMenuOption, TActionCommonBillings, TMenuOptionChildrenProp, Theme } from "./common.ts";
 import type { InputProps, TextAreaProps } from "@nextui-org/react";
-import type { TPricingsTableItem } from "./TableInterfaces.ts";
+import type { TEmployee, TPayrolls, TPricingsTableItem } from "./TableInterfaces.ts";
 import type { Control, FieldValues } from "react-hook-form";
 import type { MouseEventHandler, ReactNode } from "react";
 import type { NavigateFunction } from "react-router-dom";
@@ -11,6 +11,8 @@ import { InvoiceFormType } from "@/configs/Forms.ts";
 export interface ITranslatableComponent {
   changeLang?: Function;
   t: TFunction<[string], undefined>;
+  employee?: TEmployee,
+  payload?: TPayrolls
 }
 
 export interface SimpleModalProps extends ITranslatableComponent {

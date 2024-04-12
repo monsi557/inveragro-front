@@ -1,30 +1,3 @@
-// import { type ReactNode} from "react";
-// //import { type ReactNode, useRef, useState } from "react";
-// // import { useActualContextID, useLang } from "@/utils";
-// // import { getUniqueProject } from "@/api/projects";
-// // import { useQuery } from "@tanstack/react-query";
-
-// export default function ContextDetailsPage(): ReactNode {
-//   // Hooks
-//   //const { t } = useLang();
-//  // const { id, isNew, nav } = useActualContextID();
-
-//   // Queryed Hooks
-//   // const { data, isFetching } = useQuery({
-//   //   queryKey: [`Project-Profile-details`, id],
-//   //   queryFn: () => getUniqueProject(id),
-//   // });
-
-//   // const formRef = useRef<HTMLFormElement>(null);
-
-//   // const [editMode, setEditMode] = useState(isNew);
-//   // const [operatorName, setOperatorName] = useState("");
-//   // const [isLoading, setIsLoading] = useState(isFetching);
-//   // const [selectedValue, setSelectedValue] = useState("1");
-//   return <></>
-//  return <>{isNew}</>;
-// }
-
 import { createProject, getUniqueProject, updateProject } from "@/api/projects";
 import { type ReactNode, useState, useEffect, useRef } from "react";
 import { ProjectFormSchema, ProjectFormType } from "@/configs";
@@ -35,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Input, IsEditButton, Textarea } from "@/components";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { getProjectStatusSelector, getProvincesSelector } from "@/api/selector";
 //import { getItemStatusSelector } from "@/api/selector";
 
 export default function ContextDetailsPage(): ReactNode {
@@ -44,11 +18,22 @@ export default function ContextDetailsPage(): ReactNode {
   const { id, isNew, nav } = useActualContextID();
 
   // Queryed Hooks
+
+
+  const { data: projectStatus, isLoading: projectStatusLoading } = useQuery({
+    queryKey: ["select-projectStatus"],
+    queryFn: getProjectStatusSelector,
+  });
+
+  const { data: provinces, isLoading: provincesLoading } = useQuery({
+    queryKey: ["select-provinces"],
+    queryFn: getProvincesSelector,
+  });
+
   const { data, isFetching } = useQuery({
     queryKey: [`Employee-Profile-details`, id],
     queryFn: () => getUniqueProject(id),
   });
-
 
   // const {
   //   data: serviceStatus,
@@ -57,20 +42,21 @@ export default function ContextDetailsPage(): ReactNode {
   // } = useQuery({ queryKey: ["Item-Status-Selector"], queryFn: getItemStatusSelector });
 
 
-
-
   // Form Hooks
 
-  const {  formState, control, handleSubmit, setValue } = useForm<ProjectFormType>({
+  const { formState, control, handleSubmit, setValue, } = useForm<ProjectFormType>({
     resolver: zodResolver(ProjectFormSchema),
     defaultValues: {
       id: 0,
       status_id: 1,
       description: "",
-      lenght: "",
-      latitude: "",
-      province_id: 0,
-      responsible_id: 1
+      //   lenght: "",
+      //  latitude: "",
+      province_id: 31,
+      responsible_id: 1,
+      location: "",
+      start_date: "09/04/2024",
+      end_date: ""
     },
   });
 
@@ -80,7 +66,6 @@ export default function ContextDetailsPage(): ReactNode {
   const [editMode, setEditMode] = useState(isNew);
 
   // Ref's
-
   const formRef = useRef<HTMLFormElement>(null);
 
   // Functions
@@ -98,6 +83,7 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   function handleManifest(data: ProjectFormType) {
+    console.log(data)
     setIsLoading(true);
     if (isNew) {
       toast.promise(createProject(data), {
@@ -131,15 +117,20 @@ export default function ContextDetailsPage(): ReactNode {
   // Effect
 
   useEffect(() => {
+    console.log(data)
     if (data && !isFetching) {
+
       setValue("id", id);
       setValue("name", data?.name);
       setValue("description", data?.description);
-      setValue("latitude", data?.latitude);
-      setValue("lenght", data?.lenght);
+      // setValue("latitude", data?.latitude);
+      setValue("location", data?.location)
+      // setValue("lenght", data?.lenght);
       setValue("province_id", data?.province_id);
       setValue("status_id", data?.status_id);
       setValue("responsible_id", data?.responsible_id);
+      setValue("start_date", data?.start_date);
+      setValue("end_date", data?.end_date);
     }
     setIsLoading((_) => false);
   }, [data]);
@@ -199,35 +190,60 @@ export default function ContextDetailsPage(): ReactNode {
                   classNames={{ input: "no-spinner" }}
                    errorMessage={formState.errors.province_id?.message}
                 /> */}
-                <Select
+                {/* <Select
                   size="lg"
                   isRequired
                   variant="bordered"
-                  label={t("Province")}
+                  label={t("province")}
                   className="max-w-xs"
                   onChange={({ target: { value } }) => {
                     setValue("province_id", Number(value))
                   }}
                   labelPlacement="outside"
                   errorMessage={formState.errors.province_id?.message}
-                // selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "1"}
+                  selectedKeys={data?.province_id === 31 ? "1" : "2"}
                 >
-                  <SelectItem key={31} value={31}>
+                  <SelectItem key={1} value={31}>
                     Santo Domingo
                   </SelectItem>
-                  <SelectItem key={30} value={30}>
+                  <SelectItem key={2} value={30}>
                     Distrito Nacional
                   </SelectItem>
 
+                </Select> */}
+
+                <Select
+                  size="lg"
+                  variant="bordered"
+                  label={t("province")}
+                  disabled={!editMode}
+                  isRequired={editMode}
+                  isDisabled={!editMode}
+                  disallowEmptySelection
+                  labelPlacement="outside"
+                  items={provinces ?? []}
+                  isLoading={provincesLoading}
+                  errorMessage={formState.errors.province_id?.message}
+                  onChange={({ target: { value } }) => {
+                    setValue("province_id", Number(value))
+                  }}
+                // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+                // {...register("status_type_id", {
+                //   onChange: ({ target: { value } }) => {
+                //     setSelectedValue(value);
+                //     return value;
+                //   },
+                // })}
+                >
+                  {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
                 </Select>
 
                 <Input
                   size="lg"
-                  name="lenght"
+                  name="location"
                   radius="md"
-                  onlyNumbers
                   control={control}
-                  label={t("lenght")}
+                  label={t("location")}
                   variant="bordered"
                   disabled={!editMode}
                   // isRequired={editMode}
@@ -236,52 +252,88 @@ export default function ContextDetailsPage(): ReactNode {
                   aria-label="cost_services_form"
                   defaultValue={isNew ? " " : " "}
                   classNames={{ input: "no-spinner" }}
-                  errorMessage={formState.errors.lenght?.message}
+                  errorMessage={formState.errors.location?.message}
                 />
 
-                <Input
+                <Select
                   size="lg"
                   radius="md"
-                  name="latitude"
-                  type="number"
-                  control={control}
+                  name="status_id"
                   variant="bordered"
-                  label={t("latitude")}
+                  label={t("status")}
                   disabled={!editMode}
-                  // isRequired={editMode}
-                  isReadOnly={!editMode}
-                  className="remove-arrow"
+                  isRequired={editMode}
+                  isDisabled={!editMode}
+                  disallowEmptySelection
                   labelPlacement="outside"
-                  aria-label="price_services_form"
-                  defaultValue={isNew ? " " : " "}
-                  classNames={{ input: "no-spinner" }}
-                  errorMessage={formState.errors.latitude?.message}
-                />
-
-
-
-<Select
+                  items={projectStatus ?? []}
+                  isLoading={projectStatusLoading}
+                  errorMessage={formState.errors.status_id?.message}
+                  onChange={({ target: { value } }) => {
+                    setValue("status_id", Number(value))
+                  }}
+                // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+                // {...register("status_type_id", {
+                //   onChange: ({ target: { value } }) => {
+                //     setSelectedValue(value);
+                //     return value;
+                //   },
+                // })}
+                >
+                  {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+                </Select>
+                {/* 
+                <Select
                   size="lg"
                   isRequired
                   variant="bordered"
-                  label={t("Province")}
+                  label={t("status")}
+                  disabled={!editMode}
                   className="max-w-xs"
                   onChange={({ target: { value } }) => {
                     setValue("status_id", Number(value))
                   }}
                   labelPlacement="outside"
+                  items={projectStatus ?? []}
+                  isLoading={projectStatusLoading}
                   errorMessage={formState.errors.status_id?.message}
-                // selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "1"}
+                  selectedKeys={data?.status_id ? String(data?.status_id) : "1"}
                 >
-                  <SelectItem key={1} value={1}>
-                    Activo
-                  </SelectItem>
-                  <SelectItem key={2} value={2}>
-                    Inactivo
-                  </SelectItem>
+                  {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
 
-                </Select>
-
+                </Select> */}
+                <Input
+                  size="md"
+                  type="date"
+                  radius="md"
+                  name="start_date"
+                  control={control}
+                  label={t("start_date")}
+                  variant="bordered"
+                  disabled={!editMode}
+                  isRequired={editMode}
+                  isReadOnly={!editMode}
+                  labelPlacement="outside"
+                  aria-label="name_services_form"
+                  defaultValue={isNew ? " " : " "}
+                //errorMessage={formState.errors.Year?.message}
+                />
+                <Input
+                  size="md"
+                  type="date"
+                  radius="md"
+                  name="end_date"
+                  control={control}
+                  label={t("start_date")}
+                  variant="bordered"
+                  disabled={!editMode}
+                  isRequired={editMode}
+                  isReadOnly={!editMode}
+                  labelPlacement="outside"
+                  aria-label="name_services_form"
+                  defaultValue={isNew ? " " : " "}
+                  errorMessage={formState.errors.end_date?.message}
+                />
               </div>
               <Textarea
                 size="lg"

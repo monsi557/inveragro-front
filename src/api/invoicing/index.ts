@@ -12,6 +12,16 @@ export async function getAllInvoice(csr?: number, query?: string): TIncType<IGPA
   return response;
 }
 
+export async function getCreditInvoice(csr?: number, query?: string): TIncType<IGPAP<TInvoice>> {
+  const [response, error] = await appFetch<IGPAP<TInvoice>>({
+    httpMethod: "GET",
+    uri: `Invoices/GetCredit?currPage=${csr}${queryfy(query)}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+
 export async function getServicesandProduct() {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",

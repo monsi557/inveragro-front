@@ -54,6 +54,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   function handleManifest(data: EquipmentFormType) {
     if (isNew) {
+      console.log(data)
       toast.promise(createEquipment(data), {
         loading: t("loading"),
         error: t("dn_cr_us"),
@@ -216,7 +217,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <Input
               size="md"
-              type="number"
+              type="text"
               radius="md"
               control={control}
               variant="bordered"
@@ -284,7 +285,6 @@ export default function ContextDetailsPage(): ReactNode {
 
             <NInput
               size="md"
-              type="number"
               radius="md"
               disabled={true}
               variant="bordered"

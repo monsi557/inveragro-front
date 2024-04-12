@@ -49,14 +49,14 @@ export default function Sidebar({ isOpen, handle, options = [], onOpen }: ISideb
         } h-screen overflow-hidden transition-all border-r border-foreground hidden md:block`}
       >
         <nav className="flex flex-col h-full shadow-sm">
-          <div className="flex items-center justify-between p-4 pb-[17px] border-b border-foreground">
+          <div className="flex items-center justify-center p-4  border-b border-foreground">
             <NavLink end to="/Home" className="flex" replace unstable_viewTransition>
               <Image
-                width={30}
-                height={30}
+                width={80}
+                height={50}
                 loading="lazy"
                 alt="App Image"
-                src="/statics/logos/lg.png"
+                src="/statics/logos/lg.jpg"
                 className="overflow-hidden transition-all"
               />
             </NavLink>

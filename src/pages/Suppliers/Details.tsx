@@ -3,7 +3,7 @@ import { Button, Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-o
 import { createSupplier, getSupplier, updateSupplier } from "@/api/suppliers";
 import { SupplierFormSchema, type SupplierFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
-import { getSelectorClientStatus } from "@/api/selector";
+import { getSelectorClientStatus, getSelectorClientType } from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -17,6 +17,12 @@ export default function ContextDetailsPage(): ReactNode {
   const { id, isNew, nav } = useActualContextID();
 
   // Queryed Hooks
+
+  const { data: supplierTypes, isLoading: supplierTypesLoading } = useQuery({
+    queryKey: ["select-client-types"],
+    queryFn: getSelectorClientType,
+  });
+
   const { data: clientStatus, isLoading: clientStatusLoading } = useQuery({
     queryKey: ["select-suppliers-status"],
     queryFn: getSelectorClientStatus,
@@ -287,6 +293,33 @@ export default function ContextDetailsPage(): ReactNode {
               aria-label="contact_phone_user_form"
               errorMessage={formState.errors.contact_phone?.message}
             />
+
+            <Select
+              size="lg"
+              radius="md"
+              variant="bordered"
+              label={t("supplier_type")}
+              disabled={!editMode}
+              isRequired={editMode}
+              isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              items={supplierTypes ?? []}
+              isLoading={supplierTypesLoading}
+              errorMessage={formState.errors.supplier_type_id?.message}
+              onChange={({ target: { value } }) => {
+                setValue("supplier_type_id", value)
+              }}
+            // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+            // {...register("client_type_id", {
+            //   onChange: ({ target: { value } }) => {
+            //     setSelectedValue(value);
+            //     return value;
+            //   },
+            // })}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select>
 
             <Select
               size="lg"

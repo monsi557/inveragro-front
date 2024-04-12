@@ -18,7 +18,7 @@ export default function MobileSidebar(props: IMobileSidebarProps): ReactNode {
             exit={{ opacity: 0, zIndex: 0 }}
             initial={{ opacity: 0, zIndex: 0 }}
             animate={{ opacity: 1, zIndex: 100 }}
-            className="fixed right-0 w-full p-4 mt-16 border-t bg-background border-foreground"
+            className="fixed left-0 w-90 p-4 mt-16 border-t bg-background border-foreground"
           >
             <ul className="grid gap-2 mt-4">
               {options.map(({ icon, title, childs = [], route = "" }, k: number) => {
@@ -34,7 +34,7 @@ export default function MobileSidebar(props: IMobileSidebarProps): ReactNode {
                       stiffness: 260,
                       delay: 0.1 + k / 10,
                     }}
-                    className="w-full bg-primary rounded-xl"
+                    className="w-full  rounded-xl"
                   >
                     <Link
                       key={k}
@@ -62,7 +62,7 @@ export default function MobileSidebar(props: IMobileSidebarProps): ReactNode {
                         e.stopPropagation();
                         handleChipClick && handleChipClick(k);
                       }}
-                      className="flex justify-between w-full gap-4 p-2 bg-primary rounded-xl"
+                      className="flex justify-between w-full gap-4 p-2  rounded-xl"
                     >
                       <div className="flex gap-1 text-lg" key={k + 1}>
                         <WrapperIconSetter icon={icon} size={25} />

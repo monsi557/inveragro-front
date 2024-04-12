@@ -38,7 +38,13 @@ export default function ContextListPage(): ReactNode {
   });
 
   // Constants
-  const columns: GTableHeader<TPucharshing> = [{ uid: "id", name: t("name") }];
+  const columns: GTableHeader<TPucharshing> = [
+    { uid: "id", name: t("id") },
+    {uid: "Supplier", name: t("supplier")},
+    {uid:"subTotal", name: t("Subtotal")},
+    {uid:"total", name: t("Total")},
+    { uid: "create_time", name: t("create_time") },
+  ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
 
@@ -152,8 +158,10 @@ export default function ContextListPage(): ReactNode {
 
   const renderCell = useCallback((item: TPucharshing, columnKey: Key) => {
     switch (columnKey) {
+      case "Supplier":
+        return <p>{item[columnKey]?.name}</p>
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

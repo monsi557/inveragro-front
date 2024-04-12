@@ -83,6 +83,8 @@ export const TOTAL_MENU_OPTIONS: Array<IMenuOption> = [
     route: "/Accounting",
     childs: [
       { route: "/Accounting/Payroll", icon: "payroll", title: "Payroll" },
+      { route: "/Accounting/Receivable", icon: "payroll", title: "Accounts receivable" },
+      { route: "/Accounting/Payable", icon: "payroll", title: "Accounts payable" },
       { route: "/Reporting/Sales", icon: "reporting", title: "Sales Reporting" },
       { route: "/Reporting/Shopping", icon: "reporting", title: "Purchasing Report" },
       { route: "/Reporting/Profit", icon: "reporting", title: "Profit Report" },
@@ -96,7 +98,7 @@ export const TOTAL_MENU_OPTIONS: Array<IMenuOption> = [
       { route: "/Settings/Employee", icon: "employees", title: "Employees" },
       { route: "/Settings/Users", icon: "users", title: "Users" },
       { route: "/Settings/Area", icon: "areas", title: "Areas" },
-      { route: "/Settings/Projects", icon: "projects", title: "Projects" },
+     // { route: "/Settings/Projects", icon: "projects", title: "Projects" },
       { route: "/Settings/Equipment", icon: "equipment", title: "Equipments" },
     ],
   },
@@ -158,10 +160,13 @@ export const defaultInvoiceData = {
   total: commonPrice(0.0),
   iTbis: commonPrice(0),
   clientData: undefined,
-  payment_type_id: "",
-  billing_type_id: "",
+  payment_type_id: "1",
+  billing_type_id: "1",
   description: "",
   ClientId: 0,
   order_id: 0,
+  currency_type_id: 1
+  
+  
   
 };

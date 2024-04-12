@@ -80,6 +80,8 @@ export const ClientFormSchema = Z.object({
   contact_name: Z.string().min(1),
   contact_phone: Z.string().min(1),
   contact_email: Z.string().email(),
+  client_type_id: Z.string()
+ 
 });
 
 export type ClientFormType = Z.infer<typeof ClientFormSchema>;
@@ -96,9 +98,23 @@ export const SupplierFormSchema = Z.object({
   contact_name: Z.string().min(1),
   contact_phone: Z.string().min(1),
   contact_email: Z.string().email(),
+  supplier_type_id: Z.string(),
 });
 
 export type SupplierFormType = Z.infer<typeof SupplierFormSchema>;
+
+export const PurchaseFormSchema = Z.object({
+  id: Z.any(),
+  credit: Z.boolean(),
+  items: Z.any(),
+  supplier_id: Z.number(),
+  subTotal: Z.number(),
+  Supplier: Z.any(),
+  total: Z.number()
+
+});
+
+export type PurchaseFormType = Z.infer<typeof PurchaseFormSchema>;
 
 export const EmployeeFormSchema = Z.object({
   id: Z.any(),
@@ -123,10 +139,13 @@ export const ProjectFormSchema = Z.object({
   status_id: Z.number(),
   name: Z.string(),
   description: Z.string(),
-  lenght: Z.string(),
-  latitude: Z.string(),
+ // lenght: Z.string(),
+ // latitude: Z.string(),
   province_id: Z.number(),
-  responsible_id: Z.number()
+  responsible_id: Z.number(),
+  location:Z.string(),
+  start_date: Z.string(),
+  end_date: Z.string()
 });
 
 export type ProjectFormType = Z.infer<typeof ProjectFormSchema>;
@@ -174,7 +193,6 @@ export type EquipmentTypeFormType = Z.infer<typeof EquipmentTypeFormSchema>;
 
 
 export const InvoiceFormSchema = Z.object({
- 
   notes:Z.string(),
   client_Id: Z.number(),
   suppliers_Id: Z.number(),
@@ -187,10 +205,13 @@ export const InvoiceFormSchema = Z.object({
   currency_type_id: Z.number(),
   detail_type_id: Z.number(),
   rnc:  Z.string(),
-  invoice_items: Z.any()
+  invoice_items: Z.any(),
+  indirect_costs: Z.any(),
+  credit: Z.boolean()
 }).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
   message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
   path: ['rnc']
+ 
 });
 
 export type InvoiceFormType = Z.infer<typeof InvoiceFormSchema>;

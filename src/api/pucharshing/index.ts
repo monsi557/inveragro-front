@@ -1,6 +1,7 @@
-import { appFetch, queryfy } from "@/utils";
+import { appFetch, queryfy, sanitize } from "@/utils";
 
-import type { IGPAP, TIncType, TPucharshing } from "@/types";
+import type { IGPAP, TIncType, TPucharshing, TSMR } from "@/types";
+import { PurchaseFormType } from "@/configs";
 
 export async function getAllPucharshing(csr?: number, query?: string): TIncType<IGPAP<TPucharshing>> {
   const [response, error] = await appFetch<IGPAP<TPucharshing>>({
@@ -8,5 +9,42 @@ export async function getAllPucharshing(csr?: number, query?: string): TIncType<
     uri: `Pucharshing/Get?currPage=${csr}${queryfy(query)}`,
   });
   if (error) throw new Error(error.message);
+  return response;
+}
+
+export async function getPucharse(id: string): TIncType<TPucharshing> {
+  if (id === "0" || id === "new") return {} as TPucharshing;
+  const [data, error] = await appFetch<TPucharshing>({
+    hasAuth: true,
+    httpMethod: "GET",
+    uri: `Pucharshing/GetUnique/${id}`,
+  });
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+
+export async function createPucharse(data: PurchaseFormType): TIncType<TSMR> {
+  const [response, err] = await appFetch<TSMR>({
+    hasAuth: true,
+    httpMethod: "POST",
+    uri: "Pucharshing/Create",
+    body: sanitize(data, JSON.stringify, ["id"]),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (err) throw new Error(err.message);
+  return response; 
+}
+
+export async function updatePucharse(data: PurchaseFormType): TIncType<TSMR> {
+  const [response, err] = await appFetch<TSMR>({
+    hasAuth: true,
+    httpMethod: "PATCH",
+    uri: `Pucharshing/Update/${data.id}`,
+    extraHeaders: [{ "Content-Type": "application/json" }],
+    body: sanitize(data, JSON.stringify, ["status_type", "_count", "id"]),
+  });
+
+  if (err) throw new Error(err.message);
   return response;
 }

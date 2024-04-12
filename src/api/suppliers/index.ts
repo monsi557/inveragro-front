@@ -67,3 +67,14 @@ export async function updateSupplier(data: SupplierFormType): TIncType<TSMR> {
   if (err) throw new Error(err.message);
   return response;
 }
+
+// EXP
+export async function getAllSearchableSuppliers(csr = 1, qparam?: string, qval?: string): TIncType<IGPAP<TSuppliers>> {
+  const [data, error] = await appFetch<IGPAP<TSuppliers>>({
+    hasAuth: true,
+    httpMethod: "GET",
+    uri: `Suppliers/Get?currPage=${csr}${qparam !== "" ? `&${qparam}=${qval}` : ""}`,
+  });
+  if (error) throw new Error(error.message);
+  return data;
+}

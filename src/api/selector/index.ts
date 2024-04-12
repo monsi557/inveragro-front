@@ -56,6 +56,15 @@ export async function getSelectorClientStatus(): TIncType<Array<TGIdNamePair>> {
   return response;
 }
 
+export async function getSelectorClientType(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/ClientType",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
 export async function getItemStatusSelector(): TIncType<Array<TGIdNamePair>> {
   const [response, err] = await appFetch<Array<TGIdNamePair>>({
     httpMethod: "GET",
@@ -109,3 +118,32 @@ export async function getEquipmentTypeSelector(): TIncType<Array<TGIdNamePair>> 
   if (err) throw new Error(err.message);
   return response;
 }
+
+  export async function getProvincesSelector(): TIncType<Array<TGIdNamePair>> {
+    const [response, err] = await appFetch<Array<TGIdNamePair>>({
+      httpMethod: "GET",
+      uri: "Selectors/Provinces",
+    });
+    if (err) throw new Error(err.message);
+    return response;
+}
+
+export async function getProjectStatusSelector(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/ProjectStatus",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
+export async function getClientOptionsSelector(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/ClientOptions",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
+

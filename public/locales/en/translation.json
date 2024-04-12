@@ -202,6 +202,8 @@
      "model": "Equipment Model",
      "brand": "Equipment Brand",
      "year": "Year",
+     "start_date": "Start date",
+     "end_date": "End date",
      "chasis": "Equipment Chasis #",
      "plate": "Equipment Plate #",
      "length": "Length",
@@ -248,5 +250,20 @@
      "bill": "Bill",
      "bill_type": "Bill type",
      "currency":"currency",
-     "pay_type":"Pay Type"
+     "pay_type":"Pay Type",
+     "income": "Income",
+     "discounts":"Discount",
+     "income_tax":"Income tax",
+     "fortnightly_advance":"Fortnightly advance",
+     "Other_discounts":"Other discounts",
+     "net_payable":"Net payable",
+     "total_income": "Total income",
+     "supplier_type":"Supplier types",
+     "accounts_receivable":"Accounts receivable",
+     "accounts_payable":"Accounts payable",
+     "credit":"Credit",
+     "other_disconts": "Other discounts",
+     "purcharse_data":"Purcharse data"
+
+
 }

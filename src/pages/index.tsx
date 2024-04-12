@@ -48,6 +48,12 @@ const AccountingRootElement = loadable(() => import("./Accounting/index.tsx"));
 const AccountingPayrollListPage = loadable(() => import("./Accounting/Payroll/List.tsx"));
 const AccountingPayrollDetailPage = loadable(() => import("./Accounting/Payroll/Detail.tsx"));
 
+const AccountingReceivableListPage = loadable(() => import("./Accounting/Receivable/List.tsx"));
+const AccountingReceivableDetailPage = loadable(() => import("./Accounting/Receivable/Detail.tsx"));
+
+const AccountingPayableListPage = loadable(() => import("./Accounting/Payable/List.tsx"));
+const AccountingPayableDetailPage = loadable(() => import("./Accounting/Payable/Detail.tsx"));
+
 const AccountingSalesListPage = loadable(() => import("./Accounting/RSales/List.tsx"));
 const AccountingSalesDetailPage = loadable(() => import("./Accounting/RSales/Detail.tsx"));
 
@@ -263,6 +269,26 @@ export const TOTAL_APP_ROUTES: Array<RouteObject> = [
         path: "Payroll/:id",
         element: <AccountingPayrollDetailPage />,
       },
+
+      // Receivable
+      {
+        path: "Receivable",
+        element: <AccountingReceivableListPage />,
+      },
+      {
+        path: "Receivable/:id",
+        element: <AccountingReceivableDetailPage />,
+      },
+        // Payable
+        {
+          path: "Payable",
+          element: <AccountingPayableListPage />,
+        },
+        {
+          path: "Payable/:id",
+          element: <AccountingPayableDetailPage />,
+        },
+
       // Sales
       {
         path: "RSales",

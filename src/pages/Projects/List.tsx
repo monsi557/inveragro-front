@@ -40,8 +40,7 @@ export default function ContextListPage(): ReactNode {
   // Constants
   const columns: GTableHeader<TProjects> = [
     { uid: "name", name: t("pro_name"), className: "text-center" },
-    { uid: "latitude", name: t("latitude"), className: "text-center" },
-    { uid: "lenght", name: t("lenght"), className: "text-center" },
+    { uid: "location", name: t("location"), className: "text-center" },
     { uid: "Province", name: t("province"), className: "text-center" },
     { uid: "Status", name: t("status"), className: "text-center" },
   ];
@@ -100,12 +99,12 @@ export default function ContextListPage(): ReactNode {
     const base = (page - 1) * showingItems;
     return flatData.slice(base, base + showingItems);
   }, [page, flatData, showingItems]);
-
+  
   const onSearchChange = useCallback((value?: string) => {
     if (value) setFilterValue(value);
     else setFilterValue("");
   }, []);
-
+  
   const topContent = useMemo(() => {
     return (
       <section className="flex justify-between gap-3">

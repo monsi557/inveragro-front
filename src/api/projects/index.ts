@@ -20,6 +20,7 @@ export async function createProject(data?: ProjectFormType): TIncType<TSMR> {
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
   if (error) throw new Error(error.message);
+  console.log(response)
   return response;
 }
 

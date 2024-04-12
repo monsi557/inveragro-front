@@ -41,14 +41,13 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
     const nuevosCostosIndirectos = {
       ...indirectCosts,
-      [propiedad]: { cant: cantidad, price: precio , total: precio * cantidad}
+      [propiedad]: { cant: cantidad, price: precio , total: precio * cantidad, id: indirectCosts[propiedad].id}
     };
 
     // Actualizar el estado de los costos indirectos con el nuevo objeto creado
     setIndirectCosts(nuevosCostosIndirectos);
    
   };
-
   // Functions
   function rowHandleClick(incData?: TClients) {
     setName(() => (incData && incData.name ? incData.name : ""));
@@ -252,13 +251,16 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
               onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
               labelPlacement="outside"
               errorMessage={errors?.payment_type_id}
-              selectedKeys={invoiceData?.payment_type_id !== undefined || invoiceData?.payment_type_id !== null ? String(invoiceData?.payment_type_id) : "1"}
+              selectedKeys={String(invoiceData?.payment_type_id)}
             >
               <SelectItem key={1} value={1}>
-                EFECTIVO
+                Efectivo
               </SelectItem>
               <SelectItem key={2} value={2}>
-                TARJETA
+                Transferencia
+              </SelectItem>
+              <SelectItem key={3} value={3}>
+                Ck
               </SelectItem>
 
             </Select>
@@ -274,12 +276,13 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
               }}
               labelPlacement="outside"
               errorMessage={errors?.billing_type_id}
-              selectedKeys={invoiceData?.billing_type_id !== undefined || invoiceData?.billing_type_id !== null ? String(invoiceData?.billing_type_id) : "1"}
+              selectedKeys={String(invoiceData?.billing_type_id)}
+              defaultSelectedKeys={String(invoiceData?.billing_type_id)}
             >
-              <SelectItem key={1} value={1}>
+              <SelectItem key={"2"} value={2}>
                 {t("Informal")}
               </SelectItem>
-              <SelectItem key={2} value={2}>
+              <SelectItem key={"1"} value={1}>
                 {t("Formal")}
               </SelectItem>
 
@@ -323,7 +326,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
                           value={indirectCosts[item.key].cant.toString()} // Mostrar la cantidad actual de technical_direction
                           onChange={({ target: { value } }) => {
                             const nuevaCantidad = value; // Convertir el valor a un número entero
-                            actualizarCostosIndirectos(item.key, nuevaCantidad, indirectCosts[item.key].price);
+                            actualizarCostosIndirectos(item.key, Number(nuevaCantidad), indirectCosts[item.key].price);
                           }}
                         /></TableCell>
                     )
@@ -340,7 +343,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
                           onChange={({ target: { value } }) => {
                           
                             const nuevoPrecio = value; // Convertir el valor a un número entero
-                            actualizarCostosIndirectos(item.key, indirectCosts[item.key].cant, nuevoPrecio);
+                            actualizarCostosIndirectos(item.key, indirectCosts[item.key].cant, Number(nuevoPrecio));
                           }}
                         /></TableCell>
                     )

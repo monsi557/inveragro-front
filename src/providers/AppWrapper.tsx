@@ -39,6 +39,7 @@ export default function PageWrapper({ children }: { children?: ReactNode }): Rea
 
   const menuOpts = useMemo(() => filterUserSelect(t, user), [changeLang]);
 
+
   return (
     <main className="flex h-screen overflow-hidden text-foreground">
       <Sidebar

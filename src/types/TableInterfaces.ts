@@ -31,9 +31,11 @@ export type TProjects = {
   latitude?: string;
   Status?: TGIdNamePair;
   Province?: TGIdNamePair;
+  location?: string;
 };
 
 export type TClients = {
+  client_type_id: any;
   Billing_type?: {
     id: number
   };
@@ -72,6 +74,13 @@ export type TSuppliers = {
 
 export type TPucharshing = {
   id?: number;
+  Supplier?: TSuppliers;
+  supplier_id?: number;
+  create_time?: Date;
+  update_time?: Date;
+  credit?: boolean
+  subTotal: number
+  total: number
 };
 
 export type TUsers = {
@@ -112,7 +121,7 @@ export type TEmployee = {
   Salary_type?: TGIdNamePair;
   Nacionality?: TGIdNamePair;
   Document_Type?: TGIdNamePair;
-  phone_number?:string;
+  phone_number?: string;
 };
 
 export type TAreas = {
@@ -163,13 +172,23 @@ export type TEquipment = {
 export type TPayrolls = {
   id?: string | number;
   create_time?: string;
-  Hours_ammount?: string;
+  ammount: number;
+  income_tax?: string | number;
+  fortnightly_advance?: string | number;
+  other_disconts?: string | number;
+  discounts?: string | number;
+  payment_type_id: number,
+  employee_id: number,
+  ars?: string | number;
+  afp?: string | number;
+  total_income?: string | number;
+  Hours_ammount?: string | number;
   Payment_type?: TGIdNamePair;
-  extra_hours_unitary?: string;
-  total_payment_ammount?: string;
-  extra_hours_percentual?: string;
+  extra_hours_unitary?: string | number;
+  total_payment_ammount?: string | number;
+  extra_hours_percentual?: string | number;
   Employee?: TEmployee;
-  Document?:TEmployee;
+  Document?: TEmployee;
 };
 
 export type TPricingsTableItem = {

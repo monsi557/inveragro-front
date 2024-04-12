@@ -1,6 +1,6 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
 import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
-import { Card, CardBody, CardHeader, Input } from "@nextui-org/react";
+import { Card, CardBody, CardHeader, Checkbox, Input } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, getUniqueInvoice, updateInvoice } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
@@ -31,11 +31,13 @@ export default function ContextDetailsPage(): ReactNode {
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
+    credit: false,
     EmployeeId: user?.id,
     BillingId: id,
 
     // Billing_data: content
   });
+ 
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
     {
@@ -94,7 +96,10 @@ export default function ContextDetailsPage(): ReactNode {
       currency_type_id: Number(invoiceData?.currency_type_id),
       detail_type_id: 0,
       rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc : "",
-      invoice_items: content
+      invoice_items: content,
+      indirect_costs: indirectCosts,
+      credit: invoiceData?.credit
+
 
     }
 
@@ -115,6 +120,7 @@ export default function ContextDetailsPage(): ReactNode {
         });
       }
       else {
+
         toast.promise(updateInvoice(updatedata, data.id), {
           loading: t("loading"),
           error: () => {
@@ -123,7 +129,7 @@ export default function ContextDetailsPage(): ReactNode {
           },
           success: () => {
             nav("/Invoicing/List", { unstable_viewTransition: true });
-            return t("dn_cre_serv");
+            return t("dn_upt_serv");
           },
         });
       }
@@ -203,7 +209,6 @@ export default function ContextDetailsPage(): ReactNode {
   function clientDataCollector({ id }: TClients): void {
     setInvoiceData((old) => ({ ...old, ClientId: id ? parseInt(id + "") : 0 }));
   }
-
   // Effect
   useEffect(() => {
     if (data && !isFetching) {
@@ -223,6 +228,7 @@ export default function ContextDetailsPage(): ReactNode {
         })
         setContent(items)
       }
+
       setInvoiceData({
         ...invoiceData,
         clientData: data.Client,
@@ -232,28 +238,45 @@ export default function ContextDetailsPage(): ReactNode {
         billing_type_id: data?.billing_type_id,
         payment_type_id: data?.payment_type_id,
         currency_type_id: data?.currency_type_id,
-        rnc: data?.rnc
+        rnc: data?.rnc,
+        ClientId: !isNew ? data?.Client.id : 1
       })
+
+      if (!isNew) {
+        const indirec = {
+          technical_direction: { cant: data.indirect_costs[0].cant, price: data.indirect_costs[0].price, total: data.indirect_costs[0].total, id:data.indirect_costs[0].id },
+          administrative_expenses: { cant: data.indirect_costs[1].cant, price: data.indirect_costs[1].price, total: data.indirect_costs[1].total, id:data.indirect_costs[1].id },
+          transport: { cant: data.indirect_costs[2].cant, price: data.indirect_costs[2].price, total: data.indirect_costs[2].total, id:data.indirect_costs[2].id  },
+          social_security: { cant: data.indirect_costs[3].cant, price: data.indirect_costs[3].price, total: data.indirect_costs[3].total, id:data.indirect_costs[3].id  },
+          reimbursable_insurance: { cant: data.indirect_costs[4].cant, price: data.indirect_costs[4].price, total: data.indirect_costs[4].total, id:data.indirect_costs[4].id  },
+          tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id:data.indirect_costs[5].id  }
+        }
+
+
+        setIndirectCosts(indirec)
+      }
     }
     setIsLoading((_) => false);
-  }, [data]);
+  }, [data, isFetching]);
 
   useEffect(() => {
-    const subTotal = content.reduce(
-      (prev, curr) => (parseFloat(curr.singlePrice + "") + prev) * parseFloat(curr.quantity + ""),
-      0.0
-    );
-    const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
-    const preSum = parseFloat(subTotal - discountable + "");
-    const ITBIS = !isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
+    if (data && !isFetching) {
+      const subTotal = content.reduce(
+        (prev, curr) => (parseFloat(curr.singlePrice + "") + prev) * parseFloat(curr.quantity + ""),
+        0.0
+      );
+      const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
+      const preSum = parseFloat(subTotal - discountable + "");
+      const ITBIS = !isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
 
-    setInvoiceData((old) => ({
-      ...old,
-      indirectCosts: indirectCosts,
-      iTbis: commonPrice(parseFloat(ITBIS + "")),
-      subTotal: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + subTotal + "")),
-      total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total +preSum + ITBIS + "")),
-    }));
+      setInvoiceData((old) => ({
+        ...old,
+        indirectCosts: indirectCosts,
+        iTbis: commonPrice(parseFloat(ITBIS + "")),
+        subTotal: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + subTotal + "")),
+        total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + preSum + ITBIS + "")),
+      }));
+    }
   }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts]);
 
   return (
@@ -292,10 +315,22 @@ export default function ContextDetailsPage(): ReactNode {
       <section className="grid grid-cols-2 mt-2" dir="rtl">
         <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full" isBlurred>
           <CardHeader className="flex justify-between px-4">
+
             <h4 className="text-xl font-medium leading-tight">{t("total")}</h4>
           </CardHeader>
 
           <CardBody className="justify-start gap-4 md:col-end-2">
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("credit")}</label>
+              <div className="flex justify-end">
+                <Checkbox onValueChange={(e) => {
+                  setInvoiceData({
+                    ...invoiceData,
+                    credit: e
+                  })
+                }} defaultSelected></Checkbox>
+              </div>
+            </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("sub_total")}</label>
               <Input readOnly value={invoiceData.subTotal} dir="rtl" labelPlacement="outside" variant="bordered" />

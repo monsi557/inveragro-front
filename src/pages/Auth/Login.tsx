@@ -97,7 +97,7 @@ export default function LoginPage(): ReactNode {
                 <div className="flex flex-col justify-center gap-1">
                   <div className="flex justify-center">
                     <Image
-                      src="/statics/logos/lg.png"
+                      src="/statics/logos/lg.jpg"
                       alt="Company Logo Image"
                       loading="lazy"
                       height={180}

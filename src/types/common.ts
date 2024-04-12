@@ -57,7 +57,7 @@ export type TAsyncIncResolver<G> = Promise<[G | undefined, ErrorObj | undefined]
 
 /** Type Single Message Response */
 export type TSMR = {
-  message: string;
+  message?: string;
 };
 
 /** Type Provider State */
@@ -146,5 +146,6 @@ export type TActionCommonBillings = {
   rnc?: string;
   currency_type_id?: number
   indirectCosts?:any
+  credit:boolean;
   
 };

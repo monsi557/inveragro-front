@@ -3,7 +3,7 @@ import { Button, Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-o
 import { createClient, getClient, updateClient } from "@/api/clients";
 import { ClientFormSchema, type ClientFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
-import { getSelectorClientStatus } from "@/api/selector";
+import { getClientOptionsSelector, getSelectorClientStatus, } from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -20,6 +20,11 @@ export default function ContextDetailsPage(): ReactNode {
   const { data: clientStatus, isLoading: clientStatusLoading } = useQuery({
     queryKey: ["select-client-status"],
     queryFn: getSelectorClientStatus,
+  });
+
+  const { data: clientOptions, isLoading: clientOptionsLoading } = useQuery({
+    queryKey: ["select-client-options"],
+    queryFn: getClientOptionsSelector,
   });
 
   const { data, isLoading } = useQuery({
@@ -57,10 +62,13 @@ export default function ContextDetailsPage(): ReactNode {
     if (isNew) {
       toast.promise(createClient(data), {
         loading: t("loading"),
-        error: t("dn_cr_cli"),
         success: (response) => {
           nav("/Clients/List", { unstable_viewTransition: true });
           return response ? response.message : "Ok";
+        },
+        error: (e) => {
+          console.log(e.message)
+          return t("dn_crtd_emp");
         },
       });
     } else {
@@ -292,6 +300,34 @@ export default function ContextDetailsPage(): ReactNode {
               size="lg"
               radius="md"
               variant="bordered"
+              label={t("client_type")}
+              disabled={!editMode}
+              isRequired={editMode}
+              isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              items={clientOptions ?? []}
+              isLoading={clientOptionsLoading}
+              errorMessage={formState.errors.client_type_id?.message}
+              // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              onChange={({ target: { value } }) => {
+                setValue("client_type_id", value)
+              }}
+
+            // {...register("status_type_id", {
+            //   onChange: ({ target: { value } }) => {
+            //     setSelectedValue(value);
+            //     return value;
+            //   },
+            // })}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select>
+            
+            <Select
+              size="lg"
+              radius="md"
+              variant="bordered"
               label={t("status")}
               disabled={!editMode}
               isRequired={editMode}
@@ -311,6 +347,8 @@ export default function ContextDetailsPage(): ReactNode {
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
+
+
 
             <Input
               size="lg"

@@ -1,16 +1,18 @@
 //import { getUniquePayroll } from "@/api/payrolls";
-import { createPayroll, getUniquePayroll } from "@/api/payrolls";
+import { createPayroll, getUniquePayroll, updatePayroll } from "@/api/payrolls";
 import { IsEditButton, SearchEmployee } from "@/components";
 //import { useAppStore } from "@/configs";
-import { TEmployee } from "@/types";
+import { TEmployee, TPayrolls } from "@/types";
 import { useActualContextID, useLang } from "@/utils";
-import { Button, Card, CardBody, Input, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Input, Modal, ModalContent, ModalFooter, ModalHeader,  useDisclosure } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
+import { z } from "zod";
 
 //import { useQuery } from "@tanstack/react-query";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
+import CommonPrintableComponent from "@/components/ui/printables/Payroll";
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
@@ -18,7 +20,7 @@ export default function ContextDetailsPage(): ReactNode {
   //const user = useAppStore((s) => s.user);
 
   const { isOpen, onOpenChange } = useDisclosure();
-
+  const [errors, setErrors] = useState<object>([])
   const { id, isNew, nav } = useActualContextID();
   const [editMode, setEditMode] = useState(isNew);
   const [employee, setEmployee] = useState<TEmployee>({
@@ -35,14 +37,25 @@ export default function ContextDetailsPage(): ReactNode {
     phone_number: ""
   })
 
-  const [payload, setPayload] = useState({
+  const [payload, setPayload] = useState<TPayrolls>({
+    ammount: 0,
     Hours_ammount: 0,
+    extra_hours_percentual: 0,
     extra_hours_unitary: 0,
+    total_payment_ammount: 0,
+    income_tax: 0,
+    fortnightly_advance: 0,
+    other_disconts: 0,
+    discounts: 0,
     create_time: "",
     Payment_type: {
       name: "", id: 0
-    }, 
-    employee_id: 0
+    },
+    payment_type_id: 1,
+    employee_id: 0,
+    ars: 0,
+    afp: 0,
+    total_income: 0
   })
 
   // Queryed Hooks
@@ -50,7 +63,7 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getUniquePayroll(id),
     queryKey: [`Inventory-Profile-details`, id],
   });
-console.log(data, isFetching)
+  console.log(data, isFetching, errors)
 
 
   //const [isLoading, setIsLoading] = useState(isFetching);
@@ -90,29 +103,83 @@ console.log(data, isFetching)
 
   };
 
+  useEffect(() => {
+    let salary = Number(employee?.salary)
+    //  let hour35 = Number(employee.salary) * payload.extra_hours_percentual * 0.35 
+
+    setPayload((old) => ({
+      ...old,
+      total_income: salary * payload.ammount,
+      discounts: Number(payload.income_tax) + Number(payload.ars) + Number(payload.afp) + Number(payload.fortnightly_advance) + Number(payload.other_disconts),
+      total_payment_ammount: Number(payload.total_income) - Number(payload.discounts)
+    })); //  let hour100 = Number(employee.salary) * payload.extra_hours_percentual * 0.99
+
+  }, [payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee?.salary,])
+
   // Form Hook
   async function legalSave() {
+
     try {
       payload.employee_id = Number(employee.id)
-      toast.promise(createPayroll(payload), {
-        loading: t("loading"),
-        error: () => {
-          // setIsLoading(() => false);
-          return t("err_cre_serv");
-        },
-        success: () => {
-           nav("/Invoicing/List", { unstable_viewTransition: true });
-          return t("dn_cre_serv");
-        },
-      });
+      payload.payment_type_id = employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1
+      if (isNew) {
+        toast.promise(createPayroll(payload), {
+          // loading: t("loading"),
+          error: (e) => {
+            // setIsLoading(() => false);
+            return t(e?.message);
+          },
+          success: () => {
+            nav("/Accounting/Payroll", { unstable_viewTransition: true });
+            return t("dn_cre_serv");
+          },
+        });
+      }else {
+        toast.promise(updatePayroll(payload, data.id), {
+          // loading: t("loading"),
+          error: (e) => {
+            // setIsLoading(() => false);
+            return t(e?.message);
+          },
+          success: () => {
+            nav("/Accounting/Payroll", { unstable_viewTransition: true });
+            return t("dn_cre_serv");
+          },
+        });
+      }
+      
     } catch (error) {
       // Los datos no son válidos, actualiza los errores
-
+      if (error instanceof z.ZodError) {
+        console.log(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}))
+        setErrors(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}));
+      }
     }
 
   }
 
+  useEffect(() => {
+    if (data && !isFetching) {
+      setPayload((old) => ({
+        ...old,
+        ammount: data.ammount,
+        Hours_ammount: data.Hours_ammount,
+        extra_hours_percentual: data.extra_hours_percentual,
+        extra_hours_unitary: data.extra_hours_unitary,
+        total_payment_ammount: data.total_payment_ammount,
+        income_tax: data.income_tax,
+        fortnightly_advance: data.fortnightly_advance,
+        otrer_disconts: data.otrer_disconts,
+        discounts: data.discounts,
+        payment_type_id: data.payment_type_id,
+        ars: data?.ars,
+        afp: data?.afp,
+      }))
 
+      setEmployee(data.Employee)
+
+    }
+  }, [data])
   return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-2">
@@ -122,6 +189,7 @@ console.log(data, isFetching)
         </div>
         <div className="flex gap-2 ">
           {/* <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} /> */}
+          <CommonPrintableComponent t={t} employee={employee} payload={payload}/>
           <IsEditButton
             t={t}
             is={editMode}
@@ -130,12 +198,13 @@ console.log(data, isFetching)
           />
         </div>
       </section>
-      <section className="grid grid-cols-2 gap-4 ">
+      <section className="grid grid-cols-1 gap-4">
         <Card isBlurred >
-          <CardBody className="grid grid-cols-1">
+          <CardBody className="grid grid-cols-1 ">
             <div className="flex justify-between">
               <p className="text-xl font-medium leading-tight">{t("emp_data")}</p>
               <SearchEmployee t={t} dataCollectorFn={dataCollectingFN} setInvoiceData={() => { }} invoiceData={[]} errors={undefined} />
+
               {/* <Button isIconOnly variant="bordered" onPress={onOpenChange}>
                 <MagnifyingGlass size={20} />
               </Button> */}
@@ -152,7 +221,7 @@ console.log(data, isFetching)
               />
               <Input
                 readOnly
-                value={employee.document}
+                value={employee?.document}
                 variant="bordered"
                 onChange={() => { }}
                 label={t("emp_doc")}
@@ -166,7 +235,7 @@ console.log(data, isFetching)
                     <select
                       disabled
                       id="doc_id_type"
-                      value={employee.Document_Type?.id}
+                      value={employee?.Document_Type?.id}
                       onChange={({ target: { value } }) => console.log(value)}
                       className="border-0 rounded-md outline-none bg-background text-small"
                     >
@@ -204,34 +273,32 @@ console.log(data, isFetching)
               /> */}
               <Input
                 readOnly
-                value={employee.contract_date}
+                value={employee?.contract_date}
                 variant="bordered"
                 onChange={() => { }}
                 labelPlacement="outside"
                 onValueChange={() => { }}
                 label={t("contract_date")}
               />
+
+
+            </div>
+          </CardBody>
+        </Card>
+
+      </section>
+      <section className="grid grid-cols-1 gap-2 md:grid-cols-2 mt-4">
+        <Card isBlurred >
+          <CardHeader className="flex justify-between px-4 ">
+            <h4 className="text-xl font-medium leading-tight">{t("income")}</h4>
+          </CardHeader>
+          <CardBody className="grid grid-cols-1">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-1">
+
+
               <Input
                 readOnly
-                value={employee.Salary_type?.name}
-                variant="bordered"
-                onChange={() => { }}
-                labelPlacement="outside"
-                onValueChange={() => { }}
-                label={t("billing_type")}
-              />
-              <Input
-                readOnly
-                value={String(employee.salary)}
-                variant="bordered"
-                onChange={() => { }}
-                labelPlacement="outside"
-                onValueChange={() => { }}
-                label={t("salary")}
-              />
-              <Input
-                readOnly
-                value={employee.Type?.name}
+                value={employee?.Type?.name}
                 variant="bordered"
                 onChange={() => { }}
                 labelPlacement="outside"
@@ -239,86 +306,132 @@ console.log(data, isFetching)
                 label={t("employee_type")}
               />
 
-            </div>
-          </CardBody>
-        </Card>
-        <Card isBlurred >
-          <CardBody className="grid grid-cols-1">
-            <div className="flex justify-between">
-              <p className="text-xl font-medium leading-tight">{t("payroll")}</p>
-
-            </div>
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-1">
               <Input
                 readOnly
-                value={payload.Payment_type.name}
+                value={employee?.Salary_type?.name}
                 variant="bordered"
                 onChange={() => { }}
-                label={t("payment_type")}
                 labelPlacement="outside"
                 onValueChange={() => { }}
-                endContent={
-                  <>
-                    <label className="sr-only" htmlFor="doc_id_type">
-
-                    </label>
-                    <select
-
-
-                      // value={payload.Payment_type.name}
-                      onChange={(e) => {
-                        onChagePayload("Payment_type", { name: "", id: e.target.value })
-                      }}
-                      className="border-0 rounded-md outline-none bg-background text-small"
-                    >
-                      <option key={1} value={1} label="Hora">
-                        Hora
-                      </option>
-                      <option key={2} value={2}>
-                        Mensual
-                      </option>
-                      <option key={3} value={3}>
-                        Contrato
-                      </option>
-                    </select>
-                  </>
-                }
+                label={t("billing_type")}
               />
               <Input
                 type="number"
-                value={String(payload.Hours_ammount)}
-                label={t("hours_ammount")}
+                value={String(payload?.ammount)}
                 variant="bordered"
                 onChange={() => { }}
-                labelPlacement="inside"
+                labelPlacement="outside"
                 onValueChange={(e) => {
-                  onChagePayload("Hours_ammount", e)
+                  return (
+                    onChagePayload("ammount", Number(e))
+                  )
+
                 }}
+                label={t("amount")}
+              />
+              <Input
+                readOnly
+                value={String(employee?.salary)}
+                variant="bordered"
+                onChange={() => { }}
+                labelPlacement="outside"
+                onValueChange={() => { }}
+                label={t("salary")}
               />
 
 
               <Input
-                value={String(payload.extra_hours_unitary)}
+                value={String(payload?.extra_hours_unitary)}
+                type="number"
                 variant="bordered"
                 onChange={() => { }}
-                labelPlacement="inside"
+                labelPlacement="outside"
                 onValueChange={(e) => { onChagePayload("extra_hours_unitary", e) }}
-                label={t("extra_hours")}
+                label={t("unitary_hours")}
               />
               <Input
-                value={payload.create_time}
-                type="date"
+                value={String(payload?.extra_hours_percentual)}
+                type="number"
                 variant="bordered"
                 onChange={() => { }}
-                labelPlacement="outside-left"
-                onValueChange={(e) => { onChagePayload("create_time", e) }}
-                label={t("payment_date")}
+                labelPlacement="outside"
+                onValueChange={(e) => { onChagePayload("extra_hours_percentual", e) }}
+                label={t("percental_hours")}
               />
+              <Input
+                readOnly
+                value={String(payload?.total_income)}
+                type="number"
+                variant="bordered"
+                onChange={() => { }}
+                labelPlacement="outside"
+                onValueChange={(e) => { onChagePayload("total_income", e) }}
+                label={t("total_income")}
+              />
+
 
             </div>
           </CardBody>
         </Card>
+        <Card isBlurred>
+          <CardHeader className="flex justify-between px-4 ">
+            <h4 className="text-xl font-medium leading-tight">{t("discounts")}</h4>
+          </CardHeader>
 
+          <CardBody className="justify-start gap-4 md:col-end-2">
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("income_tax")}</label>
+              <Input value={String(payload?.income_tax)} dir="rtl" labelPlacement="outside" variant="bordered"
+                onValueChange={(e) => { onChagePayload("income_tax", Number(e)) }}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 alight-center" dir="ltr">
+              <label className="col-span-1">{t("ARS")}</label>
+              <Input
+                dir="rtl"
+                max={100}
+                type="number"
+                defaultValue={""}
+                variant="bordered"
+                value={String(payload.ars)}
+                labelPlacement="outside"
+                onValueChange={(e) => { onChagePayload("ars", e) }}
+              />
+            </div>
+
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("AFP")}</label>
+              <Input type="number" value={String(payload?.afp)} dir="rtl" labelPlacement="outside" variant="bordered"
+                onValueChange={(e) => { onChagePayload("afp", e) }}
+
+              />
+            </div>
+
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("fortnightly_advance")}</label>
+              <Input type="number" value={String(payload?.fortnightly_advance)} dir="rtl" labelPlacement="outside" variant="bordered"
+                onValueChange={(e) => { onChagePayload("fortnightly_advance", Number(e)) }}
+              />
+            </div>
+
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("Other_discounts")}</label>
+              <Input type="number" value={String(payload?.other_disconts)} dir="rtl" labelPlacement="outside" variant="bordered"
+                onValueChange={(e) => { onChagePayload("other_disconts", Number(e)) }}
+
+              />
+            </div>
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("total_discount")}</label>
+              <Input readOnly value={String(payload?.discounts)} dir="rtl" labelPlacement="outside" variant="bordered" />
+            </div>
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("net_payable")}</label>
+              <Input readOnly value={String(payload.total_payment_ammount)} dir="rtl" labelPlacement="outside" variant="bordered" />
+            </div>
+          </CardBody>
+        </Card>
       </section>
       <Modal
         size="2xl"
@@ -328,8 +441,6 @@ console.log(data, isFetching)
         placement="auto"
         onOpenChange={onOpenChange}
       >
-
-
         <ModalContent>
           {(onClose) => (
             <>
