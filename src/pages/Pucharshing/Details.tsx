@@ -1,10 +1,10 @@
-import { IsEditButton, DetailsDOPSuppliersTable, DetailsUSDSuppliersTable, } from "@/components";
-import { Card, CardBody, CardHeader, Checkbox, Input, Tab, Tabs, } from "@nextui-org/react";
+import { IsEditButton, } from "@/components";
+import { Card, CardBody, CardHeader, Checkbox, Input} from "@nextui-org/react";
 import { PurchaseFormSchema, PurchaseFormType, } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { commonPrice, useActualContextID, useLang } from "@/utils";
+import {  useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -15,7 +15,7 @@ import HandBillingTableName from "@/components/ui/tables/HandBillingTableName";
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
-  const { t, changeLang } = useLang();
+  const { t, } = useLang();
   const { id, isNew, nav } = useActualContextID();
 
   const [purchase, setPurchaseData] = useState({

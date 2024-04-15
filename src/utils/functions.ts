@@ -8,7 +8,7 @@ import type { ErrorObj, FetchTypeData, IGPAP, IMenuOption, IUser, Repl, TAsyncIn
 import type { InfiniteData } from "@tanstack/react-query";
 import type { RouteObject } from "react-router-dom";
 import type { TFunction } from "i18next";
-import { format, parse } from 'date-fns';
+import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
 /**
