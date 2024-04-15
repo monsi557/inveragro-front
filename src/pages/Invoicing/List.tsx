@@ -47,7 +47,8 @@ export default function ContextListPage(): ReactNode {
     { name: t("billing_type"), uid: "Billing_type", className: "text-center" },
     { name: t("total_ammount"), uid: "total_ammount", className: "text-center" },
     { name: t("has_discount"), uid: "total_discount", className: "text-center" },
-    { name: t("created_by"), uid: "Employee", className: "text-center" },
+    { name: t("created_by"), uid: "Created_by", className: "text-center" },
+    { name: t("invoice_date"), uid: "invoice_date", className: "text-center" },
     { name: t("create_time"), uid: "create_time", className: "text-center" },
   ];
 
@@ -105,6 +106,7 @@ export default function ContextListPage(): ReactNode {
     const base = (page - 1) * showingItems;
     return flatData.slice(base, base + showingItems);
   }, [page, flatData, showingItems]);
+
 
   const onSearchChange = useCallback((value?: string) => {
     if (value) setFilterValue(value);
@@ -165,22 +167,31 @@ export default function ContextListPage(): ReactNode {
 
   const renderCell = useCallback((item: TInvoice, columnKey: Key) => {
     switch (columnKey) {
-      case "Employee": 
-      return <p className="text-center">{item[columnKey]?.id}</p>;
+      case "Created_by":
+        return <p className="text-center">{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
 
       case "Client":
-      return <p className="text-center">{item[columnKey]?.name}</p>;
+        return <p className="text-center">{item[columnKey]?.name}</p>;
 
       case "Billing_type":
-      return <p className="text-center">{item[columnKey]?.name}</p>;
+        return <p className="text-center">{item[columnKey]?.name}</p>;
 
       case "Payment_type":
         return <p className="text-center">{item[columnKey]?.name}</p>;
-        
+
+      case "invoice_date":
+        // @ts-ignore
+        return <p className="text-center"> {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
+      case "create_time":
+        // @ts-ignore
+        return <p className="text-center"> {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
       default:
         return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
+  
 
   const bottomContent = useMemo(() => {
     const totalPages = showingItems === 50 && flatData.length % 5 === 0 && flatData.length % 2 === 0 ? pages + 1 : pages;
@@ -223,57 +234,57 @@ export default function ContextListPage(): ReactNode {
 
   return (
     <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
-    <Tab key="DOP" title={t("DOP")}>
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Invoice's Maintenance Table"
-      classNames={{ wrapper: "max-h-[382px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items.filter((item)=> item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
-    </Tab>
-    <Tab key="USD" title={t("USD")}>
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Invoice's Maintenance Table"
-      classNames={{ wrapper: "max-h-[382px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items.filter((item)=> item?.currency_type_id === 2)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
-    </Tab>
-  </Tabs>
-    
+      <Tab key="DOP" title={t("DOP")}>
+        <Table
+          isCompact
+          topContent={topContent}
+          topContentPlacement="outside"
+          bottomContent={bottomContent}
+          onRowAction={rowClickHandler}
+          bottomContentPlacement="outside"
+          aria-label="Invoice's Maintenance Table"
+          classNames={{ wrapper: "max-h-[382px]" }}
+        >
+          <TableHeader columns={columns}>
+            {(column) => (
+              <TableColumn key={column.uid} className={column.className}>
+                {column.name}
+              </TableColumn>
+            )}
+          </TableHeader>
+          <TableBody items={items.filter((item) => item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+            {(item) => (
+              <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </Tab>
+      <Tab key="USD" title={t("USD")}>
+        <Table
+          isCompact
+          topContent={topContent}
+          topContentPlacement="outside"
+          bottomContent={bottomContent}
+          onRowAction={rowClickHandler}
+          bottomContentPlacement="outside"
+          aria-label="Invoice's Maintenance Table"
+          classNames={{ wrapper: "max-h-[382px]" }}
+        >
+          <TableHeader columns={columns}>
+            {(column) => (
+              <TableColumn key={column.uid} className={column.className}>
+                {column.name}
+              </TableColumn>
+            )}
+          </TableHeader>
+          <TableBody items={items.filter((item) => item?.currency_type_id === 2)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+            {(item) => (
+              <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </Tab>
+    </Tabs>
+
   );
 }

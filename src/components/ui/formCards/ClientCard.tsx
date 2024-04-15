@@ -35,18 +35,18 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
   const [phone, setPhone] = useState<string>("");
   const [direction, setDirection] = useState<string>("");
   const [document_type_id, setDocument_type_id] = useState<string>("");
-  
+
 
   const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
     const nuevosCostosIndirectos = {
       ...indirectCosts,
-      [propiedad]: { cant: cantidad, price: precio , total: precio * cantidad, id: indirectCosts[propiedad].id}
+      [propiedad]: { cant: cantidad, price: precio, total: precio * cantidad, id: indirectCosts[propiedad].id }
     };
 
     // Actualizar el estado de los costos indirectos con el nuevo objeto creado
     setIndirectCosts(nuevosCostosIndirectos);
-   
+
   };
   // Functions
   function rowHandleClick(incData?: TClients) {
@@ -66,9 +66,9 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
       setDirection(() => data.address ?? "");
       setPhone(() => data.phone_number ?? "");
       setDocument_type_id(() => (data && data.Document_Type ? data.Document_Type.id + "" : ""));
-     
+
     }
-    setInvoiceData((old: any)=>({...old, indirectCosts }))
+    setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
 
   const rows = [
@@ -158,6 +158,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
               <Input
                 readOnly
                 value={name}
+                errorMessage={errors?.name}
                 label={t("name")}
                 variant="bordered"
                 onChange={() => { }}
@@ -206,6 +207,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
                 labelPlacement="outside"
                 onValueChange={() => { }}
                 label={t("phone_number")}
+                errorMessage={errors?.phone_number}
               />
               <Input
                 readOnly
@@ -233,8 +235,9 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
               }}
               labelPlacement="outside"
               errorMessage={errors?.currency_type_id}
-              selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "1"}
+            // selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "0"}
             >
+
               <SelectItem key={1} value={1}>
                 DOP
               </SelectItem>
@@ -247,7 +250,6 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
               isRequired
               variant="bordered"
               label={t("pay_type")}
-
               onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
               labelPlacement="outside"
               errorMessage={errors?.payment_type_id}
@@ -296,6 +298,20 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
 
               }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
             </div> : ""}
+
+            <Input
+              type="date"
+              label={t("bill_date")}
+              errorMessage={errors?.invoice_date}
+              variant="bordered"
+              onChange={(e) => {
+                setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
+
+              }}
+              labelPlacement="outside"
+              onValueChange={() => { }}
+            />
+
           </CardBody>
 
         </Card>
@@ -341,7 +357,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
                           variant="bordered"
                           value={indirectCosts[item.key].price.toString()} // Mostrar el precio actual de technical_direction
                           onChange={({ target: { value } }) => {
-                          
+
                             const nuevoPrecio = value; // Convertir el valor a un número entero
                             actualizarCostosIndirectos(item.key, indirectCosts[item.key].cant, Number(nuevoPrecio));
                           }}

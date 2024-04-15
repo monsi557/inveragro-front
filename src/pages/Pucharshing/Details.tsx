@@ -1,15 +1,15 @@
-import { IsEditButton,  DetailsDOPSuppliersTable, DetailsUSDSuppliersTable,} from "@/components";
-import {  Card, CardBody, CardHeader, Checkbox, Input, Tab, Tabs, } from "@nextui-org/react";
+import { IsEditButton, DetailsDOPSuppliersTable, DetailsUSDSuppliersTable, } from "@/components";
+import { Card, CardBody, CardHeader, Checkbox, Input, Tab, Tabs, } from "@nextui-org/react";
 import { PurchaseFormSchema, PurchaseFormType, } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useActualContextID, useLang } from "@/utils";
+import { commonPrice, useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { createPucharse, getPucharse, updatePucharse } from "@/api/pucharshing";
-import {  TPricingsTableItem, TSuppliers, } from "@/types";
+import { TPricingsTableItem, TSuppliers, } from "@/types";
 import SupplierSideCard from "@/components/ui/formCards/SupplierCard";
 import HandBillingTableName from "@/components/ui/tables/HandBillingTableName";
 
@@ -18,21 +18,24 @@ export default function ContextDetailsPage(): ReactNode {
   const { t, changeLang } = useLang();
   const { id, isNew, nav } = useActualContextID();
 
+  const [purchase, setPurchaseData] = useState({
+    subtotal: 0
+  })
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
   const [supplier, setSupplier] = useState<TSuppliers>();
- 
+
 
   // Input manager sampled status
 
   // Queryed Hooks
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetching } = useQuery({
     queryKey: [`Purchase-${id}`],
     queryFn: () => getPucharse(id),
   });
 
   // Form Hook
-  const {  handleSubmit, reset, setValue, getValues} = useForm<PurchaseFormType>({
+  const { handleSubmit, reset, setValue } = useForm<PurchaseFormType>({
     resolver: zodResolver(PurchaseFormSchema),
     defaultValues: {
       id: 0,
@@ -50,35 +53,39 @@ export default function ContextDetailsPage(): ReactNode {
 
   // State
   const [editMode, setEditMode] = useState(isNew);
- // const [selectedValue, setSelectedValue] = useState("1");
+  // const [selectedValue, setSelectedValue] = useState("1");
 
   // Functions
   function handleManifest(data: PurchaseFormType) {
-    console.log(supplier)
-  let dt = {
-    supplier_id: supplier?.id, 
-    credit: getValues().credit, 
-    subTotal: 0,
-    total:0,
-    item: content
-  }
-  console.log(dt)
+
+    if (!supplier) toast.error(t('select_supplier'))
+    let dt = {
+      supplier_id: Number(supplier?.id),
+      credit: data.credit,
+      subTotal: 0,
+      total: purchase?.subtotal,
+      items: content
+    }
+    console.log(dt.credit)
     if (isNew) {
-      toast.promise(createPucharse(data), {
+      toast.promise(createPucharse(dt), {
         loading: t("loading"),
-        error: t("dn_cr_sup"),
         success: (response) => {
-          nav("Pucharshing/List", { unstable_viewTransition: true });
-          return response ? response.message : "Ok";
+          nav("/Pucharshing/List", { unstable_viewTransition: true });
+          return response ? response?.message : "Ok";
+        },
+        error: () => {
+          // setIsLoading(() => false);
+          return t("err_upt_serv");
         },
       });
     } else {
-      toast.promise(updatePucharse({ ...data }), {
+      toast.promise(updatePucharse(dt, id), {
         loading: t("loading"),
         error: t("dn_up_sup"),
         success: (response) => {
-          nav("Pucharshing/List", { unstable_viewTransition: true });
-          return response ? response.message : "Ok";
+          nav("/Pucharshing/List", { unstable_viewTransition: true });
+          return response ? response?.message : "Ok";
         },
       });
     }
@@ -98,7 +105,9 @@ export default function ContextDetailsPage(): ReactNode {
 
   function formClean() {
     reset();
-   
+    setSupplier({})
+    setContent([])
+
   }
 
   function handleAdd() {
@@ -116,6 +125,8 @@ export default function ContextDetailsPage(): ReactNode {
       },
     ]);
   }
+
+
 
   function deleteItem(item?: TPricingsTableItem): void {
     setContent((old) => structuredClone(old)?.filter((x) => x.id !== item?.id));
@@ -158,12 +169,32 @@ export default function ContextDetailsPage(): ReactNode {
     if (data && !isLoading) {
 
       setValue("id", id);
+      setContent(data.items)
+      setSupplier(data.Supplier)
+      setValue("credit", data?.credit ? data.credit : false )
+      if (data.Supplier?.id) {
+        setValue("supplier_id", data.Supplier?.id)
+      }
+
     }
-  }, [data]);
+  }, [data, isFetching]);
 
 
- 
-  return (
+  useEffect(() => {
+    if (data && !isFetching) {
+      const subTotal = content.reduce(
+        (prev, curr) => (parseFloat(curr.singlePrice + "") + prev) * parseFloat(curr.quantity + ""),
+        0.0
+      );
+      //  const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
+      //const preSum = parseFloat(subTotal - discountable + "");
+      //  const ITBIS = !isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
+
+      setPurchaseData({ subtotal: subTotal });
+    }
+  }, [content]);
+
+  return (  
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-4">
         <div className="flex gap-2 mt-2 font-bold">
@@ -173,7 +204,7 @@ export default function ContextDetailsPage(): ReactNode {
         <IsEditButton t={t} is={editMode} pressAction={editMode ? legalSave : macroClick} />
       </section>
       {/* <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2"> */}
-      <SupplierSideCard  t={t} formRef={formRef} handleManifest={handleManifest} handleSubmit={handleSubmit} formClean={formClean} isNew={isNew} isLoading={isLoading} supplier={supplier} setSupplier={setSupplier}/>
+      <SupplierSideCard t={t} formRef={formRef} handleManifest={handleManifest} handleSubmit={handleSubmit} formClean={formClean} isNew={isNew} isLoading={isLoading} supplier={supplier} setSupplier={setSupplier} />
 
       <HandBillingTableName
         t={t}
@@ -183,7 +214,7 @@ export default function ContextDetailsPage(): ReactNode {
         updateItemQty={updateItemQty}
 
       />
-         <section className="grid grid-cols-2 mt-2" dir="rtl">
+      <section className="grid grid-cols-2 mt-2" dir="rtl">
         <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full" isBlurred>
           <CardHeader className="flex justify-between px-4">
 
@@ -196,13 +227,13 @@ export default function ContextDetailsPage(): ReactNode {
               <div className="flex justify-end">
                 <Checkbox onValueChange={(e) => {
                   setValue("credit", e)
-                }} defaultSelected></Checkbox>
+                }} defaultSelected={data?.credit}></Checkbox>
               </div>
             </div>
-            <div className="grid grid-cols-2" dir="ltr">
+            {/* <div className="grid grid-cols-2" dir="ltr">
               <label>{t("sub_total")}</label>
               <Input readOnly value={"543"} dir="rtl" labelPlacement="outside" variant="bordered" />
-            </div>
+            </div> */}
 
             {/* <div className="grid grid-cols-2" dir="ltr">
               <label className="col-span-1">{t("total_discount")}</label>
@@ -224,15 +255,15 @@ export default function ContextDetailsPage(): ReactNode {
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("total")}</label>
-              <Input   type="number" readOnly value={"24"} dir="rtl" labelPlacement="outside" variant="bordered" />
+              <Input type="number" readOnly value={String(purchase?.subtotal)} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
           </CardBody>
         </Card>
       </section>
-    
+
       {/* </section> */}
 
-      <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
+      {/* <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("DOP")}>
           <DetailsDOPSuppliersTable
             t={t}
@@ -251,8 +282,8 @@ export default function ContextDetailsPage(): ReactNode {
             isDisabled={editMode || isLoading || isNew}
           />
         </Tab>
-      </Tabs>
- 
+      </Tabs> */}
+
 
     </section>
 

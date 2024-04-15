@@ -1,7 +1,7 @@
 import { appFetch, queryfy } from "@/utils";
 
 import type { IGPAP, TIncType, TInvoice } from "@/types";
-import { InvoiceFormType } from "@/configs";
+import { InvoiceFormType, SalesReportFormType } from "@/configs";
 
 export async function getAllInvoice(csr?: number, query?: string): TIncType<IGPAP<TInvoice>> {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
@@ -49,6 +49,19 @@ export async function createInvoice(data?: InvoiceFormType): TIncType<TInvoice> 
     body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+export async function reportSales(csr?: number, data?: any) {
+  console.log(data, "aww") 
+  const [response, error] = await appFetch<any>({
+    httpMethod: "POST",
+    uri: `Invoices/SalesByMounth?currPage=${csr}`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  console.log(response, error) 
   if (error) throw new Error(error.message);
   return response;
 }

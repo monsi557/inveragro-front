@@ -31,6 +31,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
+    currency_type_id:1,
     credit: false,
     EmployeeId: user?.id,
     BillingId: id,
@@ -82,7 +83,9 @@ export default function ContextDetailsPage(): ReactNode {
   // Ref's
 
   // Form Hook
-  async function legalSave() {
+  async function legalSave() { 
+    if (!invoiceData.ClientId) toast.error("select_client")
+      
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -98,9 +101,8 @@ export default function ContextDetailsPage(): ReactNode {
       rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc : "",
       invoice_items: content,
       indirect_costs: indirectCosts,
-      credit: invoiceData?.credit
-
-
+      credit: invoiceData?.credit,
+      invoice_date: invoiceData?.invoice_date
     }
 
     try {
@@ -109,8 +111,9 @@ export default function ContextDetailsPage(): ReactNode {
       if (isNew) {
         toast.promise(createInvoice(updatedata), {
           loading: t("loading"),
-          error: () => {
+          error: (e) => {
             setIsLoading(() => false);
+            console.log(e)
             return t("err_cre_serv");
           },
           success: () => {
@@ -120,7 +123,6 @@ export default function ContextDetailsPage(): ReactNode {
         });
       }
       else {
-
         toast.promise(updateInvoice(updatedata, data.id), {
           loading: t("loading"),
           error: () => {
@@ -239,7 +241,8 @@ export default function ContextDetailsPage(): ReactNode {
         payment_type_id: data?.payment_type_id,
         currency_type_id: data?.currency_type_id,
         rnc: data?.rnc,
-        ClientId: !isNew ? data?.Client.id : 1
+        ClientId: !isNew ? data?.Client.id : 1,
+        credit: data.credit
       })
 
       if (!isNew) {
@@ -258,6 +261,7 @@ export default function ContextDetailsPage(): ReactNode {
     }
     setIsLoading((_) => false);
   }, [data, isFetching]);
+  
 
   useEffect(() => {
     if (data && !isFetching) {
@@ -328,7 +332,9 @@ export default function ContextDetailsPage(): ReactNode {
                     ...invoiceData,
                     credit: e
                   })
-                }} defaultSelected></Checkbox>
+                }} isSelected={invoiceData?.credit} >
+
+                </Checkbox>
               </div>
             </div>
             <div className="grid grid-cols-2" dir="ltr">

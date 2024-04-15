@@ -36,15 +36,28 @@ export async function createPucharse(data: PurchaseFormType): TIncType<TSMR> {
   return response; 
 }
 
-export async function updatePucharse(data: PurchaseFormType): TIncType<TSMR> {
+export async function updatePucharse(data: PurchaseFormType, id:string): TIncType<TSMR> {
   const [response, err] = await appFetch<TSMR>({
     hasAuth: true,
     httpMethod: "PATCH",
-    uri: `Pucharshing/Update/${data.id}`,
+    uri: `Pucharshing/Update/${id}`,
     extraHeaders: [{ "Content-Type": "application/json" }],
     body: sanitize(data, JSON.stringify, ["status_type", "_count", "id"]),
   });
 
   if (err) throw new Error(err.message);
+  return response;
+}
+
+export async function reportShopping(csr?: number, data?: any) {
+   
+  const [response, error] = await appFetch<any>({
+    httpMethod: "POST",
+    uri: `Pucharshing/ShoppingByMounth?currPage=${csr}`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  console.log(response, error) 
+  if (error) throw new Error(error.message);
   return response;
 }

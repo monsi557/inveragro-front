@@ -1,7 +1,168 @@
-import { ReactNode } from "react";
+import  { Key, ReactNode, useCallback, useMemo, useState } from "react";
+import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell,  Button } from "@nextui-org/react";
 
-export default function ContextListPage(): ReactNode {
-  // Hooks
 
-  return <></>;
+import { useLang, useTablePagination } from "@/utils";
+
+//import { useNavigate } from "react-router-dom";
+import { reportSales } from "@/api/invoicing";
+import SelectMonth from "@/components/common/SelectMonth";
+import SelectDay from "@/components/common/SelectDay";
+import SelectYear from "@/components/common/SelectYear";
+import { reportShopping } from "@/api/pucharshing";
+//import { useNavigate } from "react-router-dom";
+
+
+export default function App() {
+
+
+  // Internal State
+  const [page, setPage] = useState(1);
+  const [queryValue, setQueryValue] = useState({
+    start_day: 1,
+    start_mounth: 10,
+    start_year: 1700,
+    end_day: 1,
+    end_mounth: 1,
+    end_year: 3025
+  });
+// Hooks
+///const nav = useNavigate();
+const { t,  } = useLang();
+
+// Internal State
+
+
+const [showingItems,] = useState(10);
+
+
+// Queryed Hooks
+const { flatData, refetch } = useTablePagination<any>({
+  queryKey: ["PayrollCommonList", queryValue],
+  queryCaller: (pageParam: number) => reportShopping(pageParam, queryValue),
+});
+
+// Constants
+
+//const pages: number = Math.ceil(flatData.data.length / showingItems);
+
+// Functions
+
+function voidRefetch() {
+  refetch();
+  setPage(1);
+}
+
+
+
+
+
+
+
+
+
+// Memo Based Components
+const items = useMemo(() => {
+  const base = (page - 1) * showingItems;
+  return flatData.slice(base, base + showingItems);
+}, [page, flatData, showingItems]);
+
+console.log(items)
+
+
+  const changeFilter = (propiedad: any, value: any) => {
+    // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
+    const payloadata = {
+      ...queryValue,
+      [propiedad]: value
+    };
+    setQueryValue(payloadata);
+  }
+
+  const renderCell = useCallback((item: any, columnKey: Key) => {
+    switch (columnKey) {
+      case "Created_by":
+        return <p className="text-center">{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
+
+      case "Client":
+        return <p className="text-center">{item[columnKey]?.name}</p>;
+
+      case "Billing_type":
+        return <p className="text-center">{item[columnKey]?.name}</p>;
+
+      case "Payment_type":
+        return <p className="text-center">{item[columnKey]?.name}</p>;
+
+      case "invoice_date":
+        // @ts-ignore
+        return <p className="text-center"> {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
+      case "create_time":
+        // @ts-ignore
+        return <p className="text-center"> {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
+      default:
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
+    }
+  }, []);
+  
+
+
+  return (<>
+    <div>
+      <p className="text-xl font-medium leading-tight">{t("report_shopping")}</p>
+
+    </div>
+    <div >
+      <section className="grid grid-cols-3 gap-3 my-3 ">
+        <SelectDay label={t("start_day")} name="start_day" setValue={changeFilter} />
+        <SelectMonth name="start_mounth" setValue={changeFilter} />
+        <SelectYear name="start_year" setValue={changeFilter} />
+
+      </section>
+      <section className="grid grid-cols-3 gap-3 my-3 ">
+        <SelectDay label={t("end_day")} name="end_day" setValue={changeFilter} />
+        <SelectMonth name="end_mounth" setValue={changeFilter} />
+        <SelectYear name="end_year" setValue={changeFilter} />
+
+      </section>
+    </div>
+    <Button color="primary" onPress={voidRefetch} className="my-4" variant="ghost">
+      {t("search")}
+    </Button>
+    <Table
+      aria-label="Example table with client side pagination"
+
+      // bottomContent={
+      //   <div className="flex w-full justify-center">
+      //     <Pagination
+      //       isCompact
+      //       showControls
+      //       showShadow
+      //       color="secondary"
+      //       page={page}
+      //       total={pages}
+      //       onChange={(page) => setPage(page)}
+      //     />
+      //   </div>
+      // }
+      // classNames={{
+      //   wrapper: "min-h-[422px]",
+      // }}
+    >
+      <TableHeader>
+        <TableColumn key="year">{t("year")}</TableColumn>
+        <TableColumn key="mounth">{t("mounth")}</TableColumn>
+        <TableColumn key="total">{t("total")}</TableColumn>
+      </TableHeader>
+      <TableBody items={items}>
+        {(item) => (
+          <TableRow key={item.key}>
+            {(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}
+          </TableRow>
+        )}
+      </TableBody>
+    </Table>
+  </>
+  );
 }

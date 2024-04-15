@@ -146,6 +146,7 @@ export type TActionCommonBillings = {
   rnc?: string;
   currency_type_id?: number
   indirectCosts?:any
-  credit:boolean;
+  credit?:boolean;
+  invoice_date?: any;
   
 };

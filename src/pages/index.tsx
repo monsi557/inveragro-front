@@ -253,6 +253,33 @@ export const TOTAL_APP_ROUTES: Array<RouteObject> = [
     ],
   },
 
+  // Reporting
+  {
+    path:"/Reporting",
+    caseSensitive:true,
+    errorElement: <Error500 />,
+    element: <AccountingRootElement />,
+    children: [
+      {
+        path: "Sales",
+        element: <AccountingSalesListPage />
+      },
+      {
+        path: "Sales/:id",
+        element:  <AccountingSalesDetailPage />
+      },
+      {
+        path: "Shopping",
+        element:  <AccountingProfitListPage />
+      },
+      {
+        path: "Shopping/:id",
+        element: <AccountingProfitDetailPage />,
+      }
+    ]
+    
+  },
+
   // Accounting
   {
     path: "/Accounting",

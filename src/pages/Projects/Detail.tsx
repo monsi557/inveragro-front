@@ -117,7 +117,6 @@ export default function ContextDetailsPage(): ReactNode {
   // Effect
 
   useEffect(() => {
-    console.log(data)
     if (data && !isFetching) {
 
       setValue("id", id);
@@ -133,7 +132,7 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("end_date", data?.end_date);
     }
     setIsLoading((_) => false);
-  }, [data]);
+  }, [data, isFetching]);
 
   return (
     <section className="text-foreground">

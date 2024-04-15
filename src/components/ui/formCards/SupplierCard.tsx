@@ -9,11 +9,11 @@ import {
     ModalFooter,
     ModalContent,
     useDisclosure,
-   
+
 
 } from "@nextui-org/react";
 
-import type {  TSuppliers } from "@/types";
+import type { TSuppliers } from "@/types";
 import SupplierSearchTable from "../tables/SupplierSearchDataTable";
 import { ReactElement } from "react";
 
@@ -22,7 +22,7 @@ export default function SupplierSideCard({ t, formRef, handleSubmit, handleManif
     const { isOpen, onOpenChange } = useDisclosure();
 
     // Input manager sampled status
-   
+
 
     // Functions
     function rowHandleClick(incData?: TSuppliers) {

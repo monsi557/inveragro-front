@@ -8,6 +8,8 @@ import type { ErrorObj, FetchTypeData, IGPAP, IMenuOption, IUser, Repl, TAsyncIn
 import type { InfiniteData } from "@tanstack/react-query";
 import type { RouteObject } from "react-router-dom";
 import type { TFunction } from "i18next";
+import { format, parse } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 /**
  * Fetch interceptor
@@ -299,4 +301,15 @@ export function generateSerial(initialStr: string, id?: string | number) {
 export function generateSingleSerial(id?: string | number) {
   const instresectGenId = (id === "new" ? "001" : id) + "";
   return "0".repeat(9 - instresectGenId.length) + instresectGenId;
+}
+
+
+export function getNameMonthByNumber(numberMonth:number, idioma = 'en') {
+  // Crear una fecha usando el número de mes y un año y día arbitrarios
+  const fecha = new Date(2000, numberMonth - 1, 1);
+
+  // Formatear la fecha para obtener el nombre del mes en el idioma especificado
+  const nombreMes = format(fecha, 'MMMM', { locale: idioma === 'es' ? es : undefined });
+
+  return nombreMes;
 }

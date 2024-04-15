@@ -22,6 +22,7 @@ export type TInventory = {
   description?: string;
   Status?: TGIdNamePair;
   quantity_alert?: number;
+  month?: any;
 };
 
 export type TProjects = {
@@ -73,6 +74,7 @@ export type TSuppliers = {
 };
 
 export type TPucharshing = {
+  items: TPricingsTableItem[];
   id?: number;
   Supplier?: TSuppliers;
   supplier_id?: number;
@@ -150,6 +152,7 @@ export type TInvoice = {
   Client?: { id?: number; company_name?: string; RNC?: string; name?: string };
   Created_by?: { first_name?: string; last_name?: string; };
   currency_type_id?: number;
+  invoice_date?: Date;
 
 };
 

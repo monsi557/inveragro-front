@@ -207,7 +207,8 @@ export const InvoiceFormSchema = Z.object({
   rnc:  Z.string(),
   invoice_items: Z.any(),
   indirect_costs: Z.any(),
-  credit: Z.boolean()
+  credit: Z.any(),
+  invoice_date: Z.any()
 }).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
   message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
   path: ['rnc']
@@ -215,3 +216,16 @@ export const InvoiceFormSchema = Z.object({
 });
 
 export type InvoiceFormType = Z.infer<typeof InvoiceFormSchema>;
+
+
+export const SalesReportFormSchema = Z.object({
+ start_day:Z.number(),
+ start_mounth:Z.number(),
+ start_year:Z.number(),
+
+ end_day:Z.number(),
+ end_mounth:Z.number(),
+ end_year:Z.number()
+})
+
+export type SalesReportFormType = Z.infer<typeof SalesReportFormSchema>;

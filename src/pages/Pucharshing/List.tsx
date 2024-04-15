@@ -41,9 +41,10 @@ export default function ContextListPage(): ReactNode {
   const columns: GTableHeader<TPucharshing> = [
     { uid: "id", name: t("id") },
     {uid: "Supplier", name: t("supplier")},
-    {uid:"subTotal", name: t("Subtotal")},
-    {uid:"total", name: t("Total")},
+  //  {uid:"subTotal", name: t("Subtotal")},
+   
     { uid: "create_time", name: t("create_time") },
+    {uid:"total", name: t("Total")},
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);

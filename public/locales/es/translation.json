@@ -201,7 +201,7 @@
      "total_payment": "Total Monto Pagado",
      "model": "Modelo del equipo",
      "brand": "Marca del equipo",
-     "year": "Año del equipo",
+     "year": "Año",
      "start_date": "Fecha de inicio",
      "end_date": "Fecha de termino",
      "chasis": "Número de chasis",
@@ -263,5 +263,17 @@
      "accounts_payable":"Cuentas por pagar",
      "credit":"Credito",
      "other_disconts": "Otros descuentos",
-     "purcharse_data":"Datos de la compra"
+     "purcharse_data":"Datos de la compra",
+     "report_sales":"Reporte de ventas",
+     "start_day": "Dia de inicio",
+     "start_month": "Mes de inicio",
+     "start_year": "Año de inicio",
+     "end_day": "Dia final",
+     "end_month": "Mes final",
+     "end_year": "Año final",
+     "select_day":"Seleccione el dia", 
+     "select_month":"Seleccione el mes",
+     "select_year":"Seleccione el año",
+     "report_shopping":"Reporte de compras"
+
 }
