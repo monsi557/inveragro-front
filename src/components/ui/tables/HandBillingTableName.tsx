@@ -93,7 +93,7 @@ export default function HandBillingTableName(props: IBillingTableProps): ReactNo
         case "total":
           return (
             <p className="text-end">
-              {commonPrice(parseFloat(item.quantity.toString() ?? "1") * (parseFloat(item.singlePrice) ?? 1))}
+              {commonPrice(parseFloat(item.quantity.toString() ?? "1") * (parseFloat(item.singlePrice.toString()) ?? 1))}
             </p>
           );
         case "Actions":

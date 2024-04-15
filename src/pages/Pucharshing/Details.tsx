@@ -1,10 +1,10 @@
 import { IsEditButton, } from "@/components";
-import { Card, CardBody, CardHeader, Checkbox, Input} from "@nextui-org/react";
+import { Card, CardBody, CardHeader, Checkbox, Input } from "@nextui-org/react";
 import { PurchaseFormSchema, PurchaseFormType, } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import {  useActualContextID, useLang } from "@/utils";
+import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -66,7 +66,7 @@ export default function ContextDetailsPage(): ReactNode {
       total: purchase?.subtotal,
       items: content
     }
-    console.log(dt.credit)
+
     if (isNew) {
       toast.promise(createPucharse(dt), {
         loading: t("loading"),
@@ -117,7 +117,7 @@ export default function ContextDetailsPage(): ReactNode {
         id: old.length + 1,
         itemId: null,
         name: "",
-        singlePrice: "0",
+        singlePrice: 0,
         description: "",
         quantity: 1,
         total: 0,
@@ -155,7 +155,7 @@ export default function ContextDetailsPage(): ReactNode {
         break;
 
       case "singlePrice":
-        clone[manipulatedIdx]["singlePrice"] = value;
+        clone[manipulatedIdx]["singlePrice"] = Number(value);
         clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]);
         break;
       case "total":
@@ -167,14 +167,16 @@ export default function ContextDetailsPage(): ReactNode {
 
   useEffect(() => {
     if (data && !isLoading) {
-
-      setValue("id", id);
-      setContent(data.items)
-      setSupplier(data.Supplier)
-      setValue("credit", data?.credit ? data.credit : false )
-      if (data.Supplier?.id) {
-        setValue("supplier_id", data.Supplier?.id)
+      if (!isNew) {
+        setValue("id", id);
+        setContent(data?.items)
+        setSupplier(data?.Supplier)
+        setValue("credit", data?.credit ? data.credit : false)
+        if (data?.Supplier?.id) {
+          setValue("supplier_id", data.Supplier?.id)
+        }
       }
+
 
     }
   }, [data, isFetching]);
@@ -194,7 +196,7 @@ export default function ContextDetailsPage(): ReactNode {
     }
   }, [content]);
 
-  return (  
+  return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-4">
         <div className="flex gap-2 mt-2 font-bold">

@@ -200,7 +200,7 @@ export type TPricingsTableItem = {
   total: number;
   quantity: number;
   description: string;
-  singlePrice: string;
+  singlePrice: number;
   itemId: number | null;
 };
 

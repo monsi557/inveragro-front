@@ -199,7 +199,7 @@ export default function ContextDetailsPage(): ReactNode {
         id: old.length + 1,
         itemId: null,
         name: "",
-        singlePrice: "0",
+        singlePrice: 0,
         description: "",
         quantity: 1,
         total: 0,

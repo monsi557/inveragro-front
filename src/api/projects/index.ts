@@ -13,6 +13,7 @@ export async function getAllProjects(csr?: number, query?: string): TIncType<IGP
 }
 
 export async function createProject(data?: ProjectFormType): TIncType<TSMR> {
+  console.log(data)
   const [response, error] = await appFetch<any>({
     httpMethod: "POST",
     uri: `Projects/Create`,

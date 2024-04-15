@@ -44,7 +44,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Form Hooks
 
-  const { formState, control, handleSubmit, setValue, } = useForm<ProjectFormType>({
+  const { formState, control, setValue,getValues } = useForm<ProjectFormType>({
     resolver: zodResolver(ProjectFormSchema),
     defaultValues: {
       id: 0,
@@ -69,6 +69,7 @@ export default function ContextDetailsPage(): ReactNode {
   const formRef = useRef<HTMLFormElement>(null);
 
   // Functions
+  console.log()
 
   function legalSave() {
     const curr = formRef.current;
@@ -82,36 +83,41 @@ export default function ContextDetailsPage(): ReactNode {
     }
   }
 
-  function handleManifest(data: ProjectFormType) {
-    console.log(data)
+  function handleManifest() {
+    
     setIsLoading(true);
-    if (isNew) {
-      toast.promise(createProject(data), {
-        loading: t("loading"),
-        error: () => {
-          setIsLoading(false);
-          return t("dn_crtd_emp");
-        },
-        success: (response) => {
-          setIsLoading(false);
-          nav("/Projects/List", { unstable_viewTransition: true });
-          return response ? response.message : "Ok";
-        },
-      });
-    } else {
-      toast.promise(updateProject({ ...data }), {
-        loading: t("loading"),
-        error: () => {
-          setIsLoading(false);
-          return t("dn_uptd_emp");
-        },
-        success: (response) => {
-          setIsLoading(false);
-          nav("/Projects/List", { unstable_viewTransition: true });
-          return response ? response.message : "Ok";
-        },
-      });
+    try {
+      if (isNew) {
+        toast.promise(createProject(getValues()), {
+          loading: t("loading"),
+          error: () => {
+            setIsLoading(false);
+            return t("dn_crtd_emp");
+          },
+          success: (response) => {
+            setIsLoading(false);
+            nav("/Projects/List", { unstable_viewTransition: true });
+            return response ? response.message : "Ok";
+          },
+        });
+      } else {
+        toast.promise(updateProject(getValues()), {
+          loading: t("loading"),
+          error: () => {
+            setIsLoading(false);
+            return t("dn_uptd_emp");
+          },
+          success: (response) => {
+            setIsLoading(false);
+            nav("/Projects/List", { unstable_viewTransition: true });
+            return response ? response.message : "Ok";
+          },
+        });
+      }
+    } catch (error) {
+      console.log(error)
     }
+ 
   }
 
   // Effect
@@ -133,7 +139,6 @@ export default function ContextDetailsPage(): ReactNode {
     }
     setIsLoading((_) => false);
   }, [data, isFetching]);
-
   return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-6">
@@ -150,7 +155,9 @@ export default function ContextDetailsPage(): ReactNode {
             <p>{t("pro_data")}</p>
             <form
               ref={formRef}
-              onSubmit={handleSubmit(handleManifest)}
+              onSubmit={()=> {
+                handleManifest()
+              }}
               className="grid gap-4 mt-4 md:grid-cols-2 sm:grid-cols-1"
             >
               <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
