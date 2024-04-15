@@ -5,7 +5,6 @@ import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell,  Butto
 import { useLang, useTablePagination } from "@/utils";
 
 //import { useNavigate } from "react-router-dom";
-import { reportSales } from "@/api/invoicing";
 import SelectMonth from "@/components/common/SelectMonth";
 import SelectDay from "@/components/common/SelectDay";
 import SelectYear from "@/components/common/SelectYear";

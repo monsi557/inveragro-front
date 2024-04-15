@@ -1,7 +1,7 @@
 import { appFetch, queryfy } from "@/utils";
 
 import type { IGPAP, TIncType, TInvoice } from "@/types";
-import { InvoiceFormType, SalesReportFormType } from "@/configs";
+import { InvoiceFormType,} from "@/configs";
 
 export async function getAllInvoice(csr?: number, query?: string): TIncType<IGPAP<TInvoice>> {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
