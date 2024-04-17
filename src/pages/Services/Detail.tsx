@@ -1,7 +1,7 @@
 import { IsEditButton, Input, Textarea, DetailsDOPServicesTable, DetailsUSDServicesTable } from "@/components";
 import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
 import { createService, getServiceById, updateService } from "@/api/services";
-import { getPoolSelector, getServiceStatusSelector } from "@/api/selector";
+import { getCurrencyOptionsSelector, getPoolSelector, getServiceStatusSelector } from "@/api/selector";
 import { type ReactNode, useRef, useState, useEffect } from "react";
 import { ServiceFormSchema, ServiceFormType } from "@/configs";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -31,9 +31,16 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getServiceById(id),
     queryKey: [`Action-Status-Page-${id}`],
   });
+
+  const { data: currencyOptions, isLoading: currencyOptionsLoading } = useQuery({
+    queryKey: ["select-currencyOptions"],
+    queryFn: getCurrencyOptionsSelector,
+  });
+
   // State
-  const [status, setStatus] = useState(4);
+  const [status, setStatus] = useState(1);
   const [poolValue, setPoolValue] = useState(1);
+  const [currency, setCurrency] = useState(1);
   const [editMode, setEditMode] = useState(isNew);
   const [isLoading, setIsLoading] = useState(isFetching);
 
@@ -110,12 +117,14 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("description", data.description ?? "");
       setValue("status_id", data.status_id ? data.status_id + "" : "4");
       setValue("id", id ? id : 0)
-      setValue("Pool_id", "1");
-
-      setStatus(data.status_id ?? 4);
+      setValue("Pool_id", data.Pool_id ? data.Pool_id: "1");
+      setValue("currency_type_id", data?.currency_type_id ? String(data?.currency_type_id) : "1")
+      setCurrency(data.currency_type_id ? Number(data.currency_type_id) : 1)
+      setPoolValue(data.Pool_id ? Number(data.Pool_id) : 1)
+      setStatus(data.status_id ? Number(data.status_id) : 1)
     }
     setIsLoading((_) => false);
-  }, [data]);
+  }, [data, isFetching]);
 
   return (
     <section className="text-foreground">
@@ -236,6 +245,29 @@ export default function ContextDetailsPage(): ReactNode {
                       </SelectItem>
                     )}
                   </Select>
+                  <Select
+                    size="lg"
+                    radius="md"
+                    variant="bordered"
+                    label={t("select_currency")}
+                    disabled={!editMode}
+                    isDisabled={!editMode}
+                    isRequired={editMode}
+                    labelPlacement="outside"
+                    items={currencyOptions ?? []}
+                    aria-label="currency_service_form"
+                    className="col-span-1"
+                    selectedKeys={[(currency ?? 1).toString()]}
+                    errorMessage={formState.errors.currency_type_id?.message}
+                    isLoading={currencyOptionsLoading}
+                    {...register("currency_type_id", { onChange: ({ target: { value: v } }) => setCurrency(+v) })}
+                  >
+                    {(item) => (
+                      <SelectItem key={item.id} value={item.id}>
+                        {t(item.name)}
+                      </SelectItem>
+                    )}
+                  </Select>
                 </div>
               </div>
               <div className="grid grid-cols-1">
@@ -280,7 +312,7 @@ export default function ContextDetailsPage(): ReactNode {
           />
         </Tab>
       </Tabs>
-      
+
     </section>
   );
 }

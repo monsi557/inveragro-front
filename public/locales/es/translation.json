@@ -251,6 +251,7 @@
      "bill_type": "Tipo de factura",
      "currency":"Moneda",
      "pay_type":"tipo de pago",
+     "method_pay":"Metodo de pago",
      "income": "Ingresos",
      "discounts":"Descuentos",
      "income_tax":"Impuesto sobre la renta",
@@ -274,6 +275,12 @@
      "select_day":"Seleccione el dia", 
      "select_month":"Seleccione el mes",
      "select_year":"Seleccione el año",
-     "report_shopping":"Reporte de compras"
+     "report_shopping":"Reporte de compras",
+     "client_type":"Tipo de cliente",
+     "invoice_date": "Fecha de factura",
+     "select_currency":"Seleccione moneda",
+     "purchashing_data":"Datos de la compra", 
+     "amount":"Cantidad"
+
 
 }

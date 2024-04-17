@@ -40,6 +40,7 @@ export async function updateInventory(data?: InventoryFormType): TIncType<TSMR> 
     uri: `Inventory/Update/${data?.id}`,
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
+  console.log(response, error)
   if (error) throw new Error(error.message);
   return response;
 }
@@ -48,7 +49,7 @@ export async function getDOPInventoryInvoices(id?: string | number, csr?: number
   if (id === "new") return { data: [] as Array<TInvoice>, metadata: {} } as IGPAP<TInvoice>;
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",
-    uri: `Inventory/GetInvoicesUS/${id}?currPage=${csr}`,
+    uri: `Inventory/GetInvoicesDOP/${id}?currPage=${csr}`,
   });
   if (error) throw new Error(error.message);
   return response;

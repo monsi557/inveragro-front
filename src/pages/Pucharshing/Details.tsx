@@ -1,5 +1,5 @@
 import { IsEditButton, } from "@/components";
-import { Card, CardBody, CardHeader, Checkbox, Input } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Input, Select, SelectItem } from "@nextui-org/react";
 import { PurchaseFormSchema, PurchaseFormType, } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 
@@ -12,6 +12,8 @@ import { createPucharse, getPucharse, updatePucharse } from "@/api/pucharshing";
 import { TPricingsTableItem, TSuppliers, } from "@/types";
 import SupplierSideCard from "@/components/ui/formCards/SupplierCard";
 import HandBillingTableName from "@/components/ui/tables/HandBillingTableName";
+import { getCurrencyOptionsSelector, getPaymentTypeSelector, getProjecSelector } from "@/api/selector";
+import { Trash } from "@phosphor-icons/react";
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
@@ -23,6 +25,9 @@ export default function ContextDetailsPage(): ReactNode {
   })
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
   const [supplier, setSupplier] = useState<TSuppliers>();
+  const [selectedProject, setSelectedProject] = useState(1)
+  const [selectedPay, setSelectedPay] = useState(1)
+  const [selectedCurrency, setSelectedCurrency] = useState(1)
 
 
   // Input manager sampled status
@@ -34,8 +39,23 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getPucharse(id),
   });
 
+  const { data: currencyOptions, isLoading: currencyOptionsLoading } = useQuery({
+    queryKey: ["select-currencyOptions"],
+    queryFn: getCurrencyOptionsSelector,
+  });
+
+  const { data: projects, isLoading: projectsLoading } = useQuery({
+    queryKey: ["select-projectSelector"],
+    queryFn: getProjecSelector,
+  });
+
+  const { data: paymentType, isLoading: paymentTypeLoading } = useQuery({
+    queryKey: ["select-paymentType"],
+    queryFn: getPaymentTypeSelector,
+  });
+
   // Form Hook
-  const { handleSubmit, reset, setValue } = useForm<PurchaseFormType>({
+  const { handleSubmit, reset, setValue, register } = useForm<PurchaseFormType>({
     resolver: zodResolver(PurchaseFormSchema),
     defaultValues: {
       id: 0,
@@ -44,6 +64,7 @@ export default function ContextDetailsPage(): ReactNode {
       Supplier: {},
       subTotal: 0,
       total: 0,
+      currency_type_id: 1,
       items: [],
     },
   });
@@ -64,9 +85,12 @@ export default function ContextDetailsPage(): ReactNode {
       credit: data.credit,
       subTotal: 0,
       total: purchase?.subtotal,
-      items: content
+      currency_type_id: Number(selectedCurrency),
+      items: content,
+      project_id: Number(selectedProject),
+      payment_type_id: Number(selectedPay)
     }
-
+    console.log(dt)
     if (isNew) {
       toast.promise(createPucharse(dt), {
         loading: t("loading"),
@@ -105,7 +129,6 @@ export default function ContextDetailsPage(): ReactNode {
 
   function formClean() {
     reset();
-    setSupplier({})
     setContent([])
 
   }
@@ -172,6 +195,12 @@ export default function ContextDetailsPage(): ReactNode {
         setContent(data?.items)
         setSupplier(data?.Supplier)
         setValue("credit", data?.credit ? data.credit : false)
+        setValue("currency_type_id", data?.currency_type_id ? data?.currency_type_id : 1)
+        setSelectedCurrency(data?.currency_type_id ? data?.currency_type_id : 1)
+        setValue("project_id", data?.project_id ? data.project_id : 1)
+        setSelectedProject(data?.project_id ? data.project_id : 1)
+        setValue("payment_type_id", Number(data.payment_type_id))
+        setSelectedPay(data?.payment_type_id ? Number(data?.payment_type_id): 1)
         if (data?.Supplier?.id) {
           setValue("supplier_id", data.Supplier?.id)
         }
@@ -206,7 +235,83 @@ export default function ContextDetailsPage(): ReactNode {
         <IsEditButton t={t} is={editMode} pressAction={editMode ? legalSave : macroClick} />
       </section>
       {/* <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2"> */}
-      <SupplierSideCard t={t} formRef={formRef} handleManifest={handleManifest} handleSubmit={handleSubmit} formClean={formClean} isNew={isNew} isLoading={isLoading} supplier={supplier} setSupplier={setSupplier} />
+      <SupplierSideCard
+        t={t}
+        formRef={formRef}
+        handleManifest={handleManifest}
+        handleSubmit={handleSubmit}
+        formClean={formClean}
+        isNew={isNew}
+        isLoading={isLoading}
+        supplier={supplier}
+        setSupplier={setSupplier} />
+      <Card className="my-5 w-md">
+        <CardHeader className="flex justify-between">
+          <p className="text-xl">{t("purchashing_data")}</p>
+
+          {isNew && (
+            <Button onPress={formClean} isLoading={isLoading} color="danger" variant="ghost">
+              {!isLoading && (
+                <>
+                  {t("reset_form")}
+                  <Trash size={20} />
+                </>
+              )}
+            </Button>
+          )}
+        </CardHeader>
+        <CardBody className="grid grid-cols-2 gap-4 pt-2 pb-2 md:grid-cols-1 ">
+          <Select
+            isRequired
+            className=""
+            variant="bordered"
+            label={t("select_currency")}
+            labelPlacement="outside"
+           // errorMessage={formState.errors?.currency_type_id?.message}
+            items={currencyOptions ?? []}
+            selectedKeys={[(selectedCurrency ?? 1).toString()]}
+            isLoading={currencyOptionsLoading}
+            {...register("currency_type_id", { onChange: ({ target: { value: v } }) => setSelectedCurrency(+v) })}
+          // selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "0"}
+          >
+
+            {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+          </Select>
+          <Select
+
+            className=""
+            variant="bordered"
+            label={t("projects")}
+
+            labelPlacement="outside"
+           // errorMessage={formState.errors?.project_id?.message}
+            items={projects ?? []}
+            isLoading={projectsLoading}
+            {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
+            selectedKeys={[(selectedProject ?? 1).toString()]}
+          >
+
+            {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+          </Select>
+
+          <Select
+            isRequired
+            variant="bordered"
+            label={t("pay_type")}
+            labelPlacement="outside"
+          // errorMessage={formState?.errors?.payment_type_id?.message}
+            selectedKeys={[(selectedPay ?? 1).toString()]}
+            {...register("payment_type_id", { onChange: ({ target: { value: v } }) => setSelectedPay(+v) })}
+
+            items={paymentType ?? []}
+            isLoading={paymentTypeLoading}
+
+          >
+            {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+          </Select>
+        </CardBody>
+      </Card>
+
 
       <HandBillingTableName
         t={t}
@@ -224,14 +329,14 @@ export default function ContextDetailsPage(): ReactNode {
           </CardHeader>
 
           <CardBody className="justify-start gap-4 md:col-end-2">
-            <div className="grid grid-cols-2" dir="ltr">
+            {/* <div className="grid grid-cols-2" dir="ltr">
               <label>{t("credit")}</label>
               <div className="flex justify-end">
                 <Checkbox onValueChange={(e) => {
                   setValue("credit", e)
                 }} defaultSelected={data?.credit}></Checkbox>
               </div>
-            </div>
+            </div> */}
             {/* <div className="grid grid-cols-2" dir="ltr">
               <label>{t("sub_total")}</label>
               <Input readOnly value={"543"} dir="rtl" labelPlacement="outside" variant="bordered" />

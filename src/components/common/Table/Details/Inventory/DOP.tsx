@@ -91,8 +91,28 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   const renderCell = useCallback((item: TInvoice, columnKey: Key) => {
     switch (columnKey) {
+      case "Created_by":
+        return <p >{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
+
+      case "Client":
+        return <p >{item[columnKey]?.name}</p>;
+
+      case "Billing_type":
+        return <p >{item[columnKey]?.name}</p>;
+
+      case "Payment_type":
+        return <p >{item[columnKey]?.name}</p>;
+
+      case "invoice_date":
+        // @ts-ignore
+        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
+      case "create_time":
+        // @ts-ignore
+        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

@@ -36,12 +36,12 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   // Constants
   const columns: GTableHeader<TInvoice> = [
-    { name: t("inv_id"), uid: "id", className: "text-center" },
-    { name: t("billing_type"), uid: "Billing_type", className: "text-center" },
-    { name: t("total_ammount"), uid: "total_ammount", className: "text-center" },
-    { name: t("has_discount"), uid: "total_discount", className: "text-center" },
-    { name: t("created_by"), uid: "Employee", className: "text-center" },
-    { name: t("create_time"), uid: "create_time", className: "text-center" },
+    { name: t("inv_id"), uid: "id" },
+    { name: t("billing_type"), uid: "Billing_type"},
+    { name: t("total_ammount"), uid: "total_ammount"},
+    { name: t("has_discount"), uid: "total_discount"},
+    { name: t("created_by"), uid: "Employee" },
+    { name: t("create_time"), uid: "create_time", },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -91,8 +91,28 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   const renderCell = useCallback((item: TInvoice, columnKey: Key) => {
     switch (columnKey) {
+      case "Created_by":
+        return <p >{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
+
+      case "Client":
+        return <p >{item[columnKey]?.name}</p>;
+
+      case "Billing_type":
+        return <p >{item[columnKey]?.name}</p>;
+
+      case "Payment_type":
+        return <p >{item[columnKey]?.name}</p>;
+
+      case "invoice_date":
+        // @ts-ignore
+        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
+      case "create_time":
+        // @ts-ignore
+        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

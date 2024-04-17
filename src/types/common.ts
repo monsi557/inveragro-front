@@ -148,5 +148,7 @@ export type TActionCommonBillings = {
   indirectCosts?:any
   credit?:boolean;
   invoice_date?: any;
+  method_type_id?:string;
+  project_id?:number;
   
 };

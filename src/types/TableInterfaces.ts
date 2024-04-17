@@ -1,6 +1,7 @@
 import { TGIdNamePair, TInvoicingItem } from "./index.ts";
 
 export type TService = {
+
   id?: number;
   name?: string;
   cost?: number;
@@ -9,9 +10,12 @@ export type TService = {
   create_time?: string;
   description?: string;
   Status?: TGIdNamePair;
+  currency_type_id?:string;
+  Pool_id?: string;
 };
 
 export type TInventory = {
+  SKU?: string;
   id?: number;
   name?: string;
   cost?: number;
@@ -23,6 +27,7 @@ export type TInventory = {
   Status?: TGIdNamePair;
   quantity_alert?: number;
   month?: any;
+  currency_type_id?:string;
 };
 
 export type TProjects = {
@@ -74,6 +79,7 @@ export type TSuppliers = {
 };
 
 export type TPucharshing = {
+  currency_type_id?: number;
   items: TPricingsTableItem[];
   id?: number;
   Supplier?: TSuppliers;
@@ -83,6 +89,8 @@ export type TPucharshing = {
   credit?: boolean
   subTotal: number
   total: number
+  project_id?: number;
+  payment_type_id?: number;
 };
 
 export type TUsers = {
@@ -146,7 +154,7 @@ export type TInvoice = {
   payment_type_id?: number;
   billing_type_id?: number;
   Billing_type?: TGIdNamePair;
-  Payment_type?: { name?: string };
+  Payment_type?: { name?: string, id?:number };
   Employee?: { id?: number | string };
   Invoice_Details?: Array<TInvoicingItem>;
   Client?: { id?: number; company_name?: string; RNC?: string; name?: string };

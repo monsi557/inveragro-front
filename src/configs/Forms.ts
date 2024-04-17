@@ -64,6 +64,7 @@ export const ServiceFormSchema = Z.object({
   Pool_id: Z.string(),
   status_id: Z.string(),
   description: Z.string(),
+  currency_type_id: Z.string()
 });
 
 export type ServiceFormType = Z.infer<typeof ServiceFormSchema>;
@@ -80,7 +81,8 @@ export const ClientFormSchema = Z.object({
   contact_name: Z.string().min(1),
   contact_phone: Z.string().min(1),
   contact_email: Z.string().email(),
-  client_type_id: Z.string()
+  client_type_id: Z.string(),
+  
  
 });
 
@@ -110,7 +112,10 @@ export const PurchaseFormSchema = Z.object({
   supplier_id: Z.number(),
   subTotal: Z.number(),
   Supplier: Z.any(),
-  total: Z.number()
+  currency_type_id: Z.any(),
+  total: Z.number(),
+  project_id:  Z.any(),
+  payment_type_id: Z.any()
 
 });
 
@@ -130,6 +135,7 @@ export const EmployeeFormSchema = Z.object({
   salary_type: Z.string(),
   birth_date: Z.string(),
   status_id: Z.string(),
+  
 });
 
 export type EmployeeFormType = Z.infer<typeof EmployeeFormSchema>;
@@ -160,6 +166,7 @@ export const InventoryFormSchema = Z.object({
   status_id: Z.string(),
   description: Z.string(),
   quantity_alert: Z.string(),
+  currency_type_id:Z.string()
 });
 
 export type InventoryFormType = Z.infer<typeof InventoryFormSchema>;
@@ -167,6 +174,7 @@ export type InventoryFormType = Z.infer<typeof InventoryFormSchema>;
 export const EquipmentFormSchema = Z.object({
   id: Z.any(),
   Year: Z.string(),
+  SKU:Z.any(),
   brand: Z.string(),
   model: Z.string(),
   plate: Z.string(),
@@ -208,7 +216,8 @@ export const InvoiceFormSchema = Z.object({
   invoice_items: Z.any(),
   indirect_costs: Z.any(),
   credit: Z.any(),
-  invoice_date: Z.any()
+  invoice_date: Z.any(),
+  projects_id: Z.number().nullable()
 }).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
   message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
   path: ['rnc']

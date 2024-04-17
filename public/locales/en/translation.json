@@ -251,6 +251,7 @@
      "bill_type": "Bill type",
      "currency": "currency",
      "pay_type": "Pay Type",
+     "method_pay":"Method of payment",
      "income": "Income",
      "discounts": "Discount",
      "income_tax": "Income tax",
@@ -274,5 +275,10 @@
      "select_day":"Select day", 
      "select_month":"Select month",
      "select_year":"Select year",
-     "report_shopping":"Shopping report"
+     "report_shopping":"Shopping report",
+     "client_type":"Client type", 
+     "invoice_date": "Invoice date",
+     "select_currency":"Select currency",
+     "purchashing_data":"Purcharshing",
+     "amount":"Amount"
 }

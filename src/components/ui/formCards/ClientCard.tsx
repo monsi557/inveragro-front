@@ -25,9 +25,28 @@ import {
 
 import type { CommonSideCardProps, TClients } from "@/types";
 
-export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceData, invoiceData, errors, indirectCosts, setIndirectCosts }: CommonSideCardProps<TClients>): ReactElement {
+export default function ClientSideCard({ t,
+  dataCollectorFn,
+  data,
+  setInvoiceData,
+  invoiceData,
+  errors,
+  indirectCosts,
+  setIndirectCosts,
+  currencyOptions,
+  currencyOptionsLoading,
+  billingType,
+  billingTypeLoading,
+  paymentType,
+  paymentTypeLoading,
+  projects,
+  projectsLoading
+
+}: CommonSideCardProps<TClients>): ReactElement {
   // Hooks
   const { isOpen, onOpenChange } = useDisclosure();
+
+
 
   // Input manager sampled status
   const [rnc, setRnc] = useState<string>("");
@@ -225,7 +244,7 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
           <CardHeader className="flex justify-between px-4">
             <h4 className="text-xl font-medium leading-tight">{t("bill")}</h4>
           </CardHeader>
-          <CardBody className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <CardBody className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Select
               isRequired
               variant="bordered"
@@ -235,25 +254,21 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
               }}
               labelPlacement="outside"
               errorMessage={errors?.currency_type_id}
+              items={currencyOptions ?? []}
+              isLoading={currencyOptionsLoading}
             // selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "0"}
             >
 
-              <SelectItem key={1} value={1}>
-                DOP
-              </SelectItem>
-              <SelectItem key={2} value={2}>
-                US
-              </SelectItem>
-
+              {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
             <Select
               isRequired
               variant="bordered"
-              label={t("pay_type")}
-              onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
+              label={t("method_pay")}
+              onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, method_type_id: value !== undefined ? value : 1 }) }}
               labelPlacement="outside"
-              errorMessage={errors?.payment_type_id}
-              selectedKeys={String(invoiceData?.payment_type_id)}
+              errorMessage={errors?.method_type_id}
+              selectedKeys={String(invoiceData?.method_type_id)}
             >
               <SelectItem key={1} value={1}>
                 Efectivo
@@ -269,44 +284,62 @@ export default function ClientSideCard({ t, dataCollectorFn, data, setInvoiceDat
             <Select
               isRequired
               variant="bordered"
+              label={t("pay_type")}
+              onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
+              labelPlacement="outside"
+              errorMessage={errors?.payment_type_id}
+              selectedKeys={String(invoiceData?.payment_type_id)}
+              items={paymentType ?? []}
+              isLoading={paymentTypeLoading}
+
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select>
+            <Select
+              isRequired
+              variant="bordered"
               label={t("bill_type")}
               onChange={({ target: { value } }) => {
                 setInvoiceData({ ...invoiceData, billing_type_id: value !== undefined ? value : 1 })
-                // if(Number(invoiceData?.billing_type_id) === 2){
-                //     setInvoiceData({ ...invoiceData, rnc: ""})
-                // }
               }}
               labelPlacement="outside"
               errorMessage={errors?.billing_type_id}
               selectedKeys={String(invoiceData?.billing_type_id)}
               defaultSelectedKeys={String(invoiceData?.billing_type_id)}
+              items={billingType ?? []}
+              isLoading={billingTypeLoading}
             >
-              <SelectItem key={"2"} value={2}>
-                {t("Informal")}
-              </SelectItem>
-              <SelectItem key={"1"} value={1}>
-                {t("Formal")}
-              </SelectItem>
-
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select>
+            <Select
+              variant="bordered"
+              label={t("projects")}
+              onChange={({ target: { value } }) => {
+                setInvoiceData({ ...invoiceData, project_id: value !== undefined ? value : 1 })
+              }}
+              labelPlacement="outside"
+              errorMessage={errors?.project_id}
+              selectedKeys={String(invoiceData?.project_id)}
+              defaultSelectedKeys={String(invoiceData?.project_id)}
+              items={projects ?? []}
+              isLoading={projectsLoading}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
 
             {Number(invoiceData?.billing_type_id) === 1 ? <div className="grid grid-cols-1" dir="ltr">
-
               <Input value={invoiceData?.rnc} onChange={(e) => {
-
                 setInvoiceData({ ...invoiceData, rnc: e.target.value })
-
               }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
             </div> : ""}
 
             <Input
               type="date"
-              label={t("bill_date")}
+              label={t("invoice_date")}
               errorMessage={errors?.invoice_date}
               variant="bordered"
               onChange={(e) => {
                 setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
-
               }}
               labelPlacement="outside"
               onValueChange={() => { }}

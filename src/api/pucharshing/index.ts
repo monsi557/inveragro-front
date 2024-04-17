@@ -12,6 +12,15 @@ export async function getAllPucharshing(csr?: number, query?: string): TIncType<
   return response;
 }
 
+export async function getAllCreditPucharshing(csr?: number, query?: string): TIncType<IGPAP<TPucharshing>> {
+  const [response, error] = await appFetch<IGPAP<TPucharshing>>({
+    httpMethod: "GET",
+    uri: `Pucharshing/GetCredit?currPage=${csr}${queryfy(query)}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 export async function getPucharse(id: string): TIncType<TPucharshing> {
   if (id === "0" || id === "new") return {} as TPucharshing;
   const [data, error] = await appFetch<TPucharshing>({

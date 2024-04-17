@@ -46,7 +46,7 @@ export default function Sidebar({ isOpen, handle, options = [], onOpen }: ISideb
         ref={sidebar}
         className={`${
           isOpen ? "w-64" : "w-16"
-        } h-screen overflow-hidden transition-all border-r border-foreground hidden md:block`}
+        } overflow-y-auto no-scrollbar mb-5 border-r border-foreground hidden md:block`}
       >
         <nav className="flex flex-col h-full shadow-sm">
           <div className="flex items-center justify-center p-4  border-b border-foreground">
@@ -62,7 +62,7 @@ export default function Sidebar({ isOpen, handle, options = [], onOpen }: ISideb
             </NavLink>
           </div>
 
-          <ul className="flex-col flex-1 px-2">
+          <ul className="flex-1 px-2 ">
             {options.map(({ icon, title, route, childs }, k) => (
               <SidebarItem
                 key={k}

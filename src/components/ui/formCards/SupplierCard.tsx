@@ -1,4 +1,4 @@
-import { MagnifyingGlass, Trash } from "@phosphor-icons/react";
+import { MagnifyingGlass,  } from "@phosphor-icons/react";
 import {
     Card,
     Input,
@@ -17,7 +17,7 @@ import type { TSuppliers } from "@/types";
 import SupplierSearchTable from "../tables/SupplierSearchDataTable";
 import { ReactElement } from "react";
 
-export default function SupplierSideCard({ t, formRef, handleSubmit, handleManifest, formClean, isNew, isLoading, supplier, setSupplier }: any): ReactElement {
+export default function SupplierSideCard({ t, formRef, handleSubmit, handleManifest, supplier, setSupplier }: any): ReactElement {
     // Hooks
     const { isOpen, onOpenChange } = useDisclosure();
 
@@ -39,16 +39,7 @@ export default function SupplierSideCard({ t, formRef, handleSubmit, handleManif
                         <Button isIconOnly variant="bordered" onPress={onOpenChange}>
                             <MagnifyingGlass size={20} />
                         </Button>
-                        {isNew && (
-                            <Button onPress={formClean} isLoading={isLoading} color="danger" variant="ghost">
-                                {!isLoading && (
-                                    <>
-                                        {t("reset_form")}
-                                        <Trash size={20} />
-                                    </>
-                                )}
-                            </Button>
-                        )}
+                     
 
                     </div>
 

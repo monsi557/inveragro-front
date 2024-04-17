@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonDate, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
 import { getAllEquipments } from "@/api/equipment";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown } from "@/components";
@@ -39,11 +39,11 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TEquipment> = [
-    { name: t("model"), uid: "model", className: "text-center" },
-    { name: t("brand"), uid: "brand", className: "text-center" },
-    { name: t("year"), uid: "Year", className: "text-center" },
-    { name: t("chasis"), uid: "chasis_number", className: "text-center" },
-    { name: t("plate"), uid: "plate", className: "text-center" },
+    { name: t("model"), uid: "model",  },
+    { name: t("brand"), uid: "brand", },
+    { name: t("year"), uid: "Year",  },
+    { name: t("chasis"), uid: "chasis_number",  },
+    { name: t("plate"), uid: "plate",  },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -160,10 +160,10 @@ export default function ContextListPage(): ReactNode {
 
   const renderCell = useCallback((item: TEquipment, columnKey: Key) => {
     switch (columnKey) {
-      case "Year":
-        return <p className="text-center">{commonDate(item.Year)}</p>;
+      // case "Year":
+      //   return <p >{commonDate(item.Year)}</p>;
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

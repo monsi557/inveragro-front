@@ -146,4 +146,43 @@ export async function getClientOptionsSelector(): TIncType<Array<TGIdNamePair>> 
   return response;
 }
 
+export async function getCurrencyOptionsSelector(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/CurrencyOptions",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
+export async function getBillingTypeSelector(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/BillingType",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
+export async function getPaymentTypeSelector(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/PaymentType",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
+export async function getProjecSelector(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/ProjecSelector",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
+
+
+
 

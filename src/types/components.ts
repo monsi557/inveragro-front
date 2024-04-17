@@ -1,4 +1,4 @@
-import type { IMenuOption, TActionCommonBillings, TMenuOptionChildrenProp, Theme } from "./common.ts";
+import type { IMenuOption, TActionCommonBillings, TGIdNamePair, TMenuOptionChildrenProp, Theme } from "./common.ts";
 import type { InputProps, TextAreaProps } from "@nextui-org/react";
 import type { TEmployee, TPayrolls, TPricingsTableItem } from "./TableInterfaces.ts";
 import type { Control, FieldValues } from "react-hook-form";
@@ -139,7 +139,7 @@ export interface ICommonDetailTableProps extends ITranslatableComponent {
   nav?: NavigateFunction;
 }
 
-export interface ICommonPrintable extends ITranslatableComponent {}
+export interface ICommonPrintable extends ITranslatableComponent { }
 
 export interface IBillingTableProps extends ITranslatableComponent {
   handleAdd?: Function;
@@ -163,12 +163,20 @@ export interface CommonSideCardProps<G> extends ITranslatableComponent {
   dataCollectorFn?: Function;
   data?: G;
   setInvoiceData: Function;
-  invoiceData: InvoiceFormType | any ;
+  invoiceData: InvoiceFormType | any;
   errors: any
-  columns?:Array<any>
-  rows?:Array<any>
-  setIndirectCosts?:any;
-  indirectCosts?:any
+  columns?: Array<any>
+  rows?: Array<any>
+  setIndirectCosts?: any;
+  indirectCosts?: any;
+  currencyOptions?: TGIdNamePair[];
+  currencyOptionsLoading?: any;
+  billingType?: TGIdNamePair[];
+  billingTypeLoading?:any;
+  paymentType?: TGIdNamePair[];
+  paymentTypeLoading?:any;
+  projects?: TGIdNamePair[];
+  projectsLoading?: any;
 }
 
 export type TAdminDashboardStats = {

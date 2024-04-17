@@ -1,6 +1,6 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
 import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
-import { Card, CardBody, CardHeader, Checkbox, Input } from "@nextui-org/react";
+import { Card, CardBody, CardHeader, Input } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, getUniqueInvoice, updateInvoice } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +9,7 @@ import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 import type { TActionCommonBillings, TClients, TPricingsTableItem } from "@/types";
 import { toast } from "sonner";
 import { z } from "zod";
+import { getBillingTypeSelector, getCurrencyOptionsSelector, getPaymentTypeSelector, getProjecSelector } from "@/api/selector";
 
 
 export default function ContextDetailsPage(): ReactNode {
@@ -22,6 +23,29 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: [`Inventory-Profile-details`, id],
   });
 
+  const { data: currencyOptions, isLoading: currencyOptionsLoading } = useQuery({
+    queryKey: ["select-currencyOptions"],
+    queryFn: getCurrencyOptionsSelector,
+  });
+
+  const { data: billingType, isLoading: billingTypeLoading } = useQuery({
+    queryKey: ["select-billingType"],
+    queryFn: getBillingTypeSelector,
+  });
+
+  const { data: paymentType, isLoading: paymentTypeLoading } = useQuery({
+    queryKey: ["select-paymentType"],
+    queryFn: getPaymentTypeSelector,
+  });
+  const { data: projects, isLoading: projectsLoading } = useQuery({
+    queryKey: ["select-projectSelector"],
+    queryFn: getProjecSelector,
+  });
+
+
+
+
+
 
 
   // Internal State
@@ -31,14 +55,14 @@ export default function ContextDetailsPage(): ReactNode {
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
-    currency_type_id:1,
+    currency_type_id: 1,
     credit: false,
     EmployeeId: user?.id,
     BillingId: id,
 
     // Billing_data: content
   });
- 
+
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
     {
@@ -83,9 +107,9 @@ export default function ContextDetailsPage(): ReactNode {
   // Ref's
 
   // Form Hook
-  async function legalSave() { 
+  async function legalSave() {
     if (!invoiceData.ClientId) toast.error("select_client")
-      
+
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -102,7 +126,8 @@ export default function ContextDetailsPage(): ReactNode {
       invoice_items: content,
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
-      invoice_date: invoiceData?.invoice_date
+      invoice_date: invoiceData?.invoice_date,
+      projects_id: invoiceData.project_id ? Number(invoiceData.project_id) : null
     }
 
     try {
@@ -217,42 +242,44 @@ export default function ContextDetailsPage(): ReactNode {
       setDiscount(data?.total_discount ? data?.total_discount : 0)
       if (data.Details) {
         const items = data.Details.map((e: any, index: number) => {
+          console.log(e)
           return {
             id: index + 1,
             name: e.Product_or_Service.name,
-            singlePrice: e.Product_or_Service.price,
+            singlePrice: e.price,
             description: e.Product_or_Service.description,
             quantity: e.quantity,
             itemId: e.Product_or_Service.id,
-            total: Number(e.quantity) * Number(e.Product_or_Service.price)
+            total: e.total
 
           }
         })
         setContent(items)
       }
-
-      setInvoiceData({
-        ...invoiceData,
-        clientData: data.Client,
-        total: data.total_ammount,
-        subTotal: data.subTotal !== undefined ? data.subtotal : 0,
-        iTbis: data.iTbis !== undefined ? data?.iTbis : 0,
-        billing_type_id: data?.billing_type_id,
-        payment_type_id: data?.payment_type_id,
-        currency_type_id: data?.currency_type_id,
-        rnc: data?.rnc,
-        ClientId: !isNew ? data?.Client.id : 1,
-        credit: data.credit
-      })
-
       if (!isNew) {
+        setInvoiceData({
+          ...invoiceData,
+          clientData: data.Client,
+          total: data.total_ammount,
+          subTotal: data.subTotal !== undefined ? data.subtotal : 0,
+          iTbis: data.iTbis !== undefined ? data?.iTbis : 0,
+          billing_type_id: data?.billing_type_id,
+          payment_type_id: data?.payment_type_id,
+          currency_type_id: data?.currency_type_id,
+          rnc: data?.rnc,
+          ClientId: !isNew ? data?.Client.id : 1,
+          credit: data.credit,
+          project_id: data?.project_id 
+        })
+
+
         const indirec = {
-          technical_direction: { cant: data.indirect_costs[0].cant, price: data.indirect_costs[0].price, total: data.indirect_costs[0].total, id:data.indirect_costs[0].id },
-          administrative_expenses: { cant: data.indirect_costs[1].cant, price: data.indirect_costs[1].price, total: data.indirect_costs[1].total, id:data.indirect_costs[1].id },
-          transport: { cant: data.indirect_costs[2].cant, price: data.indirect_costs[2].price, total: data.indirect_costs[2].total, id:data.indirect_costs[2].id  },
-          social_security: { cant: data.indirect_costs[3].cant, price: data.indirect_costs[3].price, total: data.indirect_costs[3].total, id:data.indirect_costs[3].id  },
-          reimbursable_insurance: { cant: data.indirect_costs[4].cant, price: data.indirect_costs[4].price, total: data.indirect_costs[4].total, id:data.indirect_costs[4].id  },
-          tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id:data.indirect_costs[5].id  }
+          technical_direction: { cant: data.indirect_costs[0].cant, price: data.indirect_costs[0].price, total: data.indirect_costs[0].total, id: data.indirect_costs[0].id },
+          administrative_expenses: { cant: data.indirect_costs[1].cant, price: data.indirect_costs[1].price, total: data.indirect_costs[1].total, id: data.indirect_costs[1].id },
+          transport: { cant: data.indirect_costs[2].cant, price: data.indirect_costs[2].price, total: data.indirect_costs[2].total, id: data.indirect_costs[2].id },
+          social_security: { cant: data.indirect_costs[3].cant, price: data.indirect_costs[3].price, total: data.indirect_costs[3].total, id: data.indirect_costs[3].id },
+          reimbursable_insurance: { cant: data.indirect_costs[4].cant, price: data.indirect_costs[4].price, total: data.indirect_costs[4].total, id: data.indirect_costs[4].id },
+          tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id: data.indirect_costs[5].id }
         }
 
 
@@ -261,7 +288,6 @@ export default function ContextDetailsPage(): ReactNode {
     }
     setIsLoading((_) => false);
   }, [data, isFetching]);
-  
 
   useEffect(() => {
     if (data && !isFetching) {
@@ -302,7 +328,23 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
 
       <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-1">
-        <ClientCard t={t} dataCollectorFn={clientDataCollector} data={invoiceData.clientData} invoiceData={invoiceData ? invoiceData : undefined} setInvoiceData={setInvoiceData} errors={errors} indirectCosts={indirectCosts} setIndirectCosts={setIndirectCosts} />
+        <ClientCard t={t}
+          dataCollectorFn={clientDataCollector}
+          data={invoiceData.clientData}
+          invoiceData={invoiceData ? invoiceData : undefined}
+          setInvoiceData={setInvoiceData}
+          errors={errors}
+          indirectCosts={indirectCosts}
+          setIndirectCosts={setIndirectCosts}
+          currencyOptions={currencyOptions}
+          currencyOptionsLoading={currencyOptionsLoading}
+          billingType={billingType}
+          billingTypeLoading={billingTypeLoading}
+          paymentType={paymentType}
+          paymentTypeLoading={paymentTypeLoading}
+          projects={projects}
+          projectsLoading={projectsLoading}
+        />
 
       </section>
 
@@ -324,7 +366,7 @@ export default function ContextDetailsPage(): ReactNode {
           </CardHeader>
 
           <CardBody className="justify-start gap-4 md:col-end-2">
-            <div className="grid grid-cols-2" dir="ltr">
+            {/* <div className="grid grid-cols-2" dir="ltr">
               <label>{t("credit")}</label>
               <div className="flex justify-end">
                 <Checkbox onValueChange={(e) => {
@@ -336,7 +378,7 @@ export default function ContextDetailsPage(): ReactNode {
 
                 </Checkbox>
               </div>
-            </div>
+            </div> */}
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("sub_total")}</label>
               <Input readOnly value={invoiceData.subTotal} dir="rtl" labelPlacement="outside" variant="bordered" />

@@ -39,10 +39,10 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TProjects> = [
-    { uid: "name", name: t("pro_name"), className: "text-center" },
-    { uid: "location", name: t("location"), className: "text-center" },
-    { uid: "Province", name: t("province"), className: "text-center" },
-    { uid: "Status", name: t("status"), className: "text-center" },
+    { uid: "name", name: t("pro_name"),  },
+    { uid: "location", name: t("location"), },
+    { uid: "Province", name: t("province"),  },
+    { uid: "Status", name: t("status"),  },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -158,12 +158,12 @@ export default function ContextListPage(): ReactNode {
   const renderCell = useCallback((item: TProjects, columnKey: Key) => {
     switch (columnKey) {
       case "Status":
-        return  <p className="text-center">{item?.Status?.name}</p>
+        return  <p >{item?.Status?.name}</p>
     case "Province":
-      return <p className="text-center">{item?.Province?.name}</p>
+      return <p >{item?.Province?.name}</p>
       
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p>{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

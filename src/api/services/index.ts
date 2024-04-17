@@ -61,7 +61,7 @@ export async function getDOPServicesInvoices(id?: string | number, csr?: number)
   if (id === "new") return { data: [] as Array<TInvoice>, metadata: {} } as IGPAP<TInvoice>;
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",
-    uri: `Services/GetInvoicesUS/${id}?currPage=${csr}`,
+    uri: `Services/GetInvoicesDOP/${id}?currPage=${csr}`,
   });
   if (error) throw new Error(error.message);
   return response;

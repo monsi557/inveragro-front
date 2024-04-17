@@ -3,7 +3,7 @@ import { createInventory, getUniqueInventory, updateInventory } from "@/api/inve
 import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
 import { type InventoryFormType, InventoryFormSchema } from "@/configs";
 import { type ReactNode, useRef, useState, useEffect } from "react";
-import { getItemStatusSelector } from "@/api/selector";
+import { getCurrencyOptionsSelector, getItemStatusSelector } from "@/api/selector";
 import { useActualContextID, useLang } from "@/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
@@ -21,6 +21,12 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: [`Inventory-Profile-details`, id],
   });
 
+  const { data: currencyOptions, isLoading: currencyOptionsLoading } = useQuery({
+    queryKey: ["select-currencyOptions"],
+    queryFn: getCurrencyOptionsSelector,
+  });
+
+
   const {
     data: serviceStatus,
     isLoading: serviceStatusLoad,
@@ -29,6 +35,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Internal State
   const [status, setStatus] = useState(1);
+  const [currency, setCurrency] = useState(1);
   const [editMode, setEditMode] = useState(isNew);
   const [isLoading, setIsLoading] = useState(isFetching);
 
@@ -48,6 +55,7 @@ export default function ContextDetailsPage(): ReactNode {
       status_id: "1",
       description: "",
       quantity_alert: "",
+      currency_type_id: "1"
     },
   });
 
@@ -94,18 +102,21 @@ export default function ContextDetailsPage(): ReactNode {
   // Effect
   useEffect(() => {
     if (data && !isFetching) {
+
       setValue("id", id);
-      setValue("name", data.name ?? "");
-      setValue("SKU", data.description ?? "");
+      setValue("name", data.name ?? " ");
+      setValue("SKU", data.SKU ?? " ");
       setValue("quantity", data.quantity + "" ?? "");
       setValue("description", data.description ?? "");
       setValue("cost", data.cost ? data.cost + "" : "0");
       setValue("price", data.price ? data.price + "" : "0");
       setValue("quantity_alert", data.quantity_alert + "" ?? "");
-      setValue("status_id", data.status_id ? data.status_id + "" : "4");
+      setValue("status_id", data.status_id ? data.status_id + "" : "1");
+      setValue("currency_type_id", data.currency_type_id ? String(data.currency_type_id) : "1")
+      setCurrency(data.currency_type_id ? Number(data.currency_type_id) : 1)
     }
     setIsLoading((_) => false);
-  }, [data]);
+  }, [data, isFetching]);
 
   return (
     <section className="text-foreground">
@@ -124,7 +135,7 @@ export default function ContextDetailsPage(): ReactNode {
             <form
               ref={formRef}
               onSubmit={handleSubmit(handleManifest)}
-              className="grid gap-4 mt-4 md:grid-cols-2 sm:grid-cols-1"
+              className="grid gap-4 mt-4  sm:grid-cols-1"
             >
               <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-4">
                 <Input
@@ -249,17 +260,40 @@ export default function ContextDetailsPage(): ReactNode {
                   radius="md"
                   type="text"
                   label={t("SKU")}
+                  labelPlacement="outside"
                   control={control}
                   variant="bordered"
                   disabled={!editMode}
                   isRequired={editMode}
                   isReadOnly={!editMode}
-                  className="col-span-2"
-                  labelPlacement="outside"
+                  className="col-span-1"
                   aria-label="SKU_Inventory_form"
                   defaultValue={isNew ? " " : " "}
                   errorMessage={formState.errors.SKU?.message}
                 />
+                <Select
+                  size="lg"
+                  radius="md"
+                  variant="bordered"
+                  label={t("select_currency")}
+                  disabled={!editMode}
+                  isDisabled={!editMode}
+                  isRequired={editMode}
+                  labelPlacement="outside"
+                  items={currencyOptions ?? []}
+                  aria-label="currency_service_form"
+                  className="col-span-1"
+                  selectedKeys={[(currency ?? 0).toString()]}
+                  errorMessage={formState.errors.currency_type_id?.message}
+                  isLoading={currencyOptionsLoading}
+                  {...register("currency_type_id", { onChange: ({ target: { value: v } }) => setCurrency(+v) })}
+                >
+                  {(item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      {t(item.name)}
+                    </SelectItem>
+                  )}
+                </Select>
               </div>
 
               <Textarea
@@ -279,6 +313,7 @@ export default function ContextDetailsPage(): ReactNode {
                 aria-label="description_product_form"
                 errorMessage={formState.errors.description?.message}
               />
+
             </form>
           </CardBody>
         </Card>

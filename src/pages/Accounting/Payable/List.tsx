@@ -2,7 +2,6 @@ import { type ReactNode, type Key, useState, useMemo, useCallback } from "react"
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
 import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
 import { IconDropdown, PopTableFilter } from "@/components";
-import { getAllPayrolls } from "@/api/payrolls";
 import { useNavigate } from "react-router-dom";
 import {
   Input,
@@ -17,7 +16,8 @@ import {
   TableHeader,
 } from "@nextui-org/react";
 
-import type { GTableHeader, TPayrolls } from "@/types";
+import type { GTableHeader,  TPucharshing } from "@/types";
+import { getAllCreditPucharshing } from "@/api/pucharshing";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -32,30 +32,19 @@ export default function ContextListPage(): ReactNode {
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
 
   // Queryed Hooks
-  const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TPayrolls>({
+  const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TPucharshing>({
     queryKey: ["PayrollCommonList", queryValue],
-    queryCaller: (pageParam: number) => getAllPayrolls(pageParam, queryValue),
+    queryCaller: (pageParam: number) => getAllCreditPucharshing(pageParam, queryValue),
   });
 
   // Constants
-  const columns: GTableHeader<TPayrolls> = [
-    { name: t("payroll_id"), uid: "id", className: "" },
-    {
-      name: t("Employee"),
-      uid: "Employee"
-    },
-    {
-      name: t("document"),
-      uid: "Document"
-    },
-    {
-      name: t("total_payment"),
-      uid: "total_payment_ammount"
-    },
-    {
-      name: t("create_time"),
-      uid:"create_time"
-  }
+  const columns: GTableHeader<TPucharshing> = [
+    { uid: "id", name: t("id") },
+    { uid: "Supplier", name: t("supplier") },
+    //  {uid:"subTotal", name: t("Subtotal")},
+
+    { uid: "create_time", name: t("create_time") },
+    { uid: "total", name: t("Total") },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -171,12 +160,10 @@ export default function ContextListPage(): ReactNode {
     );
   }, [isFetching, filterValue, changeLang]);
 
-  const renderCell = useCallback((item: TPayrolls, columnKey: Key) => {
+  const renderCell = useCallback((item: TPucharshing, columnKey: Key) => {
     switch (columnKey) {
-      case "Employee":
-        return <p>{item[columnKey]?.first_name + " " + item[columnKey]?.first_name}</p>;
-        case "Document":
-        return <p>{item["Employee"]?.document}</p>;
+      case "Supplier":
+        return <p>{item[columnKey]?.name}</p>
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

@@ -11,11 +11,14 @@ import { Trash } from "@phosphor-icons/react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { TEmployee } from "@/types";
+import { z } from "zod";
+
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
   const { t, changeLang } = useLang();
   const { id, isNew, nav } = useActualContextID();
+  const [errors, setErrors] = useState<object>([])
 
   // Queryed Hooks
   const { data, isFetching } = useQuery({
@@ -27,7 +30,7 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: [`Equipment-Type-Selector`],
     queryFn: () => getEquipmentTypeSelector(),
   });
-
+  console.log(errors)
   const { formState, handleSubmit, control, reset, register, setValue } = useForm<EquipmentFormType>({
     resolver: zodResolver(EquipmentFormSchema),
     defaultValues: {
@@ -41,7 +44,7 @@ export default function ContextDetailsPage(): ReactNode {
       hourly_consume: 0,
       travel_consume: 0,
       default_consume: 0,
-      Year: new Date().toString(),
+      Year: "1000",
     },
   });
 
@@ -53,26 +56,46 @@ export default function ContextDetailsPage(): ReactNode {
   const [selectedValue, setSelectedValue] = useState("1");
 
   function handleManifest(data: EquipmentFormType) {
-    if (isNew) {
-      console.log(data)
-      toast.promise(createEquipment(data), {
-        loading: t("loading"),
-        error: t("dn_cr_us"),
-        success: (response) => {
-          nav("/Equipments/List", { unstable_viewTransition: true });
-          return response ? response.message : "Ok";
-        },
-      });
-    } else {
-      toast.promise(updateEquipment({ ...data }), {
-        loading: t("loading"),
-        error: t("dn_up_us"),
-        success: (response) => {
-          nav("/Equipments/List", { unstable_viewTransition: true });
-          return response ? response.message : "Ok";
-        },
-      });
+    try {
+      if (isNew) {
+        console.log(data)
+        toast.promise(createEquipment(data), {
+          loading: t("loading"),
+          // error: t("dn_cr_us"),
+          error: (e) => {
+            console.log(e)
+            return t("dn_cr_us")
+          },
+          success: (response) => {
+            nav("/Equipments/List", { unstable_viewTransition: true });
+            return response ? response.message : "Ok";
+          },
+        });
+      } else {
+        toast.promise(updateEquipment(data), {
+          loading: t("loading"),
+          error: (error) => {
+            console.log(error)
+            if (error?.message) {
+              return error?.message
+            }
+            // setErrors(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}));
+            return t("dn_cr_us")
+          },
+          success: (response) => {
+            nav("/Equipments/List", { unstable_viewTransition: true });
+            return response ? response.message : "Ok";
+          },
+        });
+      }
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        console.log(error)
+        console.log(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}))
+        setErrors(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}));
+      }
     }
+
   }
 
   function legalSave() {
@@ -101,8 +124,8 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("operator_id", data.Operator ? data.Operator.id.toString() : "");
       setValue("type_id", data.Type ? data.Type.id.toString() : "");
       setValue("Year", data.Year ? data.Year.toString() : "");
-      setValue("default_consume", data.default_consume ? Number(data.default_consume): 0);
-      setValue("hourly_consume", data.hourly_consume ? Number(data.hourly_consume): 0);
+      setValue("default_consume", data.default_consume ? Number(data.default_consume) : 0);
+      setValue("hourly_consume", data.hourly_consume ? Number(data.hourly_consume) : 0);
       setValue("travel_consume", data.travel_consume ? Number(data.travel_consume) : 0);
       setValue("chasis_number", data.chasis_number ?? "");
       setValue("description", data.description ?? "");
@@ -117,6 +140,18 @@ export default function ContextDetailsPage(): ReactNode {
     setIsLoading((_) => false);
   }, [data]);
 
+
+  const validateAlphanumeric = (e:any) => {
+    const isValid = /^[a-zA-Z0-9]*$/.test(e.target.value);
+    if (isValid) {
+      setValue(e.target.name, e.target.value)
+    } else {
+      setValue(e.target.name, "")
+      toast.error(`El campo ${e.target.name} debe ser alphanumerico`)
+    }
+  };
+
+  
   return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-6">
@@ -202,7 +237,7 @@ export default function ContextDetailsPage(): ReactNode {
               size="md"
               type="text"
               radius="md"
-              name="plate"
+              //name="plate"
               control={control}
               label={t("plate")}
               variant="bordered"
@@ -213,6 +248,11 @@ export default function ContextDetailsPage(): ReactNode {
               aria-label="name_services_form"
               defaultValue={isNew ? "" : " "}
               errorMessage={formState.errors.plate?.message}
+              {...register("plate", {
+                onChange: (e) => {
+                  validateAlphanumeric(e)
+                },
+              })}
             />
 
             <Input
@@ -222,7 +262,6 @@ export default function ContextDetailsPage(): ReactNode {
               control={control}
               variant="bordered"
               label={t("chasis")}
-              name="chasis_number"
               disabled={!editMode}
               isRequired={editMode}
               isReadOnly={!editMode}
@@ -230,9 +269,14 @@ export default function ContextDetailsPage(): ReactNode {
               aria-label="name_services_form"
               defaultValue={isNew ? "" : " "}
               errorMessage={formState.errors.chasis_number?.message}
+              {...register("chasis_number", {
+                onChange: (e) => {
+                  validateAlphanumeric(e)
+                },
+              })}
             />
 
-            <Input
+            {/* <Input
               size="md"
               type="number"
               radius="md"
@@ -247,9 +291,9 @@ export default function ContextDetailsPage(): ReactNode {
               aria-label="name_services_form"
               defaultValue={isNew ? "" : " "}
              // errorMessage={formState.errors.default_consume?.message}
-            />
+            /> */}
 
-            <Input
+            {/* <Input
               size="md"
               type="number"
               radius="md"
@@ -264,9 +308,9 @@ export default function ContextDetailsPage(): ReactNode {
               aria-label="name_services_form"
               defaultValue={isNew ? "" : " "}
             //  errorMessage={formState.errors.hourly_consume?.message}
-            />
+            /> */}
 
-            <Input
+            {/* <Input
               size="md"
               type="number"
               radius="md"
@@ -281,7 +325,7 @@ export default function ContextDetailsPage(): ReactNode {
               defaultValue={isNew ? "" : " "}
               aria-label="travel_consume_services_form"
              // errorMessage={formState.errors.travel_consume?.message}
-            />
+            /> */}
 
             <NInput
               size="md"
@@ -297,7 +341,7 @@ export default function ContextDetailsPage(): ReactNode {
               defaultValue={isNew ? "" : " "}
               aria-label="travel_consume_services_form"
               errorMessage={formState.errors.operator_id?.message}
-              endContent={<SearchEmployee t={t} dataCollectorFn={dataCollectingFN} setInvoiceData={()=>{}} invoiceData={[]} errors={undefined} />}
+              endContent={<SearchEmployee t={t} dataCollectorFn={dataCollectingFN} setInvoiceData={() => { }} invoiceData={[]} errors={undefined} />}
             />
 
             <Select

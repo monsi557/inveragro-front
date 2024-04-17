@@ -105,11 +105,10 @@ export default function ContextDetailsPage(): ReactNode {
 
   useEffect(() => {
     let salary = Number(employee?.salary)
-    //  let hour35 = Number(employee.salary) * payload.extra_hours_percentual * 0.35 
 
     setPayload((old) => ({
       ...old,
-      total_income: salary * payload.ammount,
+      total_income: salary * payload.ammount + Number(payload?.extra_hours_percentual) + Number(payload?.extra_hours_unitary),
       discounts: Number(payload.income_tax) + Number(payload.ars) + Number(payload.afp) + Number(payload.fortnightly_advance) + Number(payload.other_disconts),
       total_payment_ammount: Number(payload.total_income) - Number(payload.discounts)
     })); //  let hour100 = Number(employee.salary) * payload.extra_hours_percentual * 0.99

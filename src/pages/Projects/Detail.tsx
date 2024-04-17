@@ -330,7 +330,7 @@ export default function ContextDetailsPage(): ReactNode {
                   radius="md"
                   name="end_date"
                   control={control}
-                  label={t("start_date")}
+                  label={t("end_date")}
                   variant="bordered"
                   disabled={!editMode}
                   isRequired={editMode}

@@ -10,7 +10,7 @@ export default function MobileSidebar(props: IMobileSidebarProps): ReactNode {
   const { isOpen, options = [], handle, lastOpened, handleChipClick } = props;
 
   return (
-    <div className="block md:hidden">
+    <div className="absolute md:hidden">
       {isOpen && (
         <AnimatePresence>
           <motion.div

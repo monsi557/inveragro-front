@@ -40,6 +40,7 @@ export async function updateEquipment(data?: EquipmentFormType): TIncType<TSMR> 
     uri: `Equipments/Update/${data?.id}`,
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
+  console.log(error)
   if (error) throw new Error(error.message);
   return response;
 }

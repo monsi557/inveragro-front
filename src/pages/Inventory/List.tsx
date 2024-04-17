@@ -43,11 +43,11 @@ export default function ContextListPage(): ReactNode {
   // Constants
 
   const columns: GTableHeader<TInventory> = [
-    { name: t("inve_name"), uid: "name", className: "text-center" },
-    { name: t("desc"), uid: "description", className: "text-center" },
-    { name: t("price"), uid: "price", className: "text-center" },
-    { name: t("cost"), uid: "cost", className: "text-center" },
-    { name: t("status"), uid: "Status", className: "text-center" },
+    { name: t("inve_name"), uid: "name",  },
+    { name: t("desc"), uid: "description",  },
+    { name: t("price"), uid: "price",  },
+    { name: t("cost"), uid: "cost",  },
+    { name: t("status"), uid: "Status", },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -163,9 +163,9 @@ export default function ContextListPage(): ReactNode {
   const renderCell = useCallback((item: TInventory, columnKey: Key) => {
     switch (columnKey) {
       case "Status":
-        return <p className="text-center">{t(item.Status ? item.Status.name.toLowerCase() : "")}</p>;
+        return <p >{t(item.Status ? item.Status.name.toLowerCase() : "")}</p>;
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 
