@@ -12,6 +12,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { TEmployee } from "@/types";
 import { z } from "zod";
+import SelectYear from "@/components/common/SelectYear";
 
 
 export default function ContextDetailsPage(): ReactNode {
@@ -44,7 +45,7 @@ export default function ContextDetailsPage(): ReactNode {
       hourly_consume: 0,
       travel_consume: 0,
       default_consume: 0,
-      Year: "1000",
+      Year: "",
     },
   });
 
@@ -118,7 +119,7 @@ export default function ContextDetailsPage(): ReactNode {
     setValue("operator_id", data.id + "");
     setOperatorName(data.first_name + " " + data.last_name);
   }
-
+  
   useEffect(() => {
     if (data && !isLoading) {
       setValue("operator_id", data.Operator ? data.Operator.id.toString() : "");
@@ -138,7 +139,7 @@ export default function ContextDetailsPage(): ReactNode {
     }
 
     setIsLoading((_) => false);
-  }, [data]);
+  }, [data, isLoading]);
 
 
   const validateAlphanumeric = (e:any) => {
@@ -216,7 +217,7 @@ export default function ContextDetailsPage(): ReactNode {
               errorMessage={formState.errors.brand?.message}
             />
 
-            <Input
+            {/* <Input
               size="md"
               type="date"
               radius="md"
@@ -231,7 +232,8 @@ export default function ContextDetailsPage(): ReactNode {
               aria-label="name_services_form"
               defaultValue={isNew ? " " : " "}
               errorMessage={formState.errors.Year?.message}
-            />
+            /> */}
+              <SelectYear name="Year" setValue={setValue} value={data?.Year} labelPlacement="outside"/>
 
             <Input
               size="md"

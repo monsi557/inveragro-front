@@ -160,8 +160,6 @@ export default function ContextListPage(): ReactNode {
 
   const renderCell = useCallback((item: TEquipment, columnKey: Key) => {
     switch (columnKey) {
-      // case "Year":
-      //   return <p >{commonDate(item.Year)}</p>;
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

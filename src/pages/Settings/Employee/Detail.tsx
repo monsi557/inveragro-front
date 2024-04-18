@@ -149,7 +149,7 @@ export default function ContextDetailsPage(): ReactNode {
       // setValue("document_type_id");
     }
     setIsLoading((_) => false);
-  }, [data]);
+  }, [data, isFetching]);
 
   return (
     <section className="text-foreground">

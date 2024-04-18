@@ -66,8 +66,6 @@ const items = useMemo(() => {
   return flatData.slice(base, base + showingItems);
 }, [page, flatData, showingItems]);
 
-console.log(items)
-
 
   const changeFilter = (propiedad: any, value: any) => {
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados

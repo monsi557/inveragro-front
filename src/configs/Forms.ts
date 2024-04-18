@@ -173,7 +173,7 @@ export type InventoryFormType = Z.infer<typeof InventoryFormSchema>;
 
 export const EquipmentFormSchema = Z.object({
   id: Z.any(),
-  Year: Z.string(),
+  Year: Z.any(),
   SKU:Z.any(),
   brand: Z.string(),
   model: Z.string(),

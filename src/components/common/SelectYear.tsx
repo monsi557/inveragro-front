@@ -10,15 +10,17 @@ interface Year {
 // Generar un array de años desde 1900 hasta 3000
 const years: Year[] = [];
 
-for (let year = 1900; year <= 2100; year++) {
+for (let year = 1800; year <= 2050; year++) {
     years.push({ value: year, label: String(year) });
 }
 
 
-const SelectYear = ({ setValue, name }: any) => {
+const SelectYear = ({ setValue, name, labelPlacement, value}: any) => {
     return (
-        <Select variant="bordered" label={t("select_year")} className="text-center"
+        <Select variant="bordered" label={t("select_year")}  size="md" className="text-center"
             items={years ?? []}
+            labelPlacement={labelPlacement ? labelPlacement : 'inside'}
+          value={value ? value: ""}
             onChange={(e)=>{
                 setValue(name, Number(e.target.value))
             }}>

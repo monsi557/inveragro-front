@@ -4,7 +4,7 @@ import { IsEditButton, SearchEmployee } from "@/components";
 //import { useAppStore } from "@/configs";
 import { TEmployee, TPayrolls } from "@/types";
 import { useActualContextID, useLang } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Input, Modal, ModalContent, ModalFooter, ModalHeader,  useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Input, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 
@@ -23,6 +23,8 @@ export default function ContextDetailsPage(): ReactNode {
   const [errors, setErrors] = useState<object>([])
   const { id, isNew, nav } = useActualContextID();
   const [editMode, setEditMode] = useState(isNew);
+  const [extraHour, setExtraHour] = useState(0)
+  const [extraHour35, setExtraHour35] = useState(0)
   const [employee, setEmployee] = useState<TEmployee>({
     id: 0,
     salary: 0,
@@ -38,7 +40,7 @@ export default function ContextDetailsPage(): ReactNode {
   })
 
   const [payload, setPayload] = useState<TPayrolls>({
-    ammount: 0,
+    ammount: 1,
     Hours_ammount: 0,
     extra_hours_percentual: 0,
     extra_hours_unitary: 0,
@@ -104,17 +106,62 @@ export default function ContextDetailsPage(): ReactNode {
   };
 
   useEffect(() => {
-    let salary = Number(employee?.salary)
+    let salary = employee?.salary ? employee?.salary : 1
+    let days = 1
 
+    if (employee?.Salary_type?.id === 1) {
+      days = 10
+    }
+
+    if (employee?.Salary_type?.id === 2) {
+      days = 23.83
+    }
+
+    if (employee?.Salary_type?.id === 3) {
+      days = 11.91
+    }
+
+    if (employee?.Salary_type?.id === 4) {
+      days = 5.5
+    }
+
+
+    const dailySalary = Number(salary) / days
+    const salaryHour = dailySalary / 9  //incluir input para especificar cantidad de hora
+    const salarynetYear = Number(salary) * 12
+    const afp = Number(salary) * 0.0304
+    const ars = Number(salary) * 0.0287
+    let income_tax = 0
+    if (salarynetYear >= 416220 && salarynetYear <= 624329) {
+      income_tax = (Number(salary) * 0.15) / 12
+    }
+
+    if (salarynetYear >= 624329.01 && salarynetYear <= 867123) {
+      income_tax = (Number(salary) * 0.20) / 12
+    }
+
+    if (salarynetYear >= 867123) {
+      income_tax = (Number(salary) * 0.25) / 12
+    }
+
+    const extra_hours_unitary = extraHour > 0 ? salaryHour * extraHour : 0
+    const extra_hours_percentual = extraHour35 > 0 ? salaryHour * extraHour35 * 1.35 : 0
+    const discounts = income_tax + Number(payload.ars) + Number(payload.afp) + (payload?.fortnightly_advance ? Number(payload.fortnightly_advance) : 0) + (payload?.other_disconts ? Number(payload.other_disconts) : 0)
+    const total_income = Number(salary) * (payload.ammount ? Number(payload.ammount) : 0) + extra_hours_percentual + extra_hours_unitary
     setPayload((old) => ({
       ...old,
-      total_income: salary * payload.ammount + Number(payload?.extra_hours_percentual) + Number(payload?.extra_hours_unitary),
-      discounts: Number(payload.income_tax) + Number(payload.ars) + Number(payload.afp) + Number(payload.fortnightly_advance) + Number(payload.other_disconts),
-      total_payment_ammount: Number(payload.total_income) - Number(payload.discounts)
+      afp: afp,
+      ars: ars,
+      extra_hours_unitary: extra_hours_unitary,
+      extra_hours_percentual: extra_hours_percentual,
+      total_income: total_income,
+      income_tax: income_tax,
+      discounts: discounts,
+      total_payment_ammount: total_income - discounts
     })); //  let hour100 = Number(employee.salary) * payload.extra_hours_percentual * 0.99
 
-  }, [payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee?.salary,])
-
+  }, [extraHour, extraHour35, payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee])
+  console.log(payload)
   // Form Hook
   async function legalSave() {
 
@@ -133,7 +180,7 @@ export default function ContextDetailsPage(): ReactNode {
             return t("dn_cre_serv");
           },
         });
-      }else {
+      } else {
         toast.promise(updatePayroll(payload, data.id), {
           // loading: t("loading"),
           error: (e) => {
@@ -146,7 +193,7 @@ export default function ContextDetailsPage(): ReactNode {
           },
         });
       }
-      
+
     } catch (error) {
       // Los datos no son válidos, actualiza los errores
       if (error instanceof z.ZodError) {
@@ -163,8 +210,8 @@ export default function ContextDetailsPage(): ReactNode {
         ...old,
         ammount: data.ammount,
         Hours_ammount: data.Hours_ammount,
-        extra_hours_percentual: data.extra_hours_percentual,
-        extra_hours_unitary: data.extra_hours_unitary,
+        // extra_hours_percentual: data.extra_hours_percentual,
+        // extra_hours_unitary: data.extra_hours_unitary,
         total_payment_ammount: data.total_payment_ammount,
         income_tax: data.income_tax,
         fortnightly_advance: data.fortnightly_advance,
@@ -174,7 +221,8 @@ export default function ContextDetailsPage(): ReactNode {
         ars: data?.ars,
         afp: data?.afp,
       }))
-
+      setExtraHour(data?.extra_hours_unitary ? data?.extra_hours_unitary : 0)
+      setExtraHour35(data?.extra_hours_percentual ? data?.extra_hours_percentual : 0)
       setEmployee(data.Employee)
 
     }
@@ -188,7 +236,7 @@ export default function ContextDetailsPage(): ReactNode {
         </div>
         <div className="flex gap-2 ">
           {/* <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} /> */}
-          <CommonPrintableComponent t={t} employee={employee} payload={payload}/>
+          <CommonPrintableComponent t={t} employee={employee} payload={payload} />
           <IsEditButton
             t={t}
             is={editMode}
@@ -211,7 +259,7 @@ export default function ContextDetailsPage(): ReactNode {
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
               <Input
                 readOnly
-                value={employee?.first_name + " " + employee?.last_name}
+                value={employee ? employee?.first_name + " " + employee?.last_name : ""}
                 label={t("name")}
                 variant="bordered"
                 onChange={() => { }}
@@ -322,15 +370,14 @@ export default function ContextDetailsPage(): ReactNode {
                 labelPlacement="outside"
                 onValueChange={(e) => {
                   return (
-                    onChagePayload("ammount", Number(e))
+                    onChagePayload("ammount", e)
                   )
-
                 }}
                 label={t("amount")}
               />
               <Input
                 readOnly
-                value={String(employee?.salary)}
+                value={employee?.salary ? String(employee?.salary) : "0"}
                 variant="bordered"
                 onChange={() => { }}
                 labelPlacement="outside"
@@ -338,25 +385,30 @@ export default function ContextDetailsPage(): ReactNode {
                 label={t("salary")}
               />
 
-
               <Input
-                value={String(payload?.extra_hours_unitary)}
+                value={String(extraHour)}
                 type="number"
                 variant="bordered"
                 onChange={() => { }}
                 labelPlacement="outside"
-                onValueChange={(e) => { onChagePayload("extra_hours_unitary", e) }}
+                onValueChange={(e) => { setExtraHour(Number(e)) }}
                 label={t("unitary_hours")}
               />
+
+              <p>{payload.extra_hours_unitary}</p>
+
+
               <Input
-                value={String(payload?.extra_hours_percentual)}
+                value={String(extraHour35)}
                 type="number"
                 variant="bordered"
                 onChange={() => { }}
                 labelPlacement="outside"
-                onValueChange={(e) => { onChagePayload("extra_hours_percentual", e) }}
+                onValueChange={(e) => { setExtraHour35(Number(e)) }}
                 label={t("percental_hours")}
               />
+
+              <p>{payload.extra_hours_percentual}</p>
               <Input
                 readOnly
                 value={String(payload?.total_income)}
@@ -380,14 +432,15 @@ export default function ContextDetailsPage(): ReactNode {
           <CardBody className="justify-start gap-4 md:col-end-2">
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("income_tax")}</label>
-              <Input value={String(payload?.income_tax)} dir="rtl" labelPlacement="outside" variant="bordered"
-                onValueChange={(e) => { onChagePayload("income_tax", Number(e)) }}
+              <Input readOnly value={payload?.income_tax ? String(payload?.income_tax) : "0"} dir="rtl" labelPlacement="outside" variant="bordered"
+                onValueChange={(e) => { onChagePayload("income_tax", e) }}
               />
             </div>
 
             <div className="grid grid-cols-2 alight-center" dir="ltr">
               <label className="col-span-1">{t("ARS")}</label>
               <Input
+                readOnly
                 dir="rtl"
                 max={100}
                 type="number"
@@ -403,31 +456,30 @@ export default function ContextDetailsPage(): ReactNode {
               <label>{t("AFP")}</label>
               <Input type="number" value={String(payload?.afp)} dir="rtl" labelPlacement="outside" variant="bordered"
                 onValueChange={(e) => { onChagePayload("afp", e) }}
-
               />
             </div>
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("fortnightly_advance")}</label>
               <Input type="number" value={String(payload?.fortnightly_advance)} dir="rtl" labelPlacement="outside" variant="bordered"
-                onValueChange={(e) => { onChagePayload("fortnightly_advance", Number(e)) }}
+                onValueChange={(e) => { onChagePayload("fortnightly_advance", e) }}
               />
             </div>
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("Other_discounts")}</label>
               <Input type="number" value={String(payload?.other_disconts)} dir="rtl" labelPlacement="outside" variant="bordered"
-                onValueChange={(e) => { onChagePayload("other_disconts", Number(e)) }}
+                onValueChange={(e) => { onChagePayload("other_disconts", e) }}
 
               />
             </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("total_discount")}</label>
-              <Input readOnly value={String(payload?.discounts)} dir="rtl" labelPlacement="outside" variant="bordered" />
+              <Input readOnly value={payload?.discounts ? String(payload?.discounts) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("net_payable")}</label>
-              <Input readOnly value={String(payload.total_payment_ammount)} dir="rtl" labelPlacement="outside" variant="bordered" />
+              <Input readOnly value={payload.total_payment_ammount ? String(payload.total_payment_ammount) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
           </CardBody>
         </Card>
