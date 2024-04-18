@@ -76,6 +76,7 @@ export type TSuppliers = {
   contact_email?: string;
   contact_phone?: string;
   Document_Type?: TGIdNamePair;
+  supplier_type_id?:string
 };
 
 export type TPucharshing = {

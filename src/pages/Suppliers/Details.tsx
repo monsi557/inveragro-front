@@ -15,6 +15,7 @@ export default function ContextDetailsPage(): ReactNode {
   // Hooks
   const { t, changeLang } = useLang();
   const { id, isNew, nav } = useActualContextID();
+  const [suppliertype, setSuppliertype] = useState("1")
 
   // Queryed Hooks
 
@@ -48,6 +49,7 @@ export default function ContextDetailsPage(): ReactNode {
       contact_phone: "",
       status_type_id: "1",
       document_type_id: "1",
+      supplier_type_id:"1"
     },
   });
 
@@ -63,7 +65,15 @@ export default function ContextDetailsPage(): ReactNode {
     if (isNew) {
       toast.promise(createSupplier(data), {
         loading: t("loading"),
-        error: t("dn_cr_sup"),
+        error: (error) => {
+          if (error?.message) {
+            return error.message
+
+          } else {
+            return t("error_per")
+          }
+
+        },
         success: (response) => {
           nav("/Suppliers/List", { unstable_viewTransition: true });
           return response ? response.message : "Ok";
@@ -72,7 +82,15 @@ export default function ContextDetailsPage(): ReactNode {
     } else {
       toast.promise(updateSupplier({ ...data }), {
         loading: t("loading"),
-        error: t("dn_up_sup"),
+        error: (error) => {
+          if (error?.message) {
+            return error.message
+
+          } else {
+            return t("error_per")
+          }
+
+        },
         success: (response) => {
           nav("/Suppliers/List", { unstable_viewTransition: true });
           return response ? response.message : "Ok";
@@ -101,7 +119,7 @@ export default function ContextDetailsPage(): ReactNode {
   useEffect(() => {
     if (data && !isLoading) {
       const selectedStatus = data.Status ? data.Status.id + "" : "1";
-
+      console.log(data)
       setValue("id", id);
       setValue("name", data.name ?? "");
       setValue("email", data.email ?? "");
@@ -113,7 +131,8 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("contact_phone", data.contact_phone ?? "");
       setValue("contact_email", data.contact_email ?? "");
       setValue("document_type_id", data.Document_Type ? data.Document_Type.id + "" : "1");
-
+      setValue("supplier_type_id", String(data.supplier_type_id))
+      setSuppliertype(String(data.supplier_type_id))
       setSelectedValue(() => selectedStatus);
     }
   }, [data]);
@@ -173,13 +192,13 @@ export default function ContextDetailsPage(): ReactNode {
               control={control}
               variant="bordered"
               disabled={!editMode}
-              isRequired={editMode}
+
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("supli_email")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              errorMessage={formState.errors.email?.message}
+            // errorMessage={formState.errors.email?.message}
             />
 
             <Input
@@ -233,14 +252,14 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="phone_number"
               disabled={!editMode}
-              isRequired={editMode}
+
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("phone_number")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
               pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
-              errorMessage={formState.errors.phone_number?.message}
+            //errorMessage={formState.errors.phone_number?.message}
             />
 
             <Input
@@ -251,13 +270,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_name"
               disabled={!editMode}
-              isRequired={editMode}
+
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_name")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              errorMessage={formState.errors.contact_name?.message}
+            // errorMessage={formState.errors.contact_name?.message}
             />
 
             <Input
@@ -268,13 +287,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_email"
               disabled={!editMode}
-              isRequired={editMode}
+
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_email")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              errorMessage={formState.errors.contact_email?.message}
+            // errorMessage={formState.errors.contact_email?.message}
             />
 
             <Input
@@ -285,13 +304,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_phone"
               disabled={!editMode}
-              isRequired={editMode}
+
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_phone")}
               defaultValue={editMode ? "" : " "}
               aria-label="contact_phone_user_form"
-              errorMessage={formState.errors.contact_phone?.message}
+            //errorMessage={formState.errors.contact_phone?.message}
             />
 
             <Select
@@ -307,16 +326,17 @@ export default function ContextDetailsPage(): ReactNode {
               items={supplierTypes ?? []}
               isLoading={supplierTypesLoading}
               errorMessage={formState.errors.supplier_type_id?.message}
-              onChange={({ target: { value } }) => {
-                setValue("supplier_type_id", value)
-              }}
-            // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
-            // {...register("client_type_id", {
-            //   onChange: ({ target: { value } }) => {
-            //     setSelectedValue(value);
-            //     return value;
-            //   },
-            // })}
+              // onChange={({ target: { value } }) => {
+              //   setValue("supplier_type_id", value)
+              // }}
+              defaultSelectedKeys={suppliertype}
+              selectedKeys={suppliertype}
+              {...register("supplier_type_id", {
+                onChange: ({ target: { value } }) => {
+                  setSuppliertype(value);
+                  return value;
+                },
+              })}
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
@@ -360,7 +380,7 @@ export default function ContextDetailsPage(): ReactNode {
               className="md:col-span-4"
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              errorMessage={formState.errors.address?.message}
+            // errorMessage={formState.errors.address?.message}
             />
           </form>
         </CardBody>

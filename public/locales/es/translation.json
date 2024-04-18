@@ -280,7 +280,8 @@
      "invoice_date": "Fecha de factura",
      "select_currency":"Seleccione moneda",
      "purchashing_data":"Datos de la compra", 
-     "amount":"Cantidad"
+     "amount":"Cantidad",
+     "error_per":"Ocurrio un error al realizar la solicitud, intentelo mas tarde o contacte supporte"
 
 
 }

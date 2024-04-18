@@ -91,15 +91,15 @@ export type ClientFormType = Z.infer<typeof ClientFormSchema>;
 export const SupplierFormSchema = Z.object({
   id: Z.any(),
   name: Z.string().min(1),
-  email: Z.string().email(),
-  address: Z.string().min(1),
+  email: Z.any(),
+  address: Z.any(),
   status_type_id: Z.string(),
   document: Z.string().min(1),
   document_type_id: Z.string(),
-  phone_number: Z.string().min(1),
-  contact_name: Z.string().min(1),
-  contact_phone: Z.string().min(1),
-  contact_email: Z.string().email(),
+  phone_number: Z.any(),
+  contact_name: Z.any(),
+  contact_phone:Z.any(),
+  contact_email: Z.any(),
   supplier_type_id: Z.string(),
 });
 

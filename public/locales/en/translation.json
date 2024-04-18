@@ -280,5 +280,6 @@
      "invoice_date": "Invoice date",
      "select_currency":"Select currency",
      "purchashing_data":"Purcharshing",
-     "amount":"Amount"
+     "amount":"Amount", 
+     "error_pet":"An error occurred while making the request, please try again later or contact support"
 }
