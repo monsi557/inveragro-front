@@ -3,9 +3,9 @@ import { type ReactNode, useState, useEffect, useRef } from "react";
 import { ProjectFormSchema, ProjectFormType } from "@/configs";
 import { useActualContextID, useLang } from "@/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Card, CardBody, Select, SelectItem } from "@nextui-org/react";
+import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
-import { Input, IsEditButton, Textarea } from "@/components";
+import { DetailsDOPPSProjecsTable, DetailsDOPProjecsTable, DetailsUSDProjecsTable, Input, IsEditButton, Textarea } from "@/components";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { getProjectStatusSelector, getProvincesSelector } from "@/api/selector";
@@ -14,7 +14,7 @@ import { getProjectStatusSelector, getProvincesSelector } from "@/api/selector";
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
 
-  const { t } = useLang();
+  const { t, changeLang } = useLang();
   const { id, isNew, nav } = useActualContextID();
 
   // Queryed Hooks
@@ -362,6 +362,47 @@ export default function ContextDetailsPage(): ReactNode {
           </CardBody>
         </Card>
       </section>
+      <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
+        <Tab key="DOP" title={t("DOP")}>
+          <DetailsDOPProjecsTable
+            t={t}
+            id={id}
+            nav={nav}
+            changeLang={changeLang}
+            isDisabled={editMode || isLoading || isNew}
+          />
+        </Tab>
+        <Tab key="USD" title={t("USD")}>
+          <DetailsUSDProjecsTable
+            t={t}
+            id={id}
+            nav={nav}
+            changeLang={changeLang}
+            isDisabled={editMode || isLoading || isNew}
+          />
+        </Tab>
+      </Tabs>
+      
+      {/* <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
+        <Tab key="DOP" title={t("DOP")}> */}
+          <DetailsDOPPSProjecsTable
+            t={t}
+            id={id}
+            nav={nav}
+            changeLang={changeLang}
+            isDisabled={editMode || isLoading || isNew}
+          />
+        {/* </Tab>
+        <Tab key="USD" title={t("USD")}>
+          <DetailsUSDPSProjecsTable
+            t={t}
+            id={id}
+            nav={nav}
+            changeLang={changeLang}
+            isDisabled={editMode || isLoading || isNew}
+          />
+        </Tab>
+      </Tabs> */}
     </section>
   );
 }

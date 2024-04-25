@@ -41,7 +41,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   const [payload, setPayload] = useState<TPayrolls>({
     ammount: 1,
-    Hours_ammount: 0,
+    Hours_ammount: 1,
     extra_hours_percentual: 0,
     extra_hours_unitary: 0,
     total_payment_ammount: 0,
@@ -161,18 +161,20 @@ export default function ContextDetailsPage(): ReactNode {
     })); //  let hour100 = Number(employee.salary) * payload.extra_hours_percentual * 0.99
 
   }, [extraHour, extraHour35, payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee])
-  console.log(payload)
+
   // Form Hook
   async function legalSave() {
 
     try {
       payload.employee_id = Number(employee.id)
       payload.payment_type_id = employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1
+      console.log(employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1)
       if (isNew) {
         toast.promise(createPayroll(payload), {
           // loading: t("loading"),
           error: (e) => {
             // setIsLoading(() => false);
+            console.log(e)
             return t(e?.message);
           },
           success: () => {
@@ -185,6 +187,7 @@ export default function ContextDetailsPage(): ReactNode {
           // loading: t("loading"),
           error: (e) => {
             // setIsLoading(() => false);
+            console.log(e)
             return t(e?.message);
           },
           success: () => {
@@ -221,7 +224,7 @@ export default function ContextDetailsPage(): ReactNode {
         ars: data?.ars,
         afp: data?.afp,
       }))
-      setExtraHour(data?.extra_hours_unitary ? data?.extra_hours_unitary : 0)
+      setExtraHour(data?.extra_hours_unitary ? data?.extra_hours_unitary.t : 0)
       setExtraHour35(data?.extra_hours_percentual ? data?.extra_hours_percentual : 0)
       setEmployee(data.Employee)
 
@@ -432,7 +435,7 @@ export default function ContextDetailsPage(): ReactNode {
           <CardBody className="justify-start gap-4 md:col-end-2">
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("income_tax")}</label>
-              <Input readOnly value={payload?.income_tax ? String(payload?.income_tax) : "0"} dir="rtl" labelPlacement="outside" variant="bordered"
+              <Input readOnly value={payload?.income_tax ? String(Number(payload?.income_tax).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered"
                 onValueChange={(e) => { onChagePayload("income_tax", e) }}
               />
             </div>
@@ -446,7 +449,7 @@ export default function ContextDetailsPage(): ReactNode {
                 type="number"
                 defaultValue={""}
                 variant="bordered"
-                value={String(payload.ars)}
+                value={String(Number(payload.ars).toFixed(2))}
                 labelPlacement="outside"
                 onValueChange={(e) => { onChagePayload("ars", e) }}
               />
@@ -454,14 +457,14 @@ export default function ContextDetailsPage(): ReactNode {
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("AFP")}</label>
-              <Input type="number" value={String(payload?.afp)} dir="rtl" labelPlacement="outside" variant="bordered"
+              <Input type="number" value={String(Number(payload?.afp).toFixed(2))} dir="rtl" labelPlacement="outside" variant="bordered"
                 onValueChange={(e) => { onChagePayload("afp", e) }}
               />
             </div>
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("fortnightly_advance")}</label>
-              <Input type="number" value={String(payload?.fortnightly_advance)} dir="rtl" labelPlacement="outside" variant="bordered"
+              <Input type="number" value={String(Number(payload?.fortnightly_advance).toFixed(2))} dir="rtl" labelPlacement="outside" variant="bordered"
                 onValueChange={(e) => { onChagePayload("fortnightly_advance", e) }}
               />
             </div>
@@ -475,11 +478,11 @@ export default function ContextDetailsPage(): ReactNode {
             </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("total_discount")}</label>
-              <Input readOnly value={payload?.discounts ? String(payload?.discounts) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
+              <Input readOnly value={payload?.discounts ? String(Number(payload?.discounts).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("net_payable")}</label>
-              <Input readOnly value={payload.total_payment_ammount ? String(payload.total_payment_ammount) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
+              <Input readOnly value={payload.total_payment_ammount ? String(Number(payload.total_payment_ammount).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
           </CardBody>
         </Card>

@@ -92,6 +92,7 @@ export type TPucharshing = {
   total: number
   project_id?: number;
   payment_type_id?: number;
+  invoice_date?:any;
 };
 
 export type TUsers = {
@@ -133,6 +134,7 @@ export type TEmployee = {
   Nacionality?: TGIdNamePair;
   Document_Type?: TGIdNamePair;
   phone_number?: string;
+  
 };
 
 export type TAreas = {
@@ -162,8 +164,15 @@ export type TInvoice = {
   Created_by?: { first_name?: string; last_name?: string; };
   currency_type_id?: number;
   invoice_date?: Date;
+  Project?: TProjects
 
 };
+
+export type TBash = {
+  id?:number
+  start?: number
+  end?: number 
+}
 
 export type TEquipment = {
   name?: string;
@@ -179,6 +188,13 @@ export type TEquipment = {
   travel_consume?: string;
   default_consume?: string;
   Operator?: { first_name: string; last_name: string; id: number };
+  Projects?: [
+    {
+      Projects:{
+        id: number
+      }
+    }
+  ]
 };
 
 export type TPayrolls = {

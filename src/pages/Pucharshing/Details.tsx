@@ -55,7 +55,7 @@ export default function ContextDetailsPage(): ReactNode {
   });
 
   // Form Hook
-  const { handleSubmit, reset, setValue, register } = useForm<PurchaseFormType>({
+  const { handleSubmit, reset, setValue, register} = useForm<PurchaseFormType>({
     resolver: zodResolver(PurchaseFormSchema),
     defaultValues: {
       id: 0,
@@ -66,6 +66,7 @@ export default function ContextDetailsPage(): ReactNode {
       total: 0,
       currency_type_id: 1,
       items: [],
+      invoice_date:'2024-04-12'
     },
   });
 
@@ -88,9 +89,9 @@ export default function ContextDetailsPage(): ReactNode {
       currency_type_id: Number(selectedCurrency),
       items: content,
       project_id: Number(selectedProject),
-      payment_type_id: Number(selectedPay)
+      payment_type_id: Number(selectedPay),
+      invoice_date: data.invoice_date
     }
-    console.log(dt)
     if (isNew) {
       toast.promise(createPucharse(dt), {
         loading: t("loading"),
@@ -191,6 +192,7 @@ export default function ContextDetailsPage(): ReactNode {
   useEffect(() => {
     if (data && !isLoading) {
       if (!isNew) {
+     
         setValue("id", id);
         setContent(data?.items)
         setSupplier(data?.Supplier)
@@ -204,6 +206,7 @@ export default function ContextDetailsPage(): ReactNode {
         if (data?.Supplier?.id) {
           setValue("supplier_id", data.Supplier?.id)
         }
+       // setValue('invoice_date', data?.invoice_date)
       }
 
 
@@ -248,7 +251,6 @@ export default function ContextDetailsPage(): ReactNode {
       <Card className="my-5 w-md">
         <CardHeader className="flex justify-between">
           <p className="text-xl">{t("purchashing_data")}</p>
-
           {isNew && (
             <Button onPress={formClean} isLoading={isLoading} color="danger" variant="ghost">
               {!isLoading && (
@@ -261,6 +263,21 @@ export default function ContextDetailsPage(): ReactNode {
           )}
         </CardHeader>
         <CardBody className="grid grid-cols-2 gap-4 pt-2 pb-2 md:grid-cols-1 ">
+        <Input
+              type="date"
+              label={t("purchase_date")}
+//              errorMessage={errors?.invoice_date}
+
+              variant="bordered"
+              onChange={(e) => {
+                setValue("invoice_date", new Date(e.target.value).toISOString())
+                //setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
+              }}
+              
+              
+              labelPlacement="outside"
+              onValueChange={() => { }}
+            />
           <Select
             isRequired
             className=""

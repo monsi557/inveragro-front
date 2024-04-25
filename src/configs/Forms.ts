@@ -115,7 +115,8 @@ export const PurchaseFormSchema = Z.object({
   currency_type_id: Z.any(),
   total: Z.number(),
   project_id:  Z.any(),
-  payment_type_id: Z.any()
+  payment_type_id: Z.any(),
+  invoice_date:Z.string()
 
 });
 
@@ -135,6 +136,7 @@ export const EmployeeFormSchema = Z.object({
   salary_type: Z.string(),
   birth_date: Z.string(),
   status_id: Z.string(),
+ 
   
 });
 
@@ -185,6 +187,7 @@ export const EquipmentFormSchema = Z.object({
   hourly_consume: Z.any(),
   travel_consume: Z.any(),
   default_consume: Z.any(),
+  Projects: Z.any()
 });
 
 export type EquipmentFormType = Z.infer<typeof EquipmentFormSchema>;
@@ -217,7 +220,8 @@ export const InvoiceFormSchema = Z.object({
   indirect_costs: Z.any(),
   credit: Z.any(),
   invoice_date: Z.any(),
-  projects_id: Z.number().nullable()
+  project_id: Z.number().nullable(),
+  voucher_id: Z.number()
 }).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
   message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
   path: ['rnc']

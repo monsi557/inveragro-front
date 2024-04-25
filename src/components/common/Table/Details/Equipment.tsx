@@ -36,11 +36,10 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   // Constants
   const columns: GTableHeader<TProjects> = [
-    { name: t("name"), uid: "name", className: "text-center" },
-    { name: t("length"), uid: "lenght", className: "text-center" },
-    { name: t("latitude"), uid: "latitude", className: "text-center" },
-    { name: t("province"), uid: "Province", className: "text-center" },
-    { name: t("status"), uid: "Status", className: "text-center" },
+    { uid: "name", name: t("pro_name"),  },
+    { uid: "location", name: t("location"), },
+    { uid: "Province", name: t("province"),  },
+    { uid: "Status", name: t("status"),  },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -93,8 +92,13 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   const renderCell = useCallback((item: TProjects, columnKey: Key) => {
     switch (columnKey) {
+      case "Status":
+        return  <p >{item?.Status?.name}</p>
+    case "Province":
+      return <p >{item?.Province?.name}</p>
+      
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p>{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

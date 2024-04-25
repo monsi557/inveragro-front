@@ -178,6 +178,17 @@ export async function getProjecSelector(): TIncType<Array<TGIdNamePair>> {
     httpMethod: "GET",
     uri: "Selectors/ProjecSelector",
   });
+  console.log(response)
+  if (err) throw new Error(err.message);
+  return response;
+}
+
+export async function getvouchersSelector(): TIncType<Array<any>> {
+  const [response, err] = await appFetch<Array<any>>({
+    httpMethod: "GET",
+    uri: "Selectors/VouchersSelector",
+  });
+  console.log(response)
   if (err) throw new Error(err.message);
   return response;
 }

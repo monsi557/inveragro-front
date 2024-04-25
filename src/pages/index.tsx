@@ -80,6 +80,8 @@ const SettingsProjectsDetailPage = loadable(() => import("./Settings/Projects/De
 const SettingsEquipmentsListPage = loadable(() => import("./Settings/Equipments/List.tsx"));
 const SettingsEquipmentsDetailPage = loadable(() => import("./Settings/Equipments/Detail.tsx"));
 
+const SettingsVouchersListPage = loadable(() => import("./Settings/Vouchers/List.tsx"))
+
 export const MinimumRoutes: Array<RouteObject> = [
   { path: "*", element: <NotFound /> },
   { path: "/", element: <LoginPage /> },
@@ -400,6 +402,12 @@ export const TOTAL_APP_ROUTES: Array<RouteObject> = [
       {
         path: "Equipment/:id",
         element: <SettingsEquipmentsDetailPage />,
+      },
+
+      // Invoices settings
+      {
+        path: "Invoices",
+        element: <SettingsVouchersListPage />,
       },
     ],
   },

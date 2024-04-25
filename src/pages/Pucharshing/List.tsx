@@ -42,8 +42,8 @@ export default function ContextListPage(): ReactNode {
     { uid: "id", name: t("id") },
     {uid: "Supplier", name: t("supplier")},
   //  {uid:"subTotal", name: t("Subtotal")},
-   
     { uid: "create_time", name: t("create_time") },
+    { uid: "invoice_date", name: t("purchase_date") },
     {uid:"total", name: t("Total")},
   ];
 
@@ -161,6 +161,8 @@ export default function ContextListPage(): ReactNode {
     switch (columnKey) {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
+        case "invoice_date":
+          return <p> {new Date(item[columnKey]).toDateString() }</p>
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

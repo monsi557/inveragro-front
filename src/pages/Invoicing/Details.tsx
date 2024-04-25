@@ -9,7 +9,7 @@ import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 import type { TActionCommonBillings, TClients, TPricingsTableItem } from "@/types";
 import { toast } from "sonner";
 import { z } from "zod";
-import { getBillingTypeSelector, getCurrencyOptionsSelector, getPaymentTypeSelector, getProjecSelector } from "@/api/selector";
+import { getBillingTypeSelector, getCurrencyOptionsSelector, getPaymentTypeSelector, getProjecSelector, getvouchersSelector } from "@/api/selector";
 
 
 export default function ContextDetailsPage(): ReactNode {
@@ -42,6 +42,11 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: getProjecSelector,
   });
 
+  const { data: vouchers, isLoading: vouchersLoading } = useQuery({
+    queryKey: ["select-vouchersSelector"],
+    queryFn: getvouchersSelector,
+  });
+
 
 
 
@@ -53,12 +58,14 @@ export default function ContextDetailsPage(): ReactNode {
   const [editMode, setEditMode] = useState(isNew);
   const [isLoading, setIsLoading] = useState(isFetching);
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
+  const [voucher, setVoucher] = useState(new Set([]));
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
     currency_type_id: 1,
     credit: false,
     EmployeeId: user?.id,
     BillingId: id,
+    
 
     // Billing_data: content
   });
@@ -127,7 +134,8 @@ export default function ContextDetailsPage(): ReactNode {
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
       invoice_date: invoiceData?.invoice_date,
-      projects_id: invoiceData.project_id ? Number(invoiceData.project_id) : null
+      project_id: invoiceData.project_id ? Number(invoiceData.project_id) : null,
+      voucher_id: Number(voucher)
     }
 
     try {
@@ -242,7 +250,7 @@ export default function ContextDetailsPage(): ReactNode {
       setDiscount(data?.total_discount ? data?.total_discount : 0)
       if (data.Details) {
         const items = data.Details.map((e: any, index: number) => {
-          console.log(e)
+         
           return {
             id: index + 1,
             name: e.Product_or_Service.name,
@@ -297,8 +305,7 @@ export default function ContextDetailsPage(): ReactNode {
       );
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       const preSum = parseFloat(subTotal - discountable + "");
-      const ITBIS = !isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
-
+      const ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
       setInvoiceData((old) => ({
         ...old,
         indirectCosts: indirectCosts,
@@ -344,6 +351,10 @@ export default function ContextDetailsPage(): ReactNode {
           paymentTypeLoading={paymentTypeLoading}
           projects={projects}
           projectsLoading={projectsLoading}
+          vouchers={vouchers}
+          vouchersLoading={vouchersLoading}
+          voucher={voucher}
+          setVoucher={setVoucher}
         />
 
       </section>

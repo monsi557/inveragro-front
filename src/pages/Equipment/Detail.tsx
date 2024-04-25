@@ -1,9 +1,9 @@
-import { Button, Card, CardBody, Select, SelectItem, Input as NInput } from "@nextui-org/react";
+import { Button, Card, CardBody, Select, SelectItem, Input as NInput, Selection } from "@nextui-org/react";
 import { DetailsEquipmentTable, Input, IsEditButton, SearchEmployee } from "@/components";
 import { createEquipment, getUniqueEquipment, updateEquipment } from "@/api/equipment";
 import { EquipmentFormSchema, type EquipmentFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
-import { getEquipmentTypeSelector } from "@/api/selector";
+import { getEquipmentTypeSelector, getProjecSelector } from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { TEmployee } from "@/types";
 import { z } from "zod";
 import SelectYear from "@/components/common/SelectYear";
+
 
 
 export default function ContextDetailsPage(): ReactNode {
@@ -31,7 +32,11 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: [`Equipment-Type-Selector`],
     queryFn: () => getEquipmentTypeSelector(),
   });
-  console.log(errors)
+  const { data: projects, isLoading: projectsLoading } = useQuery({
+    queryKey: ["select-projectSelector"],
+    queryFn: getProjecSelector,
+  });
+
   const { formState, handleSubmit, control, reset, register, setValue } = useForm<EquipmentFormType>({
     resolver: zodResolver(EquipmentFormSchema),
     defaultValues: {
@@ -46,6 +51,7 @@ export default function ContextDetailsPage(): ReactNode {
       travel_consume: 0,
       default_consume: 0,
       Year: "",
+      Projects: ""
     },
   });
 
@@ -55,8 +61,11 @@ export default function ContextDetailsPage(): ReactNode {
   const [operatorName, setOperatorName] = useState("");
   const [isLoading, setIsLoading] = useState(isFetching);
   const [selectedValue, setSelectedValue] = useState("1");
+  const [selectProjects, setSelectedProject] = useState<Selection>(new Set([]));
+
 
   function handleManifest(data: EquipmentFormType) {
+    data.Projects = Array.from(selectProjects)
     try {
       if (isNew) {
         console.log(data)
@@ -77,6 +86,7 @@ export default function ContextDetailsPage(): ReactNode {
           loading: t("loading"),
           error: (error) => {
             console.log(error)
+            console.log(errors)
             if (error?.message) {
               return error?.message
             }
@@ -119,9 +129,12 @@ export default function ContextDetailsPage(): ReactNode {
     setValue("operator_id", data.id + "");
     setOperatorName(data.first_name + " " + data.last_name);
   }
-  
+
   useEffect(() => {
     if (data && !isLoading) {
+      const projectdata = data.Projects ? data.Projects?.map((pj) => {
+        return String(pj.Projects.id)
+      }) : new Set(["1"])
       setValue("operator_id", data.Operator ? data.Operator.id.toString() : "");
       setValue("type_id", data.Type ? data.Type.id.toString() : "");
       setValue("Year", data.Year ? data.Year.toString() : "");
@@ -134,6 +147,8 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("model", data.model ?? "");
       setValue("plate", data.plate ?? "");
       setValue("id", id);
+      // @ts-ignore
+      setSelectedProject(projectdata)
 
       setOperatorName((_) => (data.Operator ? data.Operator.first_name + " " + data.Operator.last_name : ""));
     }
@@ -142,7 +157,7 @@ export default function ContextDetailsPage(): ReactNode {
   }, [data, isLoading]);
 
 
-  const validateAlphanumeric = (e:any) => {
+  const validateAlphanumeric = (e: any) => {
     const isValid = /^[a-zA-Z0-9]*$/.test(e.target.value);
     if (isValid) {
       setValue(e.target.name, e.target.value)
@@ -152,7 +167,7 @@ export default function ContextDetailsPage(): ReactNode {
     }
   };
 
-  
+
   return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-6">
@@ -233,7 +248,7 @@ export default function ContextDetailsPage(): ReactNode {
               defaultValue={isNew ? " " : " "}
               errorMessage={formState.errors.Year?.message}
             /> */}
-              <SelectYear name="Year" setValue={setValue} value={data?.Year} labelPlacement="outside"/>
+            <SelectYear name="Year" setValue={setValue} value={data?.Year} labelPlacement="outside" />
 
             <Input
               size="md"
@@ -354,7 +369,7 @@ export default function ContextDetailsPage(): ReactNode {
               label={t("eqp_type")}
               isRequired={editMode}
               isDisabled={!editMode}
-              disallowEmptySelection
+
               labelPlacement="outside"
               items={equipmentStatus ?? []}
               isLoading={equipmentStatusLoading}
@@ -369,6 +384,60 @@ export default function ContextDetailsPage(): ReactNode {
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
+
+            <div className="flex w-full max-w-xs flex-col gap-2">
+              <Select
+                size="md"
+                radius="md"
+                variant="bordered"
+                disabled={!editMode}
+                label={t("projects")}
+                selectionMode="multiple"
+                placeholder={t("projects")}
+                selectedKeys={selectProjects}
+                className="max-w-xs"
+                onSelectionChange={setSelectedProject}
+                isRequired={editMode}
+                isDisabled={!editMode}
+                disallowEmptySelection
+                labelPlacement="outside"
+
+              >
+                {!projectsLoading && projects ? projects.map((project) => (
+                  <SelectItem key={project.id} value={project.value}>
+                    {project.name}
+                  </SelectItem>
+                )) : <SelectItem key={"1"}>
+                </SelectItem>}
+              </Select>
+              {/* <p className="text-small text-default-500">Selected: {Array.from(selectProjects).join(", ")}</p> */}
+            </div>
+            {/* <Select
+              size="md"
+              radius="md"
+              variant="bordered"
+              disabled={!editMode}
+              label={t("projects")}
+            selectionMode="multiple"
+              isRequired={editMode}
+              isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              items={projects ?? []}
+              isLoading={projectsLoading}
+              errorMessage={formState.errors.type_id?.message}
+              selectedKeys={projectsLoading ? [] : [selectedProject + ""]}
+              {...register("Projects", {
+                
+                onChange: ({ target: { value } }) => {
+                  console.log(value)
+                  setSelectedProject();
+                  return value;
+                },
+              })}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select> */}
 
             <Input
               size="md"

@@ -6,8 +6,15 @@ export type Theme = "dark" | "light" | "system";
 
 /** Type Generic Id Name Pair  */
 export type TGIdNamePair = {
+  value?: string | number;
   id: number;
   name: string;
+};
+/** Type Generic Id Number Pair  */
+export type TGIdVoucherPair = {
+  voucher_number: number;
+  id: number;
+
 };
 
 /** Fetch interceptor parameter data type */

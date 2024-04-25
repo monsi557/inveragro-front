@@ -1,16 +1,15 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
-import { ArrowsClockwise } from "@phosphor-icons/react";
 import { useTablePagination } from "@/utils";
 import {
-  Card,
+
   Table,
-  Button,
+
   Spinner,
-  CardBody,
+
   TableRow,
   TableBody,
   TableCell,
-  CardHeader,
+  
   Pagination,
   TableColumn,
   TableHeader,
@@ -21,7 +20,7 @@ import { getAllInvoiceUS } from "@/api/invoicing";
 
 export default function DetailContextTable(props: ICommonDetailTableProps): ReactNode {
   // Props
-  const { t, changeLang, nav, isDisabled } = props;
+  const { t, changeLang, nav,} = props;
 
   // Internal State
   const [page, setPage] = useState(1);
@@ -30,7 +29,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   const [queryValue,] = useState("");
 
   // Queryed Hooks
-  const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TInvoice>({
+  const { flatData, hasNextPage, fetchNextPage, isFetching } = useTablePagination<TInvoice>({
     queryKey: ["InvoicesCommonList", queryValue],
     queryCaller: (pageParam: number) => getAllInvoiceUS(pageParam, queryValue),
   });
@@ -38,21 +37,23 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   // Constants
   const columns: GTableHeader<TInvoice> = [
     { name: t("inv_id"), uid: "id", },
+    { name: t("client_name"), uid: "Client", },
     { name: t("billing_type"), uid: "Billing_type", },
     { name: t("total_ammount"), uid: "total_ammount", },
     { name: t("has_discount"), uid: "total_discount", },
-    { name: t("created_by"), uid: "Employee", },
+    { name: t("created_by"), uid: "Created_by", },
+    { name: t("invoice_date"), uid: "invoice_date", },
     { name: t("create_time"), uid: "create_time", },
     { name: t("pay_type"), uid: "Payment_type", className: "text-center" },
+
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
 
-  // Functions
-  function voidRefetch() {
-    refetch();
-    setPage(1);
-  }
+  // function voidRefetch() {
+  //   refetch();
+  //   setPage(1);
+  // }
 
   function handlePageChange(next: number) {
     const isUphill = next > page;
@@ -121,7 +122,6 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
-
   const bottomContent = useMemo(() => {
     const totalPages =
       showingItems === 50 && flatData.length % 5 === 0 && flatData.length % 2 === 0 ? pages + 1 : pages;
@@ -163,30 +163,32 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Card isBlurred className="" isDisabled={isDisabled}>
-      <CardHeader>
-        <div className="flex justify-between w-full gap-4">
-          <p className="text-xl">{t("service_DOP_invoices")}</p>
-          <Button
-            color="default"
-            variant="ghost"
-            onPress={voidRefetch}
-            isLoading={isFetching}
-            isDisabled={isDisabled}
-          >
-            {!isFetching && (
-              <>
-                {t("refresh")}
-                <ArrowsClockwise size={20} />
-              </>
-            )}
-          </Button>
-        </div>
-      </CardHeader>
-      <CardBody>
+    // <Card isBlurred className="" isDisabled={isDisabled}>
+    //   <CardHeader>
+    //     <div className="flex justify-between w-full gap-4">
+    //       <p className="text-xl">{t("service_DOP_invoices")}</p>
+    //       <Button
+    //         color="default"
+    //         variant="ghost"
+    //         onPress={voidRefetch}
+    //         isLoading={isFetching}
+    //         isDisabled={isDisabled}
+    //       >
+    //         {!isFetching && (
+    //           <>
+    //             {t("refresh")}
+    //             <ArrowsClockwise size={20} />
+    //           </>
+    //         )}
+    //       </Button>
+    //     </div>
+    //   </CardHeader>
+    //   <CardBody>
         <Table
           isCompact
           onRowAction={goSeeDetails}
+         // topContent={props.topContent}
+          topContentPlacement="outside"
           bottomContent={bottomContent}
           bottomContentPlacement="outside"
           aria-label="Client's Invoices Table"
@@ -207,7 +209,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
             )}
           </TableBody>
         </Table>
-      </CardBody>
-    </Card>
+    //   </CardBody>
+    // </Card>
   );
 }

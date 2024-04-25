@@ -264,7 +264,7 @@ export default function ContextDetailsPage(): ReactNode {
                   control={control}
                   variant="bordered"
                   disabled={!editMode}
-                  isRequired={editMode}
+                 
                   isReadOnly={!editMode}
                   className="col-span-1"
                   aria-label="SKU_Inventory_form"

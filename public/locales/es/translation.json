@@ -84,7 +84,7 @@
      "nv_log_email_f": "El correo provisto no es válido",
      "nv_log_pass": "El largo de la contraseña no es válido",
      "name": "Nombre",
-     "desc": "Descripcion",
+     "desc": "Descripción",
      "tt_empl": "Total de Usuarios",
      "full_name": "Nombre Completo",
      "inve_name": "Nombre del Artículo",
@@ -122,6 +122,7 @@
      "payroll_id": "Id Comprobante",
      "inv_id": "Número de Factura",
      "billing_type": "Tipo de pago",
+     "sell_type":"Tipo de venta",
      "total_ammount": "Monto total",
      "has_discount": "Tiene descuento",
      "created_by": "Creado por",
@@ -262,6 +263,8 @@
      "supplier_type":"Tipo de Suplidor",
      "accounts_receivable":"Cuentas por cobrar",
      "accounts_payable":"Cuentas por pagar",
+     "accounts receivable": "Cuentas por cobrar",
+     "accounts payable": "Cuentas por pagar",
      "credit":"Credito",
      "other_disconts": "Otros descuentos",
      "purcharse_data":"Datos de la compra",
@@ -270,6 +273,7 @@
      "start_month": "Mes de inicio",
      "start_year": "Año de inicio",
      "end_day": "Dia final",
+     "error_per":"Ocurrio un error al realizar la solicitud, intentelo mas tarde o contacte supporte",
      "end_month": "Mes final",
      "end_year": "Año final",
      "select_day":"Seleccione el dia", 
@@ -281,7 +285,15 @@
      "select_currency":"Seleccione moneda",
      "purchashing_data":"Datos de la compra", 
      "amount":"Cantidad",
-     "error_per":"Ocurrio un error al realizar la solicitud, intentelo mas tarde o contacte supporte"
+     "location":"Locación",
+     "purchase_date":"Fecha de factura de compra",
+     "project_DOP_invoices": "Facturas en pesos del projecto",
+     "project_USD_invoices": "Facturas en dolares del projecto",
+     "equipments setting": "Tipos de Equipos",
+     "voucher_create_description":"Escriba desde de inicio de los comprantes hasta el ultimo",
+     "create voucher group": "Crear grupo de comprobantes",
+     "vouchers":"Comprobantes",
+     "create": "Crear"
 
 
 }

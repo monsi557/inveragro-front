@@ -1,4 +1,4 @@
-import type { IMenuOption, TActionCommonBillings, TGIdNamePair, TMenuOptionChildrenProp, Theme } from "./common.ts";
+import type { IMenuOption, TActionCommonBillings, TGIdNamePair, TGIdVoucherPair, TMenuOptionChildrenProp, Theme } from "./common.ts";
 import type { InputProps, TextAreaProps } from "@nextui-org/react";
 import type { TEmployee, TPayrolls, TPricingsTableItem } from "./TableInterfaces.ts";
 import type { Control, FieldValues } from "react-hook-form";
@@ -137,6 +137,7 @@ export interface ICommonDetailTableProps extends ITranslatableComponent {
   id?: string | number;
   isDisabled?: boolean;
   nav?: NavigateFunction;
+  topContent?:any
 }
 
 export interface ICommonPrintable extends ITranslatableComponent { }
@@ -177,6 +178,10 @@ export interface CommonSideCardProps<G> extends ITranslatableComponent {
   paymentTypeLoading?:any;
   projects?: TGIdNamePair[];
   projectsLoading?: any;
+  vouchers?:TGIdVoucherPair[];
+  vouchersLoading?:any;
+  voucher?:any;
+  setVoucher?:any
 }
 
 export type TAdminDashboardStats = {

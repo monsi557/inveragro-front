@@ -40,13 +40,15 @@ export default function ClientSideCard({ t,
   paymentType,
   paymentTypeLoading,
   projects,
-  projectsLoading
+  projectsLoading,
+  vouchers,
+  vouchersLoading,
+  voucher,
+  setVoucher
 
 }: CommonSideCardProps<TClients>): ReactElement {
   // Hooks
   const { isOpen, onOpenChange } = useDisclosure();
-
-
 
   // Input manager sampled status
   const [rnc, setRnc] = useState<string>("");
@@ -89,7 +91,7 @@ export default function ClientSideCard({ t,
     }
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
-
+  console.log(voucher)
   const rows = [
     {
       key: "technical_direction",
@@ -256,7 +258,7 @@ export default function ClientSideCard({ t,
               errorMessage={errors?.currency_type_id}
               items={currencyOptions ?? []}
               isLoading={currencyOptionsLoading}
-            // selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "0"}
+              selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "0"}
             >
 
               {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
@@ -268,7 +270,7 @@ export default function ClientSideCard({ t,
               onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, method_type_id: value !== undefined ? value : 1 }) }}
               labelPlacement="outside"
               errorMessage={errors?.method_type_id}
-              selectedKeys={String(invoiceData?.method_type_id)}
+              selectedKeys={invoiceData?.method_type_id ? String(invoiceData?.method_type_id) : "0"}
             >
               <SelectItem key={1} value={1}>
                 Efectivo
@@ -284,7 +286,7 @@ export default function ClientSideCard({ t,
             <Select
               isRequired
               variant="bordered"
-              label={t("pay_type")}
+              label={t("sell_type")}
               onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
               labelPlacement="outside"
               errorMessage={errors?.payment_type_id}
@@ -319,7 +321,7 @@ export default function ClientSideCard({ t,
               }}
               labelPlacement="outside"
               errorMessage={errors?.project_id}
-              selectedKeys={String(invoiceData?.project_id)}
+              selectedKeys={invoiceData?.project_id ? String(invoiceData?.project_id) : '0'}
               defaultSelectedKeys={String(invoiceData?.project_id)}
               items={projects ?? []}
               isLoading={projectsLoading}
@@ -327,12 +329,33 @@ export default function ClientSideCard({ t,
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
 
+            <Select
+              variant="bordered"
+              label={t("vouchers")}
+              onChange={({ target: { value } }) => {
+                setVoucher(value)
+              }}
+              labelPlacement="outside"
+              errorMessage={errors?.voucher_id}
+              selectedKeys={voucher}
+              items={vouchers ?? []}
+              defaultSelectedKeys={voucher}
+              isLoading={vouchersLoading}
+            >
+              {(item) => <SelectItem key={item.voucher_number} value={item.voucher_number}>{(item.voucher_number)}</SelectItem>}
+            </Select>
+
             {Number(invoiceData?.billing_type_id) === 1 ? <div className="grid grid-cols-1" dir="ltr">
               <Input value={invoiceData?.rnc} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, rnc: e.target.value })
               }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
             </div> : ""}
-
+            {Number(invoiceData?.currency_type_id) === 2 ?
+              <Input value={invoiceData?.currency_rate} onChange={(e) => {
+                setInvoiceData({ ...invoiceData, currency_rate: e.target.value })
+              }} label={t("currency_rate")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.currency_rate} />
+              : ""
+            }
             <Input
               type="date"
               label={t("invoice_date")}

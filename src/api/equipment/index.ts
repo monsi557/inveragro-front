@@ -51,6 +51,7 @@ export async function getEquipmentProjects(id?: string | number, csr?: number): 
     httpMethod: "GET",
     uri: `Equipments/GetProjects/${id}?currPage=${csr}`,
   });
+  console.log(response)
   if (error) throw new Error(error.message);
   return response;
 }

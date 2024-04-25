@@ -122,6 +122,7 @@
      "payroll_id": "Payment Id",
      "inv_id": "Invoice Id",
      "billing_type": "Payment Type",
+     "sell_type":"Sell type",
      "total_ammount": "Total Ammount",
      "has_discount": "Has Discount",
      "created_by": "Created By",
@@ -262,8 +263,11 @@
      "supplier_type": "Supplier types",
      "accounts_receivable": "Accounts receivable",
      "accounts_payable": "Accounts payable",
+     "accounts receivable": "Accounts receivable",
+     "accounts payable": "Accounts payable",
      "credit": "Credit",
      "other_disconts": "Other discounts",
+     "error_pet":"An error occurred while making the request, please try again later or contact support",
      "purcharse_data": "Purcharse data",
      "report_sales": "Report sales",
      "start_day": "Start day",
@@ -281,5 +285,10 @@
      "select_currency":"Select currency",
      "purchashing_data":"Purcharshing",
      "amount":"Amount", 
-     "error_pet":"An error occurred while making the request, please try again later or contact support"
+     "purchase_date":"Purchase date",
+     "project_DOP_invoices": "Project DOP invoices",
+     "project_USD_invoices": "Project USD invoices",
+     "equipments setting": "Equipments Setting",
+     "voucher_create_description":"write from the beginning of the buyers to the last"
+     
 }

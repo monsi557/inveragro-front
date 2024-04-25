@@ -32,7 +32,7 @@ export async function updateProject(data?: ProjectFormType): TIncType<TSMR> {
     body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
- 
+
   if (error) throw new Error(error.message);
   return response;
 }
@@ -46,3 +46,49 @@ export async function getUniqueProject(id?: string): TIncType<any> {
   if (error) throw new Error(error.message);
   return response;
 }
+
+export async function getInvoicesProjectDOP(id?: string | number, csr?: number): TIncType<any> {
+
+ 
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Invoices/ProjectDOP/${id}?currPage=${csr}`,
+  });
+
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+
+export async function getInvoicesProjectUSD(id?: string | number, csr?: number): TIncType<any> {
+
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Invoices/ProjectUSD/${id}?currPage=${csr}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+export async function getPurchaseProjectDOP(id?: string | number, csr?: number): TIncType<any> {
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Pucharshing/ProjectDOP/${id}?currPage=${csr}`,
+  });
+  if (error) throw new Error(error.message);
+  console.log(response)
+  return response;
+}
+
+
+export async function getPurcharseProjectUSD(id?: string | number, csr?: number): TIncType<any> {
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Pucharshing/ProjectUSD/${id}?currPage=${csr}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+

@@ -1,16 +1,15 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
-import { ArrowsClockwise } from "@phosphor-icons/react";
 import { useTablePagination } from "@/utils";
 import {
-  Card,
+
   Table,
-  Button,
+ 
   Spinner,
-  CardBody,
+
   TableRow,
   TableBody,
   TableCell,
-  CardHeader,
+  
   Pagination,
   TableColumn,
   TableHeader,
@@ -21,7 +20,7 @@ import { getAllInvoice } from "@/api/invoicing";
 
 export default function DetailContextTable(props: ICommonDetailTableProps): ReactNode {
   // Props
-  const { t, changeLang, nav, isDisabled } = props;
+  const { t, changeLang, nav,  } = props;
 
   // Internal State
   const [page, setPage] = useState(1);
@@ -30,7 +29,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   const [queryValue,] = useState("");
 
   // Queryed Hooks
-  const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TInvoice>({
+  const { flatData, hasNextPage, fetchNextPage, isFetching } = useTablePagination<TInvoice>({
     queryKey: ["InvoicesCommonList", queryValue],
     queryCaller: (pageParam: number) => getAllInvoice(pageParam, queryValue),
   });
@@ -49,10 +48,6 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   const pages: number = Math.ceil(flatData.length / showingItems);
 
   // Functions
-  function voidRefetch() {
-    refetch();
-    setPage(1);
-  }
 
   function handlePageChange(next: number) {
     const isUphill = next > page;
@@ -163,29 +158,30 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Card isBlurred className="" isDisabled={isDisabled}>
-      <CardHeader>
-        <div className="flex justify-between w-full gap-4">
-          <p className="text-xl">{t("service_DOP_invoices")}</p>
-          <Button
-            color="default"
-            variant="ghost"
-            onPress={voidRefetch}
-            isLoading={isFetching}
-            isDisabled={isDisabled}
-          >
-            {!isFetching && (
-              <>
-                {t("refresh")}
-                <ArrowsClockwise size={20} />
-              </>
-            )}
-          </Button>
-        </div>
-      </CardHeader>
-      <CardBody>
+    // <Card isBlurred className="" isDisabled={isDisabled}>
+    //   <CardHeader>
+    //     <div className="flex justify-between w-full gap-4">
+    //       <p className="text-xl">{t("service_DOP_invoices")}</p>
+    //       <Button
+    //         color="default"
+    //         variant="ghost"
+    //         onPress={voidRefetch}
+    //         isLoading={isFetching}
+    //         isDisabled={isDisabled}
+    //       >
+    //         {!isFetching && (
+    //           <>
+    //             {t("refresh")}
+    //             <ArrowsClockwise size={20} />
+    //           </>
+    //         )}
+    //       </Button>
+    //     </div>
+    //   </CardHeader>
+    //   <CardBody>
         <Table
           isCompact
+          topContent={props.topContent}
           onRowAction={goSeeDetails}
           bottomContent={bottomContent}
           bottomContentPlacement="outside"
@@ -207,7 +203,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
             )}
           </TableBody>
         </Table>
-      </CardBody>
-    </Card>
+    //   </CardBody>
+    // </Card>
   );
 }

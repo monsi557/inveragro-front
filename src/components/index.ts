@@ -22,6 +22,13 @@ export { default as DetailsUSDInvoicingTable } from "./common/Table/Details/Invo
 export { default as DetailsDOPProductsTable } from "./common/Table/Details/Inventory/DOP.tsx";
 export { default as DetailsUSDProductsTable } from "./common/Table/Details/Inventory/USD.tsx";
 
+export { default as DetailsDOPProjecsTable } from "./common/Table/Details/Projects/DOP.tsx";
+export { default as DetailsUSDProjecsTable } from "./common/Table/Details/Projects/USD.tsx";
+
+export { default as DetailsDOPPSProjecsTable } from "./common/Table/Details/Projects/DOPPS.tsx";
+export { default as DetailsUSDPSProjecsTable } from "./common/Table/Details/Projects/USDPS.tsx";
+
+
 export { default as DetailsEmployeesPaymentsTable } from "./common/Table/Details/Employees/Payments.tsx";
 export { default as DetailsEmployeesProjectsTable } from "./common/Table/Details/Employees/Projects.tsx";
 export { default as DetailsEmployeesEquipmentsTable } from "./common/Table/Details/Employees/Equipments.tsx";

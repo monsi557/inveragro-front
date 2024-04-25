@@ -3,7 +3,7 @@ import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
 import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
 import { getAllInvoice } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
-import { IconDropdown, DetailsDOPInvoicingTable } from "@/components";
+import { IconDropdown, DetailsUSDInvoicingTable } from "@/components";
 import {
   Input,
   Table,
@@ -266,11 +266,12 @@ export default function ContextListPage(): ReactNode {
         </Table>
       </Tab>
       <Tab key="USD" title={t("USD")}>
-        <DetailsDOPInvoicingTable
+        <DetailsUSDInvoicingTable
           t={t}
           nav={nav}
           changeLang={changeLang}
           isDisabled={false}
+          topContent={topContent}
         />
         {/* <Table
           isCompact
