@@ -100,7 +100,7 @@ export const TOTAL_MENU_OPTIONS: Array<IMenuOption> = [
       { route: "/Settings/Area", icon: "areas", title: "Areas" },
      // { route: "/Settings/Projects", icon: "projects", title: "Projects" },
       { route: "/Settings/Equipment", icon: "equipment", title: "Equipments Setting" },
-      { route: "/Settings/Invoices", icon: "invoicing", title: "Invoices" },
+      { route: "/Settings/Invoices", icon: "invoicing", title: "vouchers" },
       
     ],
   },

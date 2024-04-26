@@ -29,6 +29,7 @@ export async function createInventory(data?: InventoryFormType): TIncType<TSMR> 
     body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
+  console.log(response, error)
   if (error) throw new Error(error.message);
   return response;
 }
