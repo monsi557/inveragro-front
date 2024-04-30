@@ -41,10 +41,15 @@ export default function ClientSideCard({ t,
   paymentTypeLoading,
   projects,
   projectsLoading,
+  projectSelector,
+  setProjectSelector,
   vouchers,
   vouchersLoading,
   voucher,
-  setVoucher
+  setVoucher, 
+  isNew,
+  methodpaySelector,
+  setMethodpaySelector
 
 }: CommonSideCardProps<TClients>): ReactElement {
   // Hooks
@@ -91,7 +96,6 @@ export default function ClientSideCard({ t,
     }
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
-  console.log(voucher)
   const rows = [
     {
       key: "technical_direction",
@@ -162,6 +166,8 @@ export default function ClientSideCard({ t,
       label: "Total",
     },
   ];
+
+  console.log(methodpaySelector)
 
   return (
     <>
@@ -249,6 +255,7 @@ export default function ClientSideCard({ t,
           <CardBody className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Select
               isRequired
+              isDisabled={!isNew}
               variant="bordered"
               label={t("select_currency")}
               onChange={({ target: { value } }) => {
@@ -267,10 +274,10 @@ export default function ClientSideCard({ t,
               isRequired
               variant="bordered"
               label={t("method_pay")}
-              onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, method_type_id: value !== undefined ? value : 1 }) }}
+              onChange={({ target: { value } }) => { setMethodpaySelector(value) }}
               labelPlacement="outside"
               errorMessage={errors?.method_type_id}
-              selectedKeys={invoiceData?.method_type_id ? String(invoiceData?.method_type_id) : "0"}
+              selectedKeys={methodpaySelector ? String(methodpaySelector):""}
             >
               <SelectItem key={1} value={1}>
                 Efectivo
@@ -317,12 +324,12 @@ export default function ClientSideCard({ t,
               variant="bordered"
               label={t("projects")}
               onChange={({ target: { value } }) => {
-                setInvoiceData({ ...invoiceData, project_id: value !== undefined ? value : 1 })
+               setProjectSelector(value)
               }}
               labelPlacement="outside"
               errorMessage={errors?.project_id}
-              selectedKeys={invoiceData?.project_id ? String(invoiceData?.project_id) : '0'}
-              defaultSelectedKeys={String(invoiceData?.project_id)}
+              selectedKeys={String(projectSelector)}
+            //  defaultSelectedKeys={String(invoiceData?.project_id)}
               items={projects ?? []}
               isLoading={projectsLoading}
             >
@@ -351,7 +358,7 @@ export default function ClientSideCard({ t,
               }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
             </div> : ""}
             {Number(invoiceData?.currency_type_id) === 2 ?
-              <Input value={invoiceData?.currency_rate} onChange={(e) => {
+              <Input type="number" value={invoiceData?.currency_rate} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, currency_rate: e.target.value })
               }} label={t("currency_rate")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.currency_rate} />
               : ""
@@ -365,7 +372,7 @@ export default function ClientSideCard({ t,
                 setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
               }}
               labelPlacement="outside"
-              onValueChange={() => { }}
+              value={invoiceData?.invoice_date}
             />
 
           </CardBody>

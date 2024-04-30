@@ -305,7 +305,10 @@
      "Payment on Credit - 120 Days":"120 días Pago a credito",
      "biweekly":"Quincenal",
      "weekly":"Semanal",
-     "daily":"Diario"
+     "daily":"Diario",
+     "currency_rate":"Valor de la divisa",
+     "select_method_pay":"Seleccione metodo de pago",
+     "select_type": "Selecione tipo"
 
 
 

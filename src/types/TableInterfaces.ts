@@ -172,6 +172,10 @@ export type TBash = {
   id?:number
   start?: number
   end?: number 
+  Voucher_Type?: {
+    name?: string,
+    id?: number
+  }
 }
 
 export type TEquipment = {

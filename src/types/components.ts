@@ -137,7 +137,7 @@ export interface ICommonDetailTableProps extends ITranslatableComponent {
   id?: string | number;
   isDisabled?: boolean;
   nav?: NavigateFunction;
-  topContent?:any
+  topContent?: any
 }
 
 export interface ICommonPrintable extends ITranslatableComponent { }
@@ -173,15 +173,23 @@ export interface CommonSideCardProps<G> extends ITranslatableComponent {
   currencyOptions?: TGIdNamePair[];
   currencyOptionsLoading?: any;
   billingType?: TGIdNamePair[];
-  billingTypeLoading?:any;
+  billingTypeLoading?: any;
+  billingTypeSelector?: any;
+  setBillingTypeSelector?: any;
   paymentType?: TGIdNamePair[];
-  paymentTypeLoading?:any;
+  paymentTypeLoading?: any;
   projects?: TGIdNamePair[];
   projectsLoading?: any;
-  vouchers?:TGIdVoucherPair[];
-  vouchersLoading?:any;
-  voucher?:any;
-  setVoucher?:any
+  vouchers?: TGIdVoucherPair[];
+  vouchersLoading?: any;
+  voucher?: any;
+  setVoucher?: any,
+  isNew?: boolean,
+  projectSelector?: any,
+  setProjectSelector?: any,
+  methodpaySelector?: any,
+  setMethodpaySelector?: any
+
 }
 
 export type TAdminDashboardStats = {

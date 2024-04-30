@@ -1,7 +1,7 @@
 import { appFetch, queryfy } from "@/utils";
 
 import type { IGPAP, TIncType, TInvoice } from "@/types";
-import { InvoiceFormType,} from "@/configs";
+import { InvoiceFormType, } from "@/configs";
 
 export async function getAllInvoice(csr?: number, query?: string): TIncType<IGPAP<TInvoice>> {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
@@ -50,9 +50,18 @@ export async function getUniqueInvoice(id?: string): TIncType<any> {
   if (error) throw new Error(error.message);
   return response;
 }
+export async function getUniqueInvoiceUS(id?: string): TIncType<any> {
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Invoices/GetUniqueUS/${id}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
 
 export async function createInvoice(data?: InvoiceFormType): TIncType<TInvoice> {
- 
+
   const [response, error] = await appFetch<TInvoice>({
     httpMethod: "POST",
     uri: `Invoices/Create`,
@@ -64,20 +73,20 @@ export async function createInvoice(data?: InvoiceFormType): TIncType<TInvoice> 
 }
 
 export async function reportSales(csr?: number, data?: any) {
-  console.log(data, "aww") 
+  console.log(data, "aww")
   const [response, error] = await appFetch<any>({
     httpMethod: "POST",
     uri: `Invoices/SalesByMounth?currPage=${csr}`,
     body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
   });
-  console.log(response, error) 
+  console.log(response, error)
   if (error) throw new Error(error.message);
   return response;
 }
 
 export async function updateInvoice(data?: InvoiceFormType, id?: string): TIncType<TInvoice> {
- 
+
   // const [response, error] = await appFetch<TInvoice>({
   //   httpMethod: "PATCH",
   //   uri: `/api/Invoices/Update/{id}`,
@@ -91,6 +100,29 @@ export async function updateInvoice(data?: InvoiceFormType, id?: string): TIncTy
   const [response, error] = await appFetch<any>({
     httpMethod: "PATCH",
     uri: `Invoices/Update/${id}`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+
+export async function updateInvoiceUS(data?: InvoiceFormType, id?: string): TIncType<TInvoice> {
+
+  // const [response, error] = await appFetch<TInvoice>({
+  //   httpMethod: "PATCH",
+  //   uri: `/api/Invoices/Update/{id}`,
+  //   body: JSON.stringify(data),
+  //   extraHeaders: [{ "Content-Type": "application/json" }],
+  // });
+  // if (error) throw new Error(error.message);
+  // return response;
+
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "PATCH",
+    uri: `Invoices/UpdateUS/${id}`,
     body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
   });

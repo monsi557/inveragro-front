@@ -2,7 +2,7 @@ import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "
 import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
 import { Card, CardBody, CardHeader, Input } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
-import { createInvoice, getUniqueInvoice, updateInvoice } from "@/api/invoicing";
+import { createInvoice, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
 import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 
@@ -16,10 +16,11 @@ export default function ContextDetailsPage(): ReactNode {
   // Hooks
   const { t } = useLang();
   const user = useAppStore((s) => s.user);
-  const { id, isNew, nav } = useActualContextID();
+  const { isUS, id, isNew, nav } = useActualContextID();
+  // console.log(isUS)
   // Queryed Hooks
   const { data, isFetching } = useQuery({
-    queryFn: () => getUniqueInvoice(id),
+    queryFn: () => isUS ? getUniqueInvoiceUS(id) : getUniqueInvoice(id),
     queryKey: [`Inventory-Profile-details`, id],
   });
 
@@ -59,13 +60,16 @@ export default function ContextDetailsPage(): ReactNode {
   const [isLoading, setIsLoading] = useState(isFetching);
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
   const [voucher, setVoucher] = useState(new Set([]));
+  const [billingTypeSelector, setBillingTypeSelector] = useState(new Set([]));
+  const [projectSelector, setProjectSelector] = useState(new Set([]));
+  const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
     currency_type_id: 1,
     credit: false,
     EmployeeId: user?.id,
     BillingId: id,
-    
+
 
     // Billing_data: content
   });
@@ -115,8 +119,9 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Form Hook
   async function legalSave() {
-    if (!invoiceData.ClientId) toast.error("select_client")
 
+    if (!invoiceData.ClientId) toast.error("select_client")
+    if (!methodpaySelector) toast.error(t("select_method_pay"))
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -134,8 +139,9 @@ export default function ContextDetailsPage(): ReactNode {
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
       invoice_date: invoiceData?.invoice_date,
-      project_id: invoiceData.project_id ? Number(invoiceData.project_id) : null,
-      voucher_id: Number(voucher)
+      project_id: Number(projectSelector),
+      voucher_id: Number(voucher),
+      method_type_id: Number(methodpaySelector)
     }
 
     try {
@@ -156,7 +162,7 @@ export default function ContextDetailsPage(): ReactNode {
         });
       }
       else {
-        toast.promise(updateInvoice(updatedata, data.id), {
+        toast.promise(isUS ? updateInvoiceUS(updatedata, data.id): updateInvoice(updatedata, data.id), {
           loading: t("loading"),
           error: () => {
             setIsLoading(() => false);
@@ -247,10 +253,11 @@ export default function ContextDetailsPage(): ReactNode {
   // Effect
   useEffect(() => {
     if (data && !isFetching) {
+      console.log(data)
       setDiscount(data?.total_discount ? data?.total_discount : 0)
       if (data.Details) {
         const items = data.Details.map((e: any, index: number) => {
-         
+
           return {
             id: index + 1,
             name: e.Product_or_Service.name,
@@ -277,9 +284,10 @@ export default function ContextDetailsPage(): ReactNode {
           rnc: data?.rnc,
           ClientId: !isNew ? data?.Client.id : 1,
           credit: data.credit,
-          project_id: data?.project_id 
+          invoice_date: data?.invoice_date.slice(0,10)
         })
-
+        setProjectSelector(data.project_id)
+        setMethodpaySelector(data.method_type_id)
 
         const indirec = {
           technical_direction: { cant: data.indirect_costs[0].cant, price: data.indirect_costs[0].price, total: data.indirect_costs[0].total, id: data.indirect_costs[0].id },
@@ -347,14 +355,21 @@ export default function ContextDetailsPage(): ReactNode {
           currencyOptionsLoading={currencyOptionsLoading}
           billingType={billingType}
           billingTypeLoading={billingTypeLoading}
+          billingTypeSelector={billingTypeSelector}
+          setBillingTypeSelector={setBillingTypeSelector}
           paymentType={paymentType}
           paymentTypeLoading={paymentTypeLoading}
           projects={projects}
           projectsLoading={projectsLoading}
+          projectSelector={projectSelector}
+          setProjectSelector={setProjectSelector}
           vouchers={vouchers}
           vouchersLoading={vouchersLoading}
           voucher={voucher}
           setVoucher={setVoucher}
+          methodpaySelector={methodpaySelector}
+          setMethodpaySelector={setMethodpaySelector}
+          isNew={isNew}
         />
 
       </section>

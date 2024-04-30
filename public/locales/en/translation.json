@@ -289,6 +289,9 @@
      "project_DOP_invoices": "Project DOP invoices",
      "project_USD_invoices": "Project USD invoices",
      "equipments setting": "Equipments Setting",
-     "voucher_create_description":"write from the beginning of the buyers to the last"
+     "voucher_create_description":"write from the beginning of the buyers to the last",
+     "currency_rate":"Currency rate",
+     "select_method_pay":"Select method pay",
+     "select_type": "Select type"
      
 }
