@@ -342,45 +342,48 @@ export default function ClientSideCard({ t,
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
             {
-name !== "" ?
-              <div>
-              {isNew ? <Select
-                variant="bordered"
-                labelPlacement="outside"
-                isDisabled={!isNew}
-                label={t("vouchers")}
-                onChange={({ target: { value } }) => {
-                  setVoucher(value)
-                }}
-                
-                errorMessage={errors?.voucher_id}
-                selectedKeys={voucher}
-                items={filterVouchers ?? []}
-                
-                isLoading={vouchersLoading}
-                >
-                {(item) => <SelectItem key={item.voucher_number} >{(item.voucher_number)}</SelectItem>}
+              name !== "" ?
+                <div>
+                  {isNew ? <>
+                    <Select
+                      variant="bordered"
+                      labelPlacement="outside"
+                      isDisabled={!isNew}
+                      label={t("vouchers")}
+                      onChange={({ target: { value } }) => {
+                        setVoucher(value)
+                      }}
 
-              </Select> :
-                <Input readOnly
-                isDisabled={true}
-                value={voucher}
-                variant="bordered"
-                labelPlacement="outside"
-                label={t("vouchers")}
-                />
+                      errorMessage={errors?.voucher_id}
+                      selectedKeys={voucher}
+                      items={filterVouchers ?? []}
 
-              }
+                      isLoading={vouchersLoading}
+                    >
+                      {(item) => <SelectItem key={item.voucher_number} >{(item.voucher_number)}</SelectItem>}
 
-            </div>: ""
-              }
+                    </Select>
+                    <p className="ml-3 text-xs">comprobante: B{voucher}</p>
+                  </> :
+                    <Input readOnly
+                      isDisabled={true}
+                      value={voucher}
+                      variant="bordered"
+                      labelPlacement="outside"
+                      label={t("vouchers")}
+                    />
+
+                  }
+
+                </div> : ""
+            }
 
 
             <div className="grid grid-cols-1" dir="ltr">
               <Input value={invoiceData?.rnc} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, rnc: e.target.value })
               }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
-            </div> 
+            </div>
             {Number(invoiceData?.currency_type_id) === 2 ?
               <Input type="number" value={invoiceData?.currency_rate} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, currency_rate: e.target.value })
