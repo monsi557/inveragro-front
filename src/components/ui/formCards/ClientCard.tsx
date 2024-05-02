@@ -315,7 +315,7 @@ export default function ClientSideCard({ t,
               variant="bordered"
               label={t("bill_type")}
               onChange={({ target: { value } }) => {
-                setInvoiceData({ ...invoiceData, billing_type_id: value !== undefined ? value : 1 })
+                setInvoiceData({ ...invoiceData, billing_type_id: value })
               }}
               labelPlacement="outside"
               errorMessage={errors?.billing_type_id}
@@ -373,11 +373,11 @@ export default function ClientSideCard({ t,
             </div>
 
 
-            {Number(invoiceData?.billing_type_id) === 1 ? <div className="grid grid-cols-1" dir="ltr">
+            <div className="grid grid-cols-1" dir="ltr">
               <Input value={invoiceData?.rnc} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, rnc: e.target.value })
               }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
-            </div> : ""}
+            </div> 
             {Number(invoiceData?.currency_type_id) === 2 ?
               <Input type="number" value={invoiceData?.currency_rate} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, currency_rate: e.target.value })

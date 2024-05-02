@@ -215,7 +215,7 @@ export const InvoiceFormSchema = Z.object({
   payment_type_id: Z.number(),
   currency_type_id: Z.number(),
   detail_type_id: Z.number(),
-  rnc:  Z.string(),
+  rnc:  Z.any(),
   invoice_items: Z.any(),
   indirect_costs: Z.any(),
   credit: Z.any(),

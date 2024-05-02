@@ -117,6 +117,7 @@ export default function ContextDetailsPage(): ReactNode {
 
     if (!invoiceData.ClientId) toast.error("select_client")
     if (!methodpaySelector) toast.error(t("select_method_pay"))
+    
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
