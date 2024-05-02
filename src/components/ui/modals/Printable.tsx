@@ -132,10 +132,12 @@ export default function PritnerModal({ t, billData }: IBillingModalProps): React
       return Object.values(rest); 
     }) : []
 
-    
+    console.log(billData)
 
     doc.addImage(img, 'JPEG', 10, -5, 60, 50);
     doc.setFontSize(10);
+
+    doc.text("Comprobante:",10, 40)
 
     doc.text("Factura con credito fiscal:", 15, 40);
     doc.text("NCF: B0100000283", 105, 40);

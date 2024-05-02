@@ -180,9 +180,11 @@ export default function ContextListPage(): ReactNode {
 
       case "Payment_type":
         if (item[columnKey]?.id === 1) {
-          return <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name}</p>;
+          //@ts-ignore
+          return <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ?  t(item[columnKey]?.name) : ""}</p>;
         } else {
-          return <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name}</p>;
+          //@ts-ignore
+          return <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ?  t(item[columnKey]?.name) : ""}</p>;
         }
 
       case "invoice_date":

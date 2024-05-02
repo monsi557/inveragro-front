@@ -38,6 +38,7 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: ["select-paymentType"],
     queryFn: getPaymentTypeSelector,
   });
+  console.log(paymentType)
   const { data: projects, isLoading: projectsLoading } = useQuery({
     queryKey: ["select-projectSelector"],
     queryFn: getProjecSelector,
@@ -281,7 +282,8 @@ export default function ContextDetailsPage(): ReactNode {
         })
         setProjectSelector(data.project_id)
         setMethodpaySelector(data.method_type_id)
-
+        // @ts-ignore
+        setVoucher(data.voucher_id ? String(data.voucher_id): "")
         const indirec = {
           technical_direction: { cant: data.indirect_costs[0].cant, price: data.indirect_costs[0].price, total: data.indirect_costs[0].total, id: data.indirect_costs[0].id },
           administrative_expenses: { cant: data.indirect_costs[1].cant, price: data.indirect_costs[1].price, total: data.indirect_costs[1].total, id: data.indirect_costs[1].id },

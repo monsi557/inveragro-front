@@ -44,7 +44,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Form Hooks
 
-  const { formState, control, setValue,getValues } = useForm<ProjectFormType>({
+  const { formState, control, setValue, getValues, register } = useForm<ProjectFormType>({
     resolver: zodResolver(ProjectFormSchema),
     defaultValues: {
       id: 0,
@@ -55,7 +55,7 @@ export default function ContextDetailsPage(): ReactNode {
       province_id: 31,
       responsible_id: 1,
       location: "",
-      start_date: "09/04/2024",
+      start_date: "2023-01-09T00:00:00.000Z",
       end_date: ""
     },
   });
@@ -64,13 +64,13 @@ export default function ContextDetailsPage(): ReactNode {
   // const [status, setStatus] = useState(1);
   const [isLoading, setIsLoading] = useState(isFetching);
   const [editMode, setEditMode] = useState(isNew);
+  const [selectedValue, setSelectedValue] = useState("1")
+  const [provinceId, setProvinceId] = useState("1")
 
   // Ref's
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Functions
-  console.log()
-
+  // Function
   function legalSave() {
     const curr = formRef.current;
     if (curr) curr.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
@@ -84,11 +84,14 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   function handleManifest() {
-    
+
+    const data = getValues()
+    data.status_id = Number(selectedValue)
+    data.province_id = Number(provinceId)
     setIsLoading(true);
     try {
       if (isNew) {
-        toast.promise(createProject(getValues()), {
+        toast.promise(createProject(data), {
           loading: t("loading"),
           error: () => {
             setIsLoading(false);
@@ -101,7 +104,7 @@ export default function ContextDetailsPage(): ReactNode {
           },
         });
       } else {
-        toast.promise(updateProject(getValues()), {
+        toast.promise(updateProject(data), {
           loading: t("loading"),
           error: () => {
             setIsLoading(false);
@@ -117,25 +120,25 @@ export default function ContextDetailsPage(): ReactNode {
     } catch (error) {
       console.log(error)
     }
- 
+
   }
 
   // Effect
 
   useEffect(() => {
     if (data && !isFetching) {
-
+      console.log(data)
       setValue("id", id);
       setValue("name", data?.name);
       setValue("description", data?.description);
       // setValue("latitude", data?.latitude);
       setValue("location", data?.location)
       // setValue("lenght", data?.lenght);
-      setValue("province_id", data?.province_id);
-      setValue("status_id", data?.status_id);
+      setProvinceId( data?.province_id);
+      setSelectedValue(data?.status_id);
       setValue("responsible_id", data?.responsible_id);
-      setValue("start_date", data?.start_date);
-      setValue("end_date", data?.end_date);
+      setValue("start_date", data?.start_date ? String(data?.start_date).slice(0, 10) : "2024-01-09");
+      setValue("end_date", data?.end_date ? String(data?.end_date).slice(0, 10) : "2024-10-09");
     }
     setIsLoading((_) => false);
   }, [data, isFetching]);
@@ -155,7 +158,7 @@ export default function ContextDetailsPage(): ReactNode {
             <p>{t("pro_data")}</p>
             <form
               ref={formRef}
-              onSubmit={()=> {
+              onSubmit={() => {
                 handleManifest()
               }}
               className="grid gap-4 mt-4 md:grid-cols-2 sm:grid-cols-1"
@@ -177,47 +180,6 @@ export default function ContextDetailsPage(): ReactNode {
                   defaultValue={isNew ? " " : " "}
                   errorMessage={formState.errors.name?.message}
                 />
-
-                {/* <Input
-                  size="lg"
-                  radius="md"
-                  type="number"
-                  name="province_id"
-                  control={control}
-                  variant="bordered"
-                  disabled={!editMode}
-                  label={t("Province")}
-                  isRequired={editMode}
-                  isReadOnly={!editMode}
-                  className="remove-arrow"
-                  labelPlacement="outside"
-                  aria-label="price_services_form"
-                  defaultValue={isNew ? " " : " "}
-                  classNames={{ input: "no-spinner" }}
-                   errorMessage={formState.errors.province_id?.message}
-                /> */}
-                {/* <Select
-                  size="lg"
-                  isRequired
-                  variant="bordered"
-                  label={t("province")}
-                  className="max-w-xs"
-                  onChange={({ target: { value } }) => {
-                    setValue("province_id", Number(value))
-                  }}
-                  labelPlacement="outside"
-                  errorMessage={formState.errors.province_id?.message}
-                  selectedKeys={data?.province_id === 31 ? "1" : "2"}
-                >
-                  <SelectItem key={1} value={31}>
-                    Santo Domingo
-                  </SelectItem>
-                  <SelectItem key={2} value={30}>
-                    Distrito Nacional
-                  </SelectItem>
-
-                </Select> */}
-
                 <Select
                   size="lg"
                   variant="bordered"
@@ -230,16 +192,16 @@ export default function ContextDetailsPage(): ReactNode {
                   items={provinces ?? []}
                   isLoading={provincesLoading}
                   errorMessage={formState.errors.province_id?.message}
-                  onChange={({ target: { value } }) => {
-                    setValue("province_id", Number(value))
-                  }}
-                // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
-                // {...register("status_type_id", {
-                //   onChange: ({ target: { value } }) => {
-                //     setSelectedValue(value);
-                //     return value;
-                //   },
-                // })}
+                  // onChange={({ target: { value } }) => {
+                  //   setValue("province_id", Number(value))
+                  // }}
+                  selectedKeys={isLoading || provinceId === "" ? [] : [provinceId + ""]}
+                  {...register("province_id", {
+                    onChange: ({ target: { value } }) => {
+                      setProvinceId(value);
+                      return value;
+                    },
+                  })}
                 >
                   {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
                 </Select>
@@ -264,7 +226,6 @@ export default function ContextDetailsPage(): ReactNode {
                 <Select
                   size="lg"
                   radius="md"
-                  name="status_id"
                   variant="bordered"
                   label={t("status")}
                   disabled={!editMode}
@@ -275,16 +236,16 @@ export default function ContextDetailsPage(): ReactNode {
                   items={projectStatus ?? []}
                   isLoading={projectStatusLoading}
                   errorMessage={formState.errors.status_id?.message}
-                  onChange={({ target: { value } }) => {
-                    setValue("status_id", Number(value))
-                  }}
-                // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
-                // {...register("status_type_id", {
-                //   onChange: ({ target: { value } }) => {
-                //     setSelectedValue(value);
-                //     return value;
-                //   },
-                // })}
+                  // onChange={({ target: { value } }) => {
+                  //   setValue("status_id", Number(value))
+                  // }}
+                  selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+                  {...register("status_id", {
+                    onChange: ({ target: { value } }) => {
+                      setSelectedValue(value);
+                      return value;
+                    },
+                  })}
                 >
                   {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
                 </Select>
@@ -382,17 +343,17 @@ export default function ContextDetailsPage(): ReactNode {
           />
         </Tab>
       </Tabs>
-      
+
       {/* <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("DOP")}> */}
-          <DetailsDOPPSProjecsTable
-            t={t}
-            id={id}
-            nav={nav}
-            changeLang={changeLang}
-            isDisabled={editMode || isLoading || isNew}
-          />
-        {/* </Tab>
+      <DetailsDOPPSProjecsTable
+        t={t}
+        id={id}
+        nav={nav}
+        changeLang={changeLang}
+        isDisabled={editMode || isLoading || isNew}
+      />
+      {/* </Tab>
         <Tab key="USD" title={t("USD")}>
           <DetailsUSDPSProjecsTable
             t={t}

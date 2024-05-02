@@ -342,9 +342,10 @@ export default function ClientSideCard({ t,
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
             <div>
-              <Select
+              {isNew ? <Select
                 variant="bordered"
                 labelPlacement="outside"
+                isDisabled={!isNew}
                 label={t("vouchers")}
                 onChange={({ target: { value } }) => {
                   setVoucher(value)
@@ -358,9 +359,16 @@ export default function ClientSideCard({ t,
               >
                 {(item) => <SelectItem key={item.voucher_number} >{(item.voucher_number)}</SelectItem>}
 
-              </Select>
-              {/* <p className="text-xs">{voucher}</p> */}
+              </Select> :
+                <Input readOnly
+                  isDisabled={true}
+                  value={voucher}
+                  variant="bordered"
+                  labelPlacement="outside"
+                  label={t("vouchers")}
+                />
 
+              }
 
             </div>
 
