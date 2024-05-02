@@ -233,7 +233,7 @@ export default function ContextDetailsPage(): ReactNode {
               size="lg"
               type="tel"
               radius="md"
-              maxLength={10}
+              maxLength={20}
               control={control}
               variant="bordered"
               name="phone_number"

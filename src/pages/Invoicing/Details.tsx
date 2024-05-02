@@ -38,7 +38,7 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: ["select-paymentType"],
     queryFn: getPaymentTypeSelector,
   });
-  console.log(paymentType)
+
   const { data: projects, isLoading: projectsLoading } = useQuery({
     queryKey: ["select-projectSelector"],
     queryFn: getProjecSelector,
@@ -148,7 +148,7 @@ export default function ContextDetailsPage(): ReactNode {
           error: (e) => {
             setIsLoading(() => false);
             console.log(e)
-            return t("err_cre_serv");
+            return t("asegurece de llenar los campos correctamente e intente denuevo");
           },
           success: () => {
             nav("/Invoicing/List", { unstable_viewTransition: true });
@@ -327,7 +327,7 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 ">
-          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} />
+          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content}} voucher={voucher} />
           <IsEditButton
             t={t}
             is={editMode}
