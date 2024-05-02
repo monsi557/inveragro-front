@@ -17,7 +17,7 @@ export default function ContextDetailsPage(): ReactNode {
   const { t } = useLang();
   const user = useAppStore((s) => s.user);
   const { isUS, id, isNew, nav } = useActualContextID();
-  // console.log(isUS)
+ 
   // Queryed Hooks
   const { data, isFetching } = useQuery({
     queryFn: () => isUS ? getUniqueInvoiceUS(id) : getUniqueInvoice(id),
@@ -47,12 +47,6 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: ["select-vouchersSelector"],
     queryFn: getvouchersSelector,
   });
-
-
-
-
-
-
 
   // Internal State
   const [discount, setDiscount] = useState(0);
@@ -253,7 +247,6 @@ export default function ContextDetailsPage(): ReactNode {
   // Effect
   useEffect(() => {
     if (data && !isFetching) {
-      console.log(data)
       setDiscount(data?.total_discount ? data?.total_discount : 0)
       if (data.Details) {
         const items = data.Details.map((e: any, index: number) => {

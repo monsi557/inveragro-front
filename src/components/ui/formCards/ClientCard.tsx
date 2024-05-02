@@ -46,7 +46,7 @@ export default function ClientSideCard({ t,
   vouchers,
   vouchersLoading,
   voucher,
-  setVoucher, 
+  setVoucher,
   isNew,
   methodpaySelector,
   setMethodpaySelector
@@ -61,6 +61,8 @@ export default function ClientSideCard({ t,
   const [phone, setPhone] = useState<string>("");
   const [direction, setDirection] = useState<string>("");
   const [document_type_id, setDocument_type_id] = useState<string>("");
+  // const [clientType, setClientType] = useState<number>(1)
+  const [filterVouchers, setFilterVouchers] = useState(vouchers)
 
 
   const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
@@ -76,11 +78,17 @@ export default function ClientSideCard({ t,
   };
   // Functions
   function rowHandleClick(incData?: TClients) {
+
     setName(() => (incData && incData.name ? incData.name : ""));
     setRnc(() => (incData && incData.document ? incData.document : ""));
     setDirection(() => (incData && incData.address ? incData.address : ""));
     setPhone(() => (incData && incData.phone_number ? incData.phone_number : ""));
+    // setClientType(() => (incData && incData.client_type_id ? incData.client_type_id : ""))
     setDocument_type_id(() => (incData && incData.Document_Type ? incData.Document_Type.id + "" : ""));
+    if (incData?.client_type_id) {
+      setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
+      setVoucher(new Set([]))
+    }
     onOpenChange();
     dataCollectorFn && dataCollectorFn(incData);
   }
@@ -92,7 +100,7 @@ export default function ClientSideCard({ t,
       setDirection(() => data.address ?? "");
       setPhone(() => data.phone_number ?? "");
       setDocument_type_id(() => (data && data.Document_Type ? data.Document_Type.id + "" : ""));
-
+      setFilterVouchers(vouchers)
     }
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
@@ -166,8 +174,6 @@ export default function ClientSideCard({ t,
       label: "Total",
     },
   ];
-
-  console.log(methodpaySelector)
 
   return (
     <>
@@ -277,7 +283,7 @@ export default function ClientSideCard({ t,
               onChange={({ target: { value } }) => { setMethodpaySelector(value) }}
               labelPlacement="outside"
               errorMessage={errors?.method_type_id}
-              selectedKeys={methodpaySelector ? String(methodpaySelector):""}
+              selectedKeys={methodpaySelector ? String(methodpaySelector) : ""}
             >
               <SelectItem key={1} value={1}>
                 Efectivo
@@ -324,33 +330,40 @@ export default function ClientSideCard({ t,
               variant="bordered"
               label={t("projects")}
               onChange={({ target: { value } }) => {
-               setProjectSelector(value)
+                setProjectSelector(value)
               }}
               labelPlacement="outside"
               errorMessage={errors?.project_id}
               selectedKeys={String(projectSelector)}
-            //  defaultSelectedKeys={String(invoiceData?.project_id)}
+              //  defaultSelectedKeys={String(invoiceData?.project_id)}
               items={projects ?? []}
               isLoading={projectsLoading}
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
+            <div>
+              <Select
+                variant="bordered"
+                labelPlacement="outside"
+                label={t("vouchers")}
+                onChange={({ target: { value } }) => {
+                  setVoucher(value)
+                }}
 
-            <Select
-              variant="bordered"
-              label={t("vouchers")}
-              onChange={({ target: { value } }) => {
-                setVoucher(value)
-              }}
-              labelPlacement="outside"
-              errorMessage={errors?.voucher_id}
-              selectedKeys={voucher}
-              items={vouchers ?? []}
-              defaultSelectedKeys={voucher}
-              isLoading={vouchersLoading}
-            >
-              {(item) => <SelectItem key={item.voucher_number} value={item.voucher_number}>{(item.voucher_number)}</SelectItem>}
-            </Select>
+                errorMessage={errors?.voucher_id}
+                selectedKeys={voucher}
+                items={filterVouchers ?? []}
+
+                isLoading={vouchersLoading}
+              >
+                {(item) => <SelectItem key={item.voucher_number} >{(item.voucher_number)}</SelectItem>}
+
+              </Select>
+              {/* <p className="text-xs">{voucher}</p> */}
+
+
+            </div>
+
 
             {Number(invoiceData?.billing_type_id) === 1 ? <div className="grid grid-cols-1" dir="ltr">
               <Input value={invoiceData?.rnc} onChange={(e) => {

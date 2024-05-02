@@ -88,17 +88,17 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     {
       key: "extra_hours_percentual",
       name: props.t("extra_hours_percentual"),
-      total: props.payload?.extra_hours_percentual
+      total: props.payload?.extra_hours_percentual ? String(Number(props.payload?.extra_hours_percentual).toFixed(2)) : "0"
     },
     {
       key: "extra_hours_unitary",
       name: props.t("extra_hours_unitary"),
-      total: props.payload?.extra_hours_unitary
+      total: props.payload?.extra_hours_unitary ? Number(props.payload?.extra_hours_unitary).toFixed(2) : "0"
     },
     {
       key: "total_payment_ammount",
       name: props.t("total_payment_ammount"),
-      total: props.payload?.total_payment_ammount
+      total: props.payload?.total_payment_ammount ? Number(props.payload?.total_payment_ammount).toFixed(2): "0"
     }
 
 
@@ -133,7 +133,7 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
 
     const discounts = Descuentos !== undefined ? Descuentos.map((e) => {
       const { key, ...rest } = e; // Desestructurar el objeto, excluyendo la propiedad "key"
-   
+
       return Object.values(rest);
     }) : []
 
@@ -168,10 +168,10 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
       body: discounts
     })
     doc.setFontSize(14);
-   
+
 
     doc.text("Neto a Recibir:", 15, 260)
-    doc.text(String(props?.payload?.total_payment_ammount + "$"), 80, 260)
+    doc.text(String(Number(props?.payload?.total_payment_ammount).toFixed(2) + "$"), 80, 260)
 
     //  autoTable(doc, {
     //     margin: { top: 60 },

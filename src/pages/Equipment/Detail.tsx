@@ -74,7 +74,7 @@ export default function ContextDetailsPage(): ReactNode {
           // error: t("dn_cr_us"),
           error: (e) => {
             console.log(e)
-            return t("dn_cr_us")
+            return t("asegurese que todos los campos esten correctamente e intente de nuevo")
           },
           success: (response) => {
             nav("/Equipments/List", { unstable_viewTransition: true });

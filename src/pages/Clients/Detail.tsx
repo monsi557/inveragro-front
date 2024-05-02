@@ -47,6 +47,7 @@ export default function ContextDetailsPage(): ReactNode {
       contact_phone: "",
       status_type_id: "1",
       document_type_id: "1",
+      client_type_id: "1"
     },
   });
 
@@ -56,6 +57,7 @@ export default function ContextDetailsPage(): ReactNode {
   // State
   const [editMode, setEditMode] = useState(isNew);
   const [selectedValue, setSelectedValue] = useState("1");
+  const [clientTypeId, setClientTypeId] = useState("1")
 
   // Functions
   function handleManifest(data: ClientFormType) {
@@ -103,7 +105,7 @@ export default function ContextDetailsPage(): ReactNode {
   useEffect(() => {
     if (data && !isLoading) {
       const selectedStatus = data.Status ? data.Status.id + "" : "1";
-
+      
       setValue("id", id);
       setValue("name", data.name ?? "");
       setValue("email", data.email ?? "");
@@ -115,7 +117,8 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("contact_phone", data.contact_phone ?? "");
       setValue("contact_email", data.contact_email ?? "");
       setValue("document_type_id", data.Document_Type ? data.Document_Type.id + "" : "1");
-
+      
+      setClientTypeId(data.client_type_id)
       setSelectedValue(() => selectedStatus);
     }
   }, [data]);
@@ -309,21 +312,22 @@ export default function ContextDetailsPage(): ReactNode {
               items={clientOptions ?? []}
               isLoading={clientOptionsLoading}
               errorMessage={formState.errors.client_type_id?.message}
-              // selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
-              onChange={({ target: { value } }) => {
-                setValue("client_type_id", value)
-              }}
+              //selectedKeys={}
+              selectedKeys={isLoading || clientTypeId === "" ? [] : [clientTypeId + ""]}
+              // onChange={({ target: { value } }) => {
+              //   setValue("client_type_id", value)
+              // }}
 
-            // {...register("status_type_id", {
-            //   onChange: ({ target: { value } }) => {
-            //     setSelectedValue(value);
-            //     return value;
-            //   },
-            // })}
+              {...register("client_type_id", {
+                onChange: ({ target: { value } }) => {
+                  setClientTypeId(value);
+                  return value;
+                },
+              })}
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
-            
+
             <Select
               size="lg"
               radius="md"

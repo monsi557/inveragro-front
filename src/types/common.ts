@@ -14,6 +14,7 @@ export type TGIdNamePair = {
 export type TGIdVoucherPair = {
   voucher_number: number;
   id: number;
+  voucher_type_id:number
 
 };
 

@@ -21,6 +21,7 @@ export default function ContextDetailsPage(): ReactNode {
   const { id, isNew, nav } = useActualContextID();
 
   const [purchase, setPurchaseData] = useState({
+    ITbis: 0,
     subtotal: 0
   })
   const [content, setContent] = useState<Array<TPricingsTableItem>>([]);
@@ -28,6 +29,8 @@ export default function ContextDetailsPage(): ReactNode {
   const [selectedProject, setSelectedProject] = useState(1)
   const [selectedPay, setSelectedPay] = useState(1)
   const [selectedCurrency, setSelectedCurrency] = useState(1)
+  const [invoiceDate, setInvoiceData] = useState('2024-04-09')
+  const [voucher, setVoucher] = useState(" ")
 
 
   // Input manager sampled status
@@ -55,7 +58,7 @@ export default function ContextDetailsPage(): ReactNode {
   });
 
   // Form Hook
-  const { handleSubmit, reset, setValue, register} = useForm<PurchaseFormType>({
+  const { handleSubmit, reset, setValue, register } = useForm<PurchaseFormType>({
     resolver: zodResolver(PurchaseFormSchema),
     defaultValues: {
       id: 0,
@@ -66,7 +69,7 @@ export default function ContextDetailsPage(): ReactNode {
       total: 0,
       currency_type_id: 1,
       items: [],
-      invoice_date:'2024-04-12'
+      invoice_date: '2024-04-12'
     },
   });
 
@@ -90,7 +93,8 @@ export default function ContextDetailsPage(): ReactNode {
       items: content,
       project_id: Number(selectedProject),
       payment_type_id: Number(selectedPay),
-      invoice_date: data.invoice_date
+      invoice_date: invoiceDate,
+      voucher: voucher
     }
     if (isNew) {
       toast.promise(createPucharse(dt), {
@@ -192,7 +196,6 @@ export default function ContextDetailsPage(): ReactNode {
   useEffect(() => {
     if (data && !isLoading) {
       if (!isNew) {
-     
         setValue("id", id);
         setContent(data?.items)
         setSupplier(data?.Supplier)
@@ -202,11 +205,13 @@ export default function ContextDetailsPage(): ReactNode {
         setValue("project_id", data?.project_id ? data.project_id : 1)
         setSelectedProject(data?.project_id ? data.project_id : 1)
         setValue("payment_type_id", Number(data.payment_type_id))
-        setSelectedPay(data?.payment_type_id ? Number(data?.payment_type_id): 1)
+        setInvoiceData(data.invoice_date ? data.invoice_date : undefined)
+        setSelectedPay(data?.payment_type_id ? Number(data?.payment_type_id) : 1)
         if (data?.Supplier?.id) {
           setValue("supplier_id", data.Supplier?.id)
         }
-       // setValue('invoice_date', data?.invoice_date)
+        setVoucher(data?.voucher ? data?.voucher : "")
+        // setValue('invoice_date', data?.invoice_date)
       }
 
 
@@ -220,11 +225,11 @@ export default function ContextDetailsPage(): ReactNode {
         (prev, curr) => (parseFloat(curr.singlePrice + "") + prev) * parseFloat(curr.quantity + ""),
         0.0
       );
-      //  const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
-      //const preSum = parseFloat(subTotal - discountable + "");
-      //  const ITBIS = !isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
+      const discountable = parseFloat((subTotal / 100) + "");
+      const preSum = parseFloat(subTotal - discountable + "");
+      const ITBIS = parseFloat((preSum * 0.18).toFixed(2));
 
-      setPurchaseData({ subtotal: subTotal });
+      setPurchaseData({ ITbis: ITBIS, subtotal: subTotal });
     }
   }, [content]);
 
@@ -263,28 +268,35 @@ export default function ContextDetailsPage(): ReactNode {
           )}
         </CardHeader>
         <CardBody className="grid grid-cols-2 gap-4 pt-2 pb-2 md:grid-cols-1 ">
-        <Input
-              type="date"
-              label={t("purchase_date")}
-//              errorMessage={errors?.invoice_date}
-
-              variant="bordered"
-              onChange={(e) => {
-                setValue("invoice_date", new Date(e.target.value).toISOString())
-                //setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
-              }}
-              
-              
-              labelPlacement="outside"
-              onValueChange={() => { }}
-            />
+          <Input
+            type="date"
+            label={t("purchase_date")}
+            //              errorMessage={errors?.invoice_date}
+            value={invoiceDate.slice(0, 10)}
+            variant="bordered"
+            onChange={(e) => {
+              setInvoiceData(new Date(e.target.value).toISOString())
+              //setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
+            }}
+            labelPlacement="outside"
+            onValueChange={() => { }}
+          />
+          <Input
+            label={t("Voucher")}
+            variant="bordered"
+            labelPlacement="outside"
+            value={voucher}
+            onChange={(e) => {
+              setVoucher(e.target.value)
+            }}
+          />
           <Select
             isRequired
             className=""
             variant="bordered"
             label={t("select_currency")}
             labelPlacement="outside"
-           // errorMessage={formState.errors?.currency_type_id?.message}
+            // errorMessage={formState.errors?.currency_type_id?.message}
             items={currencyOptions ?? []}
             selectedKeys={[(selectedCurrency ?? 1).toString()]}
             isLoading={currencyOptionsLoading}
@@ -301,7 +313,7 @@ export default function ContextDetailsPage(): ReactNode {
             label={t("projects")}
 
             labelPlacement="outside"
-           // errorMessage={formState.errors?.project_id?.message}
+            // errorMessage={formState.errors?.project_id?.message}
             items={projects ?? []}
             isLoading={projectsLoading}
             {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
@@ -316,10 +328,9 @@ export default function ContextDetailsPage(): ReactNode {
             variant="bordered"
             label={t("pay_type")}
             labelPlacement="outside"
-          // errorMessage={formState?.errors?.payment_type_id?.message}
+            // errorMessage={formState?.errors?.payment_type_id?.message}
             selectedKeys={[(selectedPay ?? 1).toString()]}
             {...register("payment_type_id", { onChange: ({ target: { value: v } }) => setSelectedPay(+v) })}
-
             items={paymentType ?? []}
             isLoading={paymentTypeLoading}
 
@@ -376,8 +387,12 @@ export default function ContextDetailsPage(): ReactNode {
               <label>{t("taxes")}</label>
               <Input readOnly value={invoiceData.iTbis} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div> */}
-
             <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("Itbis")}</label>
+              <Input type="number" readOnly value={String(purchase?.ITbis)} dir="rtl" labelPlacement="outside" variant="bordered" />
+            </div>
+            <div className="grid grid-cols-2" dir="ltr">
+
               <label>{t("total")}</label>
               <Input type="number" readOnly value={String(purchase?.subtotal)} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>

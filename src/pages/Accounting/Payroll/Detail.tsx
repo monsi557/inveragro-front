@@ -132,6 +132,7 @@ export default function ContextDetailsPage(): ReactNode {
     const afp = Number(salary) * 0.0304
     const ars = Number(salary) * 0.0287
     let income_tax = 0
+
     if (salarynetYear >= 416220 && salarynetYear <= 624329) {
       income_tax = (Number(salary) * 0.15) / 12
     }
@@ -230,6 +231,7 @@ export default function ContextDetailsPage(): ReactNode {
 
     }
   }, [data])
+
   return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-2">
@@ -398,7 +400,7 @@ export default function ContextDetailsPage(): ReactNode {
                 label={t("unitary_hours")}
               />
 
-              <p>{payload.extra_hours_unitary}</p>
+              <p>{String(Number(payload.extra_hours_unitary).toFixed(2))}</p>
 
 
               <Input
@@ -411,7 +413,7 @@ export default function ContextDetailsPage(): ReactNode {
                 label={t("percental_hours")}
               />
 
-              <p>{payload.extra_hours_percentual}</p>
+              <p>{String(Number(payload.extra_hours_percentual).toFixed(2))}</p>
               <Input
                 readOnly
                 value={String(payload?.total_income)}
@@ -436,7 +438,7 @@ export default function ContextDetailsPage(): ReactNode {
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("income_tax")}</label>
               <Input readOnly value={payload?.income_tax ? String(Number(payload?.income_tax).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered"
-                onValueChange={(e) => { onChagePayload("income_tax", e) }}
+             //   onValueChange={(e) => { onChagePayload("income_tax", e) }}
               />
             </div>
 

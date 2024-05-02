@@ -85,7 +85,7 @@ export type TPucharshing = {
   id?: number;
   Supplier?: TSuppliers;
   supplier_id?: number;
-  create_time?: Date;
+  create_time?: any;
   update_time?: Date;
   credit?: boolean
   subTotal: number
@@ -93,6 +93,7 @@ export type TPucharshing = {
   project_id?: number;
   payment_type_id?: number;
   invoice_date?:any;
+  voucher?:string;
 };
 
 export type TUsers = {

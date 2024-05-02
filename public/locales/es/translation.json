@@ -251,7 +251,7 @@
      "bill": "Factura",
      "bill_type": "Tipo de factura",
      "currency":"Moneda",
-     "pay_type":"tipo de pago",
+     "pay_type":"Tipo de pago",
      "method_pay":"Metodo de pago",
      "income": "Ingresos",
      "discounts":"Descuentos",
@@ -293,6 +293,7 @@
      "voucher_create_description":"Escriba desde de inicio de los comprantes hasta el ultimo",
      "create voucher group": "Crear grupo de comprobantes",
      "vouchers":"Comprobantes",
+     "Voucher":"Comprobante",
      "create": "Crear",
      "Non Formal": "No formal",
      "invoices": "Facturas",
@@ -308,7 +309,11 @@
      "daily":"Diario",
      "currency_rate":"Valor de la divisa",
      "select_method_pay":"Seleccione metodo de pago",
-     "select_type": "Selecione tipo"
+     "select_type": "Selecione tipo",
+     "ammount":"Cantidad",
+     "extra_hours_percentual": "Horas extras al 35%",
+     "extra_hours_unitary": "Horas exteas normales",
+     "total_payment_ammount":"Cantidad total de ingresos"
 
 
 
