@@ -341,7 +341,9 @@ export default function ClientSideCard({ t,
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
-            <div>
+            {
+name !== "" ?
+              <div>
               {isNew ? <Select
                 variant="bordered"
                 labelPlacement="outside"
@@ -350,27 +352,28 @@ export default function ClientSideCard({ t,
                 onChange={({ target: { value } }) => {
                   setVoucher(value)
                 }}
-
+                
                 errorMessage={errors?.voucher_id}
                 selectedKeys={voucher}
                 items={filterVouchers ?? []}
-
+                
                 isLoading={vouchersLoading}
-              >
+                >
                 {(item) => <SelectItem key={item.voucher_number} >{(item.voucher_number)}</SelectItem>}
 
               </Select> :
                 <Input readOnly
-                  isDisabled={true}
-                  value={voucher}
-                  variant="bordered"
-                  labelPlacement="outside"
-                  label={t("vouchers")}
+                isDisabled={true}
+                value={voucher}
+                variant="bordered"
+                labelPlacement="outside"
+                label={t("vouchers")}
                 />
 
               }
 
-            </div>
+            </div>: ""
+              }
 
 
             <div className="grid grid-cols-1" dir="ltr">
