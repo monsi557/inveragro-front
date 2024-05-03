@@ -94,6 +94,7 @@ export type TPucharshing = {
   payment_type_id?: number;
   invoice_date?:any;
   voucher?:string;
+  method_type_id?:any
 };
 
 export type TUsers = {

@@ -73,7 +73,6 @@ export async function createInvoice(data?: InvoiceFormType): TIncType<TInvoice> 
 }
 
 export async function reportSales(csr?: number, data?: any) {
-  console.log(data, "aww")
   const [response, error] = await appFetch<any>({
     httpMethod: "POST",
     uri: `Invoices/SalesByMounth?currPage=${csr}`,

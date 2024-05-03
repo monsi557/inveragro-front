@@ -292,6 +292,7 @@
      "voucher_create_description":"write from the beginning of the buyers to the last",
      "currency_rate":"Currency rate",
      "select_method_pay":"Select method pay",
-     "select_type": "Select type"
+     "select_type": "Select type",
+     "select_client": "Select client"
      
 }

@@ -294,6 +294,9 @@ export default function ClientSideCard({ t,
               <SelectItem key={3} value={3}>
                 Ck
               </SelectItem>
+              <SelectItem key={4} value={4}>
+                Tarjeta de credito
+              </SelectItem>
 
             </Select>
             <Select

@@ -31,10 +31,11 @@ export default function ContextDetailsPage(): ReactNode {
   const [selectedCurrency, setSelectedCurrency] = useState(1)
   const [invoiceDate, setInvoiceData] = useState('2024-04-09')
   const [voucher, setVoucher] = useState(" ")
+  const [methodpaySelector, setMethodpaySelector] = useState("1")
+
 
 
   // Input manager sampled status
-
   // Queryed Hooks
 
   const { data, isLoading, isFetching } = useQuery({
@@ -94,7 +95,8 @@ export default function ContextDetailsPage(): ReactNode {
       project_id: Number(selectedProject),
       payment_type_id: Number(selectedPay),
       invoice_date: invoiceDate,
-      voucher: voucher
+      voucher: voucher,
+      method_type_id: Number(methodpaySelector)
     }
     if (isNew) {
       toast.promise(createPucharse(dt), {
@@ -211,6 +213,7 @@ export default function ContextDetailsPage(): ReactNode {
           setValue("supplier_id", data.Supplier?.id)
         }
         setVoucher(data?.voucher ? data?.voucher : "")
+        setMethodpaySelector(String(data?.method_type_id))
         // setValue('invoice_date', data?.invoice_date)
       }
 
@@ -281,6 +284,29 @@ export default function ContextDetailsPage(): ReactNode {
             labelPlacement="outside"
             onValueChange={() => { }}
           />
+          <Select
+            isRequired
+            variant="bordered"
+            label={t("method_pay")}
+            onChange={({ target: { value } }) => { setMethodpaySelector(value) }}
+            labelPlacement="outside"
+           // errorMessage={errors?.method_type_id}
+            selectedKeys={methodpaySelector ? String(methodpaySelector) : ""}
+          >
+            <SelectItem key={1} value={1}>
+              Efectivo
+            </SelectItem>
+            <SelectItem key={2} value={2}>
+              Transferencia
+            </SelectItem>
+            <SelectItem key={3} value={3}>
+              Ck
+            </SelectItem>
+            <SelectItem key={4} value={4}>
+              Tarjeta de credito
+            </SelectItem>
+
+          </Select>
           <Input
             label={t("Voucher")}
             variant="bordered"
