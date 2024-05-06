@@ -17,7 +17,7 @@ export default function ContextDetailsPage(): ReactNode {
   const { t } = useLang();
   const user = useAppStore((s) => s.user);
   const { isUS, id, isNew, nav } = useActualContextID();
- 
+
   // Queryed Hooks
   const { data, isFetching } = useQuery({
     queryFn: () => isUS ? getUniqueInvoiceUS(id) : getUniqueInvoice(id),
@@ -57,6 +57,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [voucher, setVoucher] = useState(new Set([]));
   const [billingTypeSelector, setBillingTypeSelector] = useState(new Set([]));
   const [projectSelector, setProjectSelector] = useState(new Set([]));
+  const [show, setShow] = useState(true)
   const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
@@ -117,7 +118,7 @@ export default function ContextDetailsPage(): ReactNode {
 
     if (!invoiceData.ClientId) toast.error("select_client")
     if (!methodpaySelector) toast.error(t("select_method_pay"))
-    
+
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -148,8 +149,8 @@ export default function ContextDetailsPage(): ReactNode {
           loading: t("loading"),
           error: (e) => {
             setIsLoading(() => false);
-            console.log(e)
-            return t("asegurece de llenar los campos correctamente e intente denuevo");
+            if (e?.message) return e?.message
+            else return t("asegurece de llenar los campos correctamente e intente denuevo");
           },
           success: () => {
             nav("/Invoicing/List", { unstable_viewTransition: true });
@@ -158,7 +159,7 @@ export default function ContextDetailsPage(): ReactNode {
         });
       }
       else {
-        toast.promise(isUS ? updateInvoiceUS(updatedata, data.id): updateInvoice(updatedata, data.id), {
+        toast.promise(isUS ? updateInvoiceUS(updatedata, data.id) : updateInvoice(updatedata, data.id), {
           loading: t("loading"),
           error: () => {
             setIsLoading(() => false);
@@ -255,11 +256,11 @@ export default function ContextDetailsPage(): ReactNode {
 
           return {
             id: index + 1,
-            name: e.Product_or_Service.name,
+            name: e.Product_or_Service?.name ? e.Product_or_Service.name : e.name,
             singlePrice: e.price,
-            description: e.Product_or_Service.description,
+            description: e.Product_or_Service?.description ? e.Product_or_Service.description : e.description,
             quantity: e.quantity,
-            itemId: e.Product_or_Service.id,
+            itemId: e.Product_or_Service?.id ? e.Product_or_Service.id : null,
             total: e.total
 
           }
@@ -279,12 +280,12 @@ export default function ContextDetailsPage(): ReactNode {
           rnc: data?.rnc,
           ClientId: !isNew ? data?.Client.id : 1,
           credit: data.credit,
-          invoice_date: data?.invoice_date.slice(0,10)
+          invoice_date: data?.invoice_date.slice(0, 10)
         })
         setProjectSelector(data.project_id)
         setMethodpaySelector(data.method_type_id)
         // @ts-ignore
-        setVoucher(data.voucher_id ? String(data.voucher_id): "")
+        setVoucher(data.voucher_id ? String(data.voucher_id) : "")
         const indirec = {
           technical_direction: { cant: data.indirect_costs[0].cant, price: data.indirect_costs[0].price, total: data.indirect_costs[0].total, id: data.indirect_costs[0].id },
           administrative_expenses: { cant: data.indirect_costs[1].cant, price: data.indirect_costs[1].price, total: data.indirect_costs[1].total, id: data.indirect_costs[1].id },
@@ -328,7 +329,7 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 ">
-          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content}} voucher={voucher} />
+          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} setShow={setShow} show={show}/>
           <IsEditButton
             t={t}
             is={editMode}

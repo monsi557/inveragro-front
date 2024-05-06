@@ -155,6 +155,8 @@ export interface IBillingModalProps extends ITranslatableComponent {
   isFetching?: boolean;
   billData?: TActionCommonBillings;
   voucher?:any
+  show?:any
+  setShow?:any
 }
 
 export interface ITClientTableProps extends ITranslatableComponent {
