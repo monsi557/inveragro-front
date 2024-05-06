@@ -228,8 +228,9 @@ export default function ContextDetailsPage(): ReactNode {
         (prev, curr) => (parseFloat(curr.singlePrice + "") + prev) * parseFloat(curr.quantity + ""),
         0.0
       );
-      const discountable = parseFloat((subTotal / 100) + "");
-      const preSum = parseFloat(subTotal - discountable + "");
+     // const discountable = parseFloat((subTotal / 100) + "");
+    //  console.log(discountable)
+      const preSum = parseFloat(String(subTotal));
       const ITBIS = parseFloat((preSum * 0.18).toFixed(2));
 
       setPurchaseData({ ITbis: ITBIS, subtotal: subTotal });
