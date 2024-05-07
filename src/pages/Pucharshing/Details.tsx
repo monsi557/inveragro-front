@@ -1,5 +1,5 @@
 import { IsEditButton, } from "@/components";
-import { Button, Card, CardBody, CardHeader, Input, Select, SelectItem } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Checkbox, Input, Select, SelectItem } from "@nextui-org/react";
 import { PurchaseFormSchema, PurchaseFormType, } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 
@@ -32,6 +32,8 @@ export default function ContextDetailsPage(): ReactNode {
   const [invoiceDate, setInvoiceData] = useState('2024-04-09')
   const [voucher, setVoucher] = useState(" ")
   const [methodpaySelector, setMethodpaySelector] = useState("1")
+  const [others, setOthers] = useState(0)
+  const [isSelected, setIsSelected] = useState(true);
 
 
 
@@ -96,7 +98,9 @@ export default function ContextDetailsPage(): ReactNode {
       payment_type_id: Number(selectedPay),
       invoice_date: invoiceDate,
       voucher: voucher,
-      method_type_id: Number(methodpaySelector)
+      others: others,
+      method_type_id: Number(methodpaySelector),
+      isformal: isSelected
     }
     if (isNew) {
       toast.promise(createPucharse(dt), {
@@ -214,6 +218,8 @@ export default function ContextDetailsPage(): ReactNode {
         }
         setVoucher(data?.voucher ? data?.voucher : "")
         setMethodpaySelector(String(data?.method_type_id))
+        setOthers(data.others ? data.others : 0)
+        setIsSelected(data?.isformal ? data?.isformal : true )
         // setValue('invoice_date', data?.invoice_date)
       }
 
@@ -228,14 +234,15 @@ export default function ContextDetailsPage(): ReactNode {
         (prev, curr) => (parseFloat(curr.singlePrice + "") + prev) * parseFloat(curr.quantity + ""),
         0.0
       );
-     // const discountable = parseFloat((subTotal / 100) + "");
-    //  console.log(discountable)
+      // const discountable = parseFloat((subTotal / 100) + "");
+      //  console.log(discountable)
       const preSum = parseFloat(String(subTotal));
-      const ITBIS = parseFloat((preSum * 0.18).toFixed(2));
+      let ITBIS = parseFloat((preSum * 0.18).toFixed(2));
+      if (!isSelected) ITBIS = 0
 
-      setPurchaseData({ ITbis: ITBIS, subtotal: subTotal });
+      setPurchaseData({ ITbis: ITBIS, subtotal: subTotal + others });
     }
-  }, [content]);
+  }, [content, others, isSelected]);
 
   return (
     <section className="text-foreground">
@@ -291,7 +298,7 @@ export default function ContextDetailsPage(): ReactNode {
             label={t("method_pay")}
             onChange={({ target: { value } }) => { setMethodpaySelector(value) }}
             labelPlacement="outside"
-           // errorMessage={errors?.method_type_id}
+            // errorMessage={errors?.method_type_id}
             selectedKeys={methodpaySelector ? String(methodpaySelector) : ""}
           >
             <SelectItem key={1} value={1}>
@@ -378,9 +385,10 @@ export default function ContextDetailsPage(): ReactNode {
       />
       <section className="grid grid-cols-2 mt-2" dir="rtl">
         <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full" isBlurred>
-          <CardHeader className="flex justify-between px-4">
-
+          <CardHeader className="flex justify-between px-4 gap-2">
             <h4 className="text-xl font-medium leading-tight">{t("total")}</h4>
+
+
           </CardHeader>
 
           <CardBody className="justify-start gap-4 md:col-end-2">
@@ -415,8 +423,19 @@ export default function ContextDetailsPage(): ReactNode {
               <Input readOnly value={invoiceData.iTbis} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div> */}
             <div className="grid grid-cols-2" dir="ltr">
-              <label>{t("Itbis")}</label>
+              <label>{t("Con Impuestos")}</label>
+              <Checkbox isSelected={isSelected} onValueChange={setIsSelected}>
+
+              </Checkbox>
+            </div>
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("taxes")}</label>
               <Input type="number" readOnly value={String(purchase?.ITbis)} dir="rtl" labelPlacement="outside" variant="bordered" />
+            </div>
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("Otros impuestos")}</label>
+              <Input type="number" value={String(others)} dir="rtl" labelPlacement="outside" variant="bordered"
+                onChange={(e) => setOthers(Number(e.target.value))} />
             </div>
             <div className="grid grid-cols-2" dir="ltr">
 

@@ -95,6 +95,8 @@ export type TPucharshing = {
   invoice_date?:any;
   voucher?:string;
   method_type_id?:any
+  others: number
+  isformal?: boolean
 };
 
 export type TUsers = {

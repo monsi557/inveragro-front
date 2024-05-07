@@ -175,7 +175,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow }: IB
     doc.text("Descuentos:", 15, 245)
     doc.text(billData?.total_discount !== undefined ? String(billData?.total_discount) : "0", 110, 245)
 
-    doc.text("ITbis:", 15, 250)
+    doc.text(t("taxes"), 15, 250)
     doc.text(String(billData?.iTbis), 110, 250)
 
     doc.text("Subtotal:", 15, 255)

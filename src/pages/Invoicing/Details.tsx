@@ -59,6 +59,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [projectSelector, setProjectSelector] = useState(new Set([]));
   const [show, setShow] = useState(true)
   const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
+  const [isFormal, setIsFormal] = useState(true)
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
     currency_type_id: 1,
@@ -107,7 +108,7 @@ export default function ContextDetailsPage(): ReactNode {
   )
 
   // SUC => Single Use Consts
-  const isFormal = invoiceData.billing_type_id === "1";
+  // const isFormal = invoiceData.billing_type_id === "1";
 
   // Functions
 
@@ -294,7 +295,8 @@ export default function ContextDetailsPage(): ReactNode {
           reimbursable_insurance: { cant: data.indirect_costs[4].cant, price: data.indirect_costs[4].price, total: data.indirect_costs[4].total, id: data.indirect_costs[4].id },
           tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id: data.indirect_costs[5].id }
         }
-
+       
+        setIsFormal(data?.billing_type_id === 2 ? false : true)
 
         setIndirectCosts(indirec)
       }
@@ -329,7 +331,7 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 ">
-          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} setShow={setShow} show={show}/>
+          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} setShow={setShow} show={show} />
           <IsEditButton
             t={t}
             is={editMode}
