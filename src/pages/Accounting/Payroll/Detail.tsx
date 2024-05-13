@@ -125,31 +125,54 @@ export default function ContextDetailsPage(): ReactNode {
       days = 5.5
     }
 
-
     const dailySalary = Number(salary) / days
     const salaryHour = dailySalary / 9  //incluir input para especificar cantidad de hora
-    const salarynetYear = Number(salary) * 12
-    
+    const extra_hours_unitary = extraHour > 0 ? salaryHour * extraHour : 0
+    const extra_hours_percentual = extraHour35 > 0 ? salaryHour * extraHour35 * 1.35 : 0
+    const total_income = Number(salary) * (payload.ammount ? Number(payload.ammount) : 0) + extra_hours_percentual + extra_hours_unitary
+    const afp = Number(total_income) * 0.0287
+    const ars = Number(total_income) * 0.0304
+
+    const monthlySalary = (Number(salary) - afp - ars)
+    const salarynetYear = monthlySalary * 12
+
+
     let income_tax = 0
 
     if (salarynetYear >= 416220 && salarynetYear <= 624329) {
-      income_tax = (Number(salary) * 0.15) / 12
+      const porcentage = 0.15
+      const scala = 416220
+      const exedente = salarynetYear - scala
+      const calc = exedente * porcentage
+      const sum = calc + 0
+
+      income_tax = sum / 12
     }
 
     if (salarynetYear >= 624329.01 && salarynetYear <= 867123) {
-      income_tax = (Number(salary) * 0.20) / 12
+      const porcentage = 0.20
+      const scala = 624329.01
+      const exedente = salarynetYear - scala
+      const calc = exedente * porcentage
+      const sum = calc + 31216
+
+      income_tax = sum / 12
     }
 
     if (salarynetYear >= 867123) {
-      income_tax = (Number(salary) * 0.25) / 12
+      const porcentage = 0.25
+      const scala = 867123
+      const exedente = salarynetYear - scala
+      const calc = exedente * porcentage
+      const sum = calc + 79776
+
+      income_tax = sum / 12
     }
 
-    const extra_hours_unitary = extraHour > 0 ? salaryHour * extraHour : 0
-    const extra_hours_percentual = extraHour35 > 0 ? salaryHour * extraHour35 * 1.35 : 0
+
     const discounts = income_tax + Number(payload.ars) + Number(payload.afp) + (payload?.fortnightly_advance ? Number(payload.fortnightly_advance) : 0) + (payload?.other_disconts ? Number(payload.other_disconts) : 0)
-    const total_income = Number(salary) * (payload.ammount ? Number(payload.ammount) : 0) + extra_hours_percentual + extra_hours_unitary
-    const afp = Number(total_income) * 0.0304
-    const ars = Number(total_income) * 0.0287
+
+
     setPayload((old) => ({
       ...old,
       afp: afp,

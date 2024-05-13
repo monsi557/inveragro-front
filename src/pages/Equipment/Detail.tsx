@@ -3,7 +3,7 @@ import { DetailsEquipmentTable, Input, IsEditButton, SearchEmployee } from "@/co
 import { createEquipment, getUniqueEquipment, updateEquipment } from "@/api/equipment";
 import { EquipmentFormSchema, type EquipmentFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
-import { getEquipmentTypeSelector, } from "@/api/selector";
+import { getEquipmentTypeSelector,} from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
