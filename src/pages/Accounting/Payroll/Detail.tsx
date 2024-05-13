@@ -194,7 +194,7 @@ export default function ContextDetailsPage(): ReactNode {
     try {
       payload.employee_id = Number(employee.id)
       payload.payment_type_id = employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1
-      console.log(employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1)
+      payload.with_disconts = withDiscounts
       if (isNew) {
         toast.promise(createPayroll(payload), {
           // loading: t("loading"),
@@ -253,9 +253,10 @@ export default function ContextDetailsPage(): ReactNode {
       setExtraHour(data?.extra_hours_unitary ? data?.extra_hours_unitary.t : 0)
       setExtraHour35(data?.extra_hours_percentual ? data?.extra_hours_percentual : 0)
       setEmployee(data.Employee)
+      setWithDiscounts(withDiscounts !== undefined ? data?.with_disconts : true)
 
     }
-  }, [data])
+  }, [data, isFetching])
 
   return (
     <section className="text-foreground">

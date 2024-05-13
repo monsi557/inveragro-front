@@ -225,6 +225,7 @@ export type TPayrolls = {
   extra_hours_percentual?: string | number;
   Employee?: TEmployee;
   Document?: TEmployee;
+  with_disconts?: boolean;
 };
 
 export type TPricingsTableItem = {
