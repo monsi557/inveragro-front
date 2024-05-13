@@ -36,7 +36,7 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: ["select-currencyOptions"],
     queryFn: getCurrencyOptionsSelector,
   });
-
+console.log("test")
   // State
   const [status, setStatus] = useState(1);
   const [poolValue, setPoolValue] = useState(1);
