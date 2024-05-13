@@ -4,7 +4,7 @@ import { IsEditButton, SearchEmployee } from "@/components";
 //import { useAppStore } from "@/configs";
 import { TEmployee, TPayrolls } from "@/types";
 import { useActualContextID, useLang } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Input, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 
@@ -23,6 +23,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [errors, setErrors] = useState<object>([])
   const { id, isNew, nav } = useActualContextID();
   const [editMode, setEditMode] = useState(isNew);
+  const [withDiscounts, setWithDiscounts] = useState(true)
   const [extraHour, setExtraHour] = useState(0)
   const [extraHour35, setExtraHour35] = useState(0)
   const [employee, setEmployee] = useState<TEmployee>({
@@ -182,10 +183,10 @@ export default function ContextDetailsPage(): ReactNode {
       total_income: total_income,
       income_tax: income_tax,
       discounts: discounts,
-      total_payment_ammount: total_income - discounts
+      total_payment_ammount: withDiscounts ? total_income - discounts : total_income
     })); //  let hour100 = Number(employee.salary) * payload.extra_hours_percentual * 0.99
 
-  }, [extraHour, extraHour35, payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee])
+  }, [extraHour, extraHour35, payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee, withDiscounts])
 
   // Form Hook
   async function legalSave() {
@@ -459,6 +460,7 @@ export default function ContextDetailsPage(): ReactNode {
           </CardHeader>
 
           <CardBody className="justify-start gap-4 md:col-end-2">
+
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("income_tax")}</label>
               <Input readOnly value={payload?.income_tax ? String(Number(payload?.income_tax).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered"
@@ -502,9 +504,16 @@ export default function ContextDetailsPage(): ReactNode {
 
               />
             </div>
+
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("total_discount")}</label>
               <Input readOnly value={payload?.discounts ? String(Number(payload?.discounts).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
+            </div>
+            <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("Con Descuentos")}</label>
+              <Checkbox isSelected={withDiscounts} onValueChange={setWithDiscounts}>
+
+              </Checkbox>
             </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("net_payable")}</label>

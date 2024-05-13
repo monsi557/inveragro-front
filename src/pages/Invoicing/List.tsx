@@ -181,6 +181,7 @@ export default function ContextListPage(): ReactNode {
       case "Payment_type":
         if (item[columnKey]?.id === 1) {
           //@ts-ignore
+          
           return <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ?  t(item[columnKey]?.name) : ""}</p>;
         } else {
           //@ts-ignore
@@ -255,6 +256,10 @@ export default function ContextListPage(): ReactNode {
           bottomContentPlacement="outside"
           aria-label="Invoice's Maintenance Table"
           classNames={{ wrapper: "max-h-[382px]" }}
+          // selectionMode="multiple"
+          // onSelectionChange={(e)=>{
+          //   console.log(e)
+          // }}
         >
           <TableHeader columns={columns}>
             {(column) => (
