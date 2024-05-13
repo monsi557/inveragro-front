@@ -222,7 +222,8 @@ export const InvoiceFormSchema = Z.object({
   invoice_date: Z.any(),
   project_id: Z.number().nullable(),
   voucher_id: Z.number(),
-  method_type_id: Z.any()
+  method_type_id: Z.any(),
+  isItbis: Z.boolean()
 }).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
   message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
   path: ['rnc']

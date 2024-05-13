@@ -1,14 +1,16 @@
-import  { Key, ReactNode, useCallback, useMemo, useState } from "react";
-import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell,  Button } from "@nextui-org/react";
+import { Key, ReactNode, useCallback, useMemo, useState } from "react";
+import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Select, SelectItem } from "@nextui-org/react";
 
 
-import { useLang, useTablePagination } from "@/utils";
+import { commonPrice, useLang, useTablePagination } from "@/utils";
 
 //import { useNavigate } from "react-router-dom";
 import { reportSales } from "@/api/invoicing";
 import SelectMonth from "@/components/common/SelectMonth";
 import SelectDay from "@/components/common/SelectDay";
 import SelectYear from "@/components/common/SelectYear";
+import { getProjecSelector } from "@/api/selector";
+import { useQuery } from "@tanstack/react-query";
 //import { useNavigate } from "react-router-dom";
 
 
@@ -25,34 +27,39 @@ export default function App() {
     end_mounth: 1,
     end_year: 3025
   });
-// Hooks
-///const nav = useNavigate();
-const { t,  } = useLang();
+  // Hooks
+  ///const nav = useNavigate();
+  const { t, } = useLang();
 
-// Internal State
-
-
-const [showingItems,] = useState(10);
+  // Internal State
 
 
-// Queryed Hooks
-const { flatData, refetch } = useTablePagination<any>({
-  queryKey: ["PayrollCommonList", queryValue],
-  queryCaller: (pageParam: number) => reportSales(pageParam, queryValue),
-});
-
-// Constants
-
-//const pages: number = Math.ceil(flatData.data.length / showingItems);
-
-// Functions
-
-function voidRefetch() {
-  refetch();
-  setPage(1);
-}
+  const [showingItems,] = useState(10);
 
 
+  // Queryed Hooks
+  const { flatData, refetch } = useTablePagination<any>({
+    queryKey: ["PayrollCommonList", queryValue],
+    queryCaller: (pageParam: number) => reportSales(pageParam, queryValue),
+  });
+
+  console.log(flatData)
+  const { data: projects, isLoading: projectsLoading } = useQuery({
+    queryKey: ["select-projectSelector"],
+    queryFn: getProjecSelector,
+  });
+
+
+  // Constants
+
+  //const pages: number = Math.ceil(flatData.data.length / showingItems);
+
+  // Functions
+
+  function voidRefetch() {
+    refetch();
+    setPage(1);
+  }
 
 
 
@@ -60,11 +67,13 @@ function voidRefetch() {
 
 
 
-// Memo Based Components
-const items = useMemo(() => {
-  const base = (page - 1) * showingItems;
-  return flatData.slice(base, base + showingItems);
-}, [page, flatData, showingItems]);
+
+
+  // Memo Based Components
+  const items = useMemo(() => {
+    const base = (page - 1) * showingItems;
+    return flatData.slice(base, base + showingItems);
+  }, [page, flatData, showingItems]);
 
 
   const changeFilter = (propiedad: any, value: any) => {
@@ -98,11 +107,14 @@ const items = useMemo(() => {
         // @ts-ignore
         return <p className="text-center"> {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
 
+        case "total":
+          return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
+
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
-  
+
 
 
   return (<>
@@ -111,6 +123,23 @@ const items = useMemo(() => {
 
     </div>
     <div >
+      <Select
+
+        className=""
+        variant="bordered"
+        label={t("projects")}
+
+        labelPlacement="outside"
+        // errorMessage={formState.errors?.project_id?.message}
+        items={projects ?? []}
+        isLoading={projectsLoading}
+        onChange={(e) => changeFilter("project_id", e.target.value)}
+      // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
+      // selectedKeys={[(projectId ?? 1).toString()]}
+      >
+
+        {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+      </Select>
       <section className="grid grid-cols-3 gap-3 my-3 ">
         <SelectDay label={t("start_day")} name="start_day" setValue={changeFilter} />
         <SelectMonth name="start_mounth" setValue={changeFilter} />
@@ -130,26 +159,26 @@ const items = useMemo(() => {
     <Table
       aria-label="Example table with client side pagination"
 
-      // bottomContent={
-      //   <div className="flex w-full justify-center">
-      //     <Pagination
-      //       isCompact
-      //       showControls
-      //       showShadow
-      //       color="secondary"
-      //       page={page}
-      //       total={pages}
-      //       onChange={(page) => setPage(page)}
-      //     />
-      //   </div>
-      // }
-      // classNames={{
-      //   wrapper: "min-h-[422px]",
-      // }}
+    // bottomContent={
+    //   <div className="flex w-full justify-center">
+    //     <Pagination
+    //       isCompact
+    //       showControls
+    //       showShadow
+    //       color="secondary"
+    //       page={page}
+    //       total={pages}
+    //       onChange={(page) => setPage(page)}
+    //     />
+    //   </div>
+    // }
+    // classNames={{
+    //   wrapper: "min-h-[422px]",
+    // }}
     >
       <TableHeader>
         <TableColumn key="year">{t("year")}</TableColumn>
-        <TableColumn key="mounth">{t("mounth")}</TableColumn>
+        <TableColumn key="mounth">{t("month")}</TableColumn>
         <TableColumn key="total">{t("total")}</TableColumn>
       </TableHeader>
       <TableBody items={items}>

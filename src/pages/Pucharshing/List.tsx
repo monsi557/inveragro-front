@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
 import { getAllPucharshing } from "@/api/pucharshing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown } from "@/components";
@@ -162,9 +162,12 @@ export default function ContextListPage(): ReactNode {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
       case "create_time":
-        return <p> {new Date(item[columnKey]).toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        return <p> {(item[columnKey].slice(0, 10))}</p>
       case "invoice_date":
-        return <p> {new Date(item[columnKey]).toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        return <p> {item[columnKey].slice(0, 10)}</p>
+
+      case "total":
+        return <p>{ item[columnKey]  ? commonPrice(item[columnKey]) : "0"}</p>
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

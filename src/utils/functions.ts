@@ -180,7 +180,7 @@ export function commonPrice(num: number | string = 0): string {
  * @returns { string } formatted Date DD/MM/YYYY
  */
 export function commonDate(date?: Date | string): string {
-  return (typeof date === "string" ? new Date(date) : date ? date : new Date()).toLocaleDateString("es");
+  return (typeof date === "string" ? new Date(date) : date ? date : new Date()).toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 /** Simple type per ErrorObj validation Function */

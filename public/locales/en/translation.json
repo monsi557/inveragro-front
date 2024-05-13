@@ -224,6 +224,8 @@
      "ttrevUSD": "Total USD Revenue",
      "ttrevUSDdesc": "Total revenue in dollars",
      "ttrevDOP": "Total DOP Revenue",
+     "ttspenses": "Total spenses",
+     "ttspensesall":"Spenses",
      "ttrevnDOP": "Total revenue in Dominican pesos",
      "t24": "24 Hours",
      "t7d": "7 Days",

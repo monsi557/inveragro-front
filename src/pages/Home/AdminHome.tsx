@@ -18,6 +18,7 @@ export default function HomePage(): ReactNode {
     queryKey: ["AdminDashboardInitialData"],
     queryFn: () => getDashboardStadistics(),
   });
+  console.log(data )
 
   return (
     <AppWrapper>
@@ -74,6 +75,13 @@ export default function HomePage(): ReactNode {
           note={t("ttrevnDOP")}
           isLoading={isLoading}
           ammount={commonPrice(data?.totalDOPAmmount?._sum.total_ammount ?? "")}
+        />
+           <StatsCard
+          icon="money"
+          title={t("ttspenses")}
+          note={t("ttspensesall")}
+          isLoading={isLoading}
+          ammount={commonPrice(data?.totalspenses?._sum.total ?? "")}
         />
       </section>
     

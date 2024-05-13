@@ -1,6 +1,6 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
 import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
-import { Card, CardBody, CardHeader, Input } from "@nextui-org/react";
+import { Card, CardBody, CardHeader, Checkbox, Input } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
@@ -60,6 +60,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [show, setShow] = useState(true)
   const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
   const [isFormal, setIsFormal] = useState(true)
+  const [isItbis, setIsItbis] = useState(true)
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
     currency_type_id: 1,
@@ -136,10 +137,11 @@ export default function ContextDetailsPage(): ReactNode {
       invoice_items: content,
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
-      invoice_date: invoiceData?.invoice_date,
+      invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day) ,
       project_id: Number(projectSelector),
       voucher_id: Number(voucher),
-      method_type_id: Number(methodpaySelector)
+      method_type_id: Number(methodpaySelector),
+      isItbis: isItbis
     }
 
     try {
@@ -297,7 +299,7 @@ export default function ContextDetailsPage(): ReactNode {
         }
        
         setIsFormal(data?.billing_type_id === 2 ? false : true)
-
+        setIsItbis(data?.isItbis !== undefined ? data?.isItbis : true)
         setIndirectCosts(indirec)
       }
     }
@@ -312,7 +314,8 @@ export default function ContextDetailsPage(): ReactNode {
       );
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       const preSum = parseFloat(subTotal - discountable + "");
-      const ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
+      let ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
+      if (!isItbis) ITBIS = 0
       setInvoiceData((old) => ({
         ...old,
         indirectCosts: indirectCosts,
@@ -321,7 +324,7 @@ export default function ContextDetailsPage(): ReactNode {
         total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + preSum + ITBIS + "")),
       }));
     }
-  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts]);
+  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis]);
 
   return (
     <section className="text-foreground">
@@ -404,6 +407,12 @@ export default function ContextDetailsPage(): ReactNode {
                 </Checkbox>
               </div>
             </div> */}
+                <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("Con Impuestos")}</label>
+              <Checkbox isSelected={isItbis} onValueChange={setIsItbis}>
+
+              </Checkbox>
+            </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("sub_total")}</label>
               <Input readOnly value={invoiceData.subTotal} dir="rtl" labelPlacement="outside" variant="bordered" />

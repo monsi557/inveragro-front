@@ -208,6 +208,11 @@ export type TAdminDashboardStats = {
       total_ammount?: number | null;
     };
   };
+  totalspenses: {
+    _sum: {
+      total?: number | null;
+    };
+  }
 };
 
 export interface IStatsCardProps {

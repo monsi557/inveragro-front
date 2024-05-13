@@ -1,7 +1,7 @@
 import { type ReactNode, useState, useMemo, useCallback, Key } from "react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { getEmployeePayments } from "@/api/employee";
-import { useTablePagination } from "@/utils";
+import { commonPrice, useTablePagination } from "@/utils";
 import {
   Card,
   Table,
@@ -36,13 +36,13 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   // Constants
   const columns: GTableHeader<TPayrolls> = [
-    { name: t("payroll_id"), uid: "id", className: "text-center" },
-    { name: t("payment_type"), uid: "Payment_type", className: "text-center" },
-    { name: t("total_hours"), uid: "Hours_ammount", className: "text-center" },
-    { name: t("percental_hours"), uid: "extra_hours_percentual", className: "text-center" },
-    { name: t("unitary_hours"), uid: "extra_hours_unitary", className: "text-center" },
-    { name: t("total_payment"), uid: "total_payment_ammount", className: "text-center" },
-    { name: t("create_time"), uid: "create_time", className: "text-center" },
+    { name: t("payroll_id"), uid: "id", },
+    { name: t("payment_type"), uid: "Payment_type", },
+    { name: t("total_hours"), uid: "Hours_ammount", },
+    { name: t("percental_hours"), uid: "extra_hours_percentual", },
+    { name: t("unitary_hours"), uid: "extra_hours_unitary", },
+    { name: t("total_payment"), uid: "total_payment_ammount", },
+    { name: t("create_time"), uid: "create_time", },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -95,8 +95,18 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   const renderCell = useCallback((item: TPayrolls, columnKey: Key) => {
     switch (columnKey) {
+      case "Payment_type":
+        // @ts-ignore
+        return <p>{t(item[columnKey]?.name)}</p>
+
+      case "extra_hours_unitary":
+        return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])) : ""}</p>
+      case "total_payment_ammount":
+        return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])) : ""}</p>
+      case "extra_hours_percentual":
+        return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])) : ""}</p>
       default:
-        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

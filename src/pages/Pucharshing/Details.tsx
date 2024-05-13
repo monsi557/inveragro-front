@@ -219,14 +219,13 @@ export default function ContextDetailsPage(): ReactNode {
         setVoucher(data?.voucher ? data?.voucher : "")
         setMethodpaySelector(String(data?.method_type_id))
         setOthers(data.others ? data.others : 0)
-        setIsSelected(data?.isformal ? data?.isformal : true )
+        setIsSelected(data?.isformal !== undefined ? data?.isformal : true)
         // setValue('invoice_date', data?.invoice_date)
       }
 
 
     }
   }, [data, isFetching]);
-
 
   useEffect(() => {
     if (data && !isFetching) {
@@ -240,7 +239,7 @@ export default function ContextDetailsPage(): ReactNode {
       let ITBIS = parseFloat((preSum * 0.18).toFixed(2));
       if (!isSelected) ITBIS = 0
 
-      setPurchaseData({ ITbis: ITBIS, subtotal: subTotal + others });
+      setPurchaseData({ ITbis: ITBIS, subtotal: subTotal + others + ITBIS });
     }
   }, [content, others, isSelected]);
 

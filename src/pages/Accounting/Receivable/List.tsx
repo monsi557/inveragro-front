@@ -1,7 +1,7 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
-import {  getCreditInvoice } from "@/api/invoicing";
+import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
+import { getCreditInvoice } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown } from "@/components";
 import {
@@ -183,6 +183,8 @@ export default function ContextListPage(): ReactNode {
         } else {
           return <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name}</p>;
         }
+      case "total_ammount":
+        return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
 
       case "invoice_date":
         // @ts-ignore
@@ -238,57 +240,57 @@ export default function ContextListPage(): ReactNode {
 
   return (
     <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
-    <Tab key="DOP" title={t("DOP")}>
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Invoice's Maintenance Table"
-      classNames={{ wrapper: "max-h-[382px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items.filter((item)=> item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
-    </Tab>
-    <Tab key="USD" title={t("USD")}>
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Invoice's Maintenance Table"
-      classNames={{ wrapper: "max-h-[382px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items.filter((item)=> item?.currency_type_id === 2)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
-    </Tab>
-  </Tabs>
-    
+      <Tab key="DOP" title={t("DOP")}>
+        <Table
+          isCompact
+          topContent={topContent}
+          topContentPlacement="outside"
+          bottomContent={bottomContent}
+          onRowAction={rowClickHandler}
+          bottomContentPlacement="outside"
+          aria-label="Invoice's Maintenance Table"
+          classNames={{ wrapper: "max-h-[382px]" }}
+        >
+          <TableHeader columns={columns}>
+            {(column) => (
+              <TableColumn key={column.uid} className={column.className}>
+                {column.name}
+              </TableColumn>
+            )}
+          </TableHeader>
+          <TableBody items={items.filter((item) => item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+            {(item) => (
+              <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </Tab>
+      <Tab key="USD" title={t("USD")}>
+        <Table
+          isCompact
+          topContent={topContent}
+          topContentPlacement="outside"
+          bottomContent={bottomContent}
+          onRowAction={rowClickHandler}
+          bottomContentPlacement="outside"
+          aria-label="Invoice's Maintenance Table"
+          classNames={{ wrapper: "max-h-[382px]" }}
+        >
+          <TableHeader columns={columns}>
+            {(column) => (
+              <TableColumn key={column.uid} className={column.className}>
+                {column.name}
+              </TableColumn>
+            )}
+          </TableHeader>
+          <TableBody items={items.filter((item) => item?.currency_type_id === 2)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+            {(item) => (
+              <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </Tab>
+    </Tabs>
+
   );
 }

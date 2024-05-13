@@ -1,7 +1,7 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { getDOPInvoices } from "@/api/dashboard";
-import { useTablePagination } from "@/utils";
+import { commonPrice, useTablePagination } from "@/utils";
 import {
   Card,
   Table,
@@ -93,8 +93,10 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     switch (columnKey) {
       case "Billing_type":
         return <p>{item[columnKey]?.name}</p>;
-        case "Client":
-          return <p>{item[columnKey]?.name}</p>;
+      case "Client":
+        return <p>{item[columnKey]?.name}</p>;
+      case "total_ammount":
+        return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
       default:
         return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
@@ -141,7 +143,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Card isBlurred  isDisabled={isDisabled}>
+    <Card isBlurred isDisabled={isDisabled}>
       <CardHeader>
         <div className="flex justify-between w-full gap-4">
           <p className="text-xl">{t("DOP_invoices")}</p>

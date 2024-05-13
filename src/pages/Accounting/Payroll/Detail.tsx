@@ -129,8 +129,7 @@ export default function ContextDetailsPage(): ReactNode {
     const dailySalary = Number(salary) / days
     const salaryHour = dailySalary / 9  //incluir input para especificar cantidad de hora
     const salarynetYear = Number(salary) * 12
-    const afp = Number(salary) * 0.0304
-    const ars = Number(salary) * 0.0287
+    
     let income_tax = 0
 
     if (salarynetYear >= 416220 && salarynetYear <= 624329) {
@@ -149,6 +148,8 @@ export default function ContextDetailsPage(): ReactNode {
     const extra_hours_percentual = extraHour35 > 0 ? salaryHour * extraHour35 * 1.35 : 0
     const discounts = income_tax + Number(payload.ars) + Number(payload.afp) + (payload?.fortnightly_advance ? Number(payload.fortnightly_advance) : 0) + (payload?.other_disconts ? Number(payload.other_disconts) : 0)
     const total_income = Number(salary) * (payload.ammount ? Number(payload.ammount) : 0) + extra_hours_percentual + extra_hours_unitary
+    const afp = Number(total_income) * 0.0304
+    const ars = Number(total_income) * 0.0287
     setPayload((old) => ({
       ...old,
       afp: afp,
@@ -360,7 +361,7 @@ export default function ContextDetailsPage(): ReactNode {
 
               <Input
                 readOnly
-                value={employee?.Salary_type?.name}
+                value={employee?.Salary_type?.name ? t(employee?.Salary_type?.name) : employee?.Salary_type?.name}
                 variant="bordered"
                 onChange={() => { }}
                 labelPlacement="outside"
@@ -438,7 +439,7 @@ export default function ContextDetailsPage(): ReactNode {
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("income_tax")}</label>
               <Input readOnly value={payload?.income_tax ? String(Number(payload?.income_tax).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered"
-             //   onValueChange={(e) => { onChagePayload("income_tax", e) }}
+              //   onValueChange={(e) => { onChagePayload("income_tax", e) }}
               />
             </div>
 

@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
 import { getAllInvoice } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown, DetailsUSDInvoicingTable } from "@/components";
@@ -189,11 +189,14 @@ export default function ContextListPage(): ReactNode {
 
       case "invoice_date":
         // @ts-ignore
-        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+        return <p > {item[columnKey] ? (item[columnKey].slice(0, 10)) : ""}</p>;
 
       case "create_time":
         // @ts-ignore
-        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+        return <p > {item[columnKey] ? item[columnKey].slice(0, 10) : ""}</p>;
+
+        case "total_ammount":
+          return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])): 0}</p>
 
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;

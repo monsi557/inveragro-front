@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
 import { getAllInventory } from "@/api/inventory";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown } from "@/components";
@@ -164,6 +164,12 @@ export default function ContextListPage(): ReactNode {
     switch (columnKey) {
       case "Status":
         return <p >{t(item.Status ? item.Status.name.toLowerCase() : "")}</p>;
+
+        case "cost":
+          return <p>{ item[columnKey]  ? commonPrice(item[columnKey]) : "0"}</p>
+
+        case "price":
+          return <p>{ item[columnKey]  ? commonPrice(item[columnKey]) : "0"}</p>
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

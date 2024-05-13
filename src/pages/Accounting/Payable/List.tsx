@@ -1,7 +1,7 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
-import { IconDropdown, PopTableFilter } from "@/components";
+import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
+import { IconDropdown } from "@/components";
 import { useNavigate } from "react-router-dom";
 import {
   Input,
@@ -131,7 +131,7 @@ export default function ContextListPage(): ReactNode {
             {t("search")}
           </Button>
         </div>
-        <div className="hidden md:flex md:gap-2">
+        {/* <div className="hidden md:flex md:gap-2">
           <PopTableFilter isFetching={isFetching} />
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
@@ -139,7 +139,7 @@ export default function ContextListPage(): ReactNode {
           <Button onPress={goCreate} startContent={<Plus size={20} />} color="primary" variant="ghost">
             {t("n_prl")}
           </Button>
-        </div>
+        </div> */}
         <div className="pt-1 md:hidden">
           <IconDropdown
             options={[
@@ -164,6 +164,8 @@ export default function ContextListPage(): ReactNode {
     switch (columnKey) {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
+        case "total":
+          return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

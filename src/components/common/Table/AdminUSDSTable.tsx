@@ -1,7 +1,7 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { getUSDInvoices } from "@/api/dashboard";
-import { useTablePagination } from "@/utils";
+import { commonPrice, useTablePagination } from "@/utils";
 import {
   Card,
   Table,
@@ -95,6 +95,8 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
         return <p>{item[columnKey]?.name}</p>;
         case "Client":
           return <p>{item[columnKey]?.name}</p>;
+          case "total_ammount":
+            return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
       default:
         return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

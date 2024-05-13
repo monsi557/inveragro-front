@@ -1,5 +1,6 @@
 import ClientSearchTable from "../tables/ClientSearchDataTable";
 import { useState, useEffect, type ReactElement } from "react";
+import {parseDate,} from "@internationalized/date";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 import {
   Card,
@@ -22,6 +23,7 @@ import {
   TableCell,
   getKeyValue,
 } from "@nextui-org/react";
+
 
 import type { CommonSideCardProps, TClients } from "@/types";
 
@@ -85,7 +87,7 @@ export default function ClientSideCard({ t,
     setPhone(() => (incData && incData.phone_number ? incData.phone_number : ""));
     // setClientType(() => (incData && incData.client_type_id ? incData.client_type_id : ""))
     setDocument_type_id(() => (incData && incData.Document_Type ? incData.Document_Type.id + "" : ""));
-    if (incData?.client_type_id) {
+    if (incData?.client_type_id && isNew) {
       setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
       setVoucher(new Set([]))
     }
@@ -399,11 +401,24 @@ export default function ClientSideCard({ t,
               errorMessage={errors?.invoice_date}
               variant="bordered"
               onChange={(e) => {
-                setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
+                console.log(e.target.value)
+                console.log(new Date(e.target.value))
+                console.log(parseDate(e.target.value))
+                console.log(new Date(e.target.value).toDateString())
+                setInvoiceData({ ...invoiceData, invoice_date: parseDate(e.target.value) })
               }}
               labelPlacement="outside"
               value={invoiceData?.invoice_date}
             />
+             {/* <DatePicker className="max-w-[284px]"
+               variant="bordered" 
+               labelPlacement="outside"
+               label={t("invoice_date")}  onChange={(e) => {
+                console.log(e)
+                // console.log(new Date(e.target.value))
+                // console.log(new Date(e.target.value).toDateString())
+                // setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
+              }} /> */}
 
           </CardBody>
 
