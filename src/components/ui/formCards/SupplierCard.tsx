@@ -1,4 +1,4 @@
-import { MagnifyingGlass,  } from "@phosphor-icons/react";
+import { MagnifyingGlass, } from "@phosphor-icons/react";
 import {
     Card,
     Input,
@@ -29,7 +29,6 @@ export default function SupplierSideCard({ t, formRef, handleSubmit, handleManif
         setSupplier(incData)
         onOpenChange();
     }
-
     return (
         <>
             <Card isBlurred className="">
@@ -39,7 +38,7 @@ export default function SupplierSideCard({ t, formRef, handleSubmit, handleManif
                         <Button isIconOnly variant="bordered" onPress={onOpenChange}>
                             <MagnifyingGlass size={20} />
                         </Button>
-                     
+
 
                     </div>
 
@@ -117,7 +116,7 @@ export default function SupplierSideCard({ t, formRef, handleSubmit, handleManif
                                     </label>
                                     <select
                                         id="doc_id_type"
-
+                                        value={supplier?.Document_Type ? supplier?.Document_Type?.id : 1}
                                         // {...register("document_type_id")}
                                         className="border-0 rounded-md outline-none bg-background text-small"
                                     >

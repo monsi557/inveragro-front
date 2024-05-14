@@ -143,6 +143,7 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     doc.setFontSize(10);
 
     doc.text("COMPROBANTE DE PAGO:", 15, 40);
+    doc.text(`FECHA: ${props?.date}`, 105, 40);
     // doc.text("NCF: B0100000283", 105, 40);
 
     doc.text("MIKROG INGENIERIA S.R.L", 15, 45);

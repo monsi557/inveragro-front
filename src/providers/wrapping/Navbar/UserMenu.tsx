@@ -48,9 +48,9 @@ export default function UserMenu(props: IUserMenuProps): ReactElement {
         )}
       </DropdownTrigger>
       <DropdownMenu aria-label="Profile Actions" variant="bordered" selectionMode="single">
-        <DropdownItem key="user" startContent={<IdentificationBadge size={20} />} onClick={goToProf}>
+        {/* <DropdownItem key="user" startContent={<IdentificationBadge size={20} />} onClick={goToProf}>
           {t && t("my_prof")}
-        </DropdownItem>
+        </DropdownItem> */}
         <DropdownItem
           key="change_theme"
           endContent={t && t(theme)}

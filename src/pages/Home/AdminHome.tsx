@@ -1,6 +1,6 @@
 import { getDashboardStadistics } from "@/api/dashboard";
 import { ArrowsClockwise } from "@phosphor-icons/react";
-import {  StatsCard } from "@/components";
+import { StatsCard } from "@/components";
 import { Button, Tab, Tabs } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
@@ -8,9 +8,11 @@ import { commonPrice, useLang } from "@/utils";
 import { AppWrapper } from "@/providers";
 import AdminDOPSTable from "@/components/common/Table/AdminDOPSTable";
 import AdminUSDSTable from "@/components/common/Table/AdminUSDSTable";
+import { useNavigate } from "react-router-dom";
 
 export default function HomePage(): ReactNode {
   const { t } = useLang();
+  const nav = useNavigate();
   const [selectedTime, setSelectedItem] = useState<any>("All");
 
   // Query-Hook
@@ -18,7 +20,7 @@ export default function HomePage(): ReactNode {
     queryKey: ["AdminDashboardInitialData"],
     queryFn: () => getDashboardStadistics(),
   });
-  console.log(data )
+
 
   return (
     <AppWrapper>
@@ -49,6 +51,10 @@ export default function HomePage(): ReactNode {
       </section>
       <section className="grid grid-cols-1 gap-4 py-4 md:grid-cols-4">
         <StatsCard
+           onClick={() => nav(`/Settings/Employee`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
           icon="User"
           title={t("ttempl")}
           note={t("ttempldesc")}
@@ -56,6 +62,10 @@ export default function HomePage(): ReactNode {
           ammount={data?.totalActiveEmployees ?? ""}
         />
         <StatsCard
+          onClick={() => nav(`/Projects/List`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
           icon="Proyects"
           title={t("ttpro")}
           note={t("ttprodesc")}
@@ -63,6 +73,10 @@ export default function HomePage(): ReactNode {
           ammount={data?.totalProjects ?? ""}
         />
         <StatsCard
+          onClick={() => nav(`/Invoicing/List`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
           icon="money"
           title={t("ttrevUSD")}
           isLoading={isLoading}
@@ -70,13 +84,21 @@ export default function HomePage(): ReactNode {
           ammount={commonPrice(data?.totalUSDAmmount?._sum.total_ammount ?? "")}
         />
         <StatsCard
+         onClick={() => nav(`/Invoicing/List`, {
+          unstable_viewTransition: true,
+          preventScrollReset: true,
+        })}
           icon="money"
           title={t("ttrevDOP")}
           note={t("ttrevnDOP")}
           isLoading={isLoading}
           ammount={commonPrice(data?.totalDOPAmmount?._sum.total_ammount ?? "")}
         />
-           <StatsCard
+        <StatsCard
+          onClick={() => nav(`/Pucharshing/List`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
           icon="money"
           title={t("ttspenses")}
           note={t("ttspensesall")}
@@ -84,13 +106,13 @@ export default function HomePage(): ReactNode {
           ammount={commonPrice(data?.totalspenses?._sum.total ?? "")}
         />
       </section>
-    
+
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("dop")}>
-          <AdminDOPSTable t={t} />
+          <AdminDOPSTable t={t} nav={nav}/>
         </Tab>
         <Tab key="USD" title={t("usd")}>
-          <AdminUSDSTable t={t} />
+          <AdminUSDSTable t={t} nav={nav}/>
         </Tab>
       </Tabs>
     </AppWrapper>

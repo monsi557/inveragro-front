@@ -241,7 +241,7 @@ export default function ContextDetailsPage(): ReactNode {
 
       setPurchaseData({ ITbis: ITBIS, subtotal: subTotal + others + ITBIS });
     }
-  }, [content, others, isSelected]);
+  }, [content, others, isSelected, isFetching]);
 
   return (
     <section className="text-foreground">

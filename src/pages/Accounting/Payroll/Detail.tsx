@@ -3,10 +3,14 @@ import { createPayroll, getUniquePayroll, updatePayroll } from "@/api/payrolls";
 import { IsEditButton, SearchEmployee } from "@/components";
 //import { useAppStore } from "@/configs";
 import { TEmployee, TPayrolls } from "@/types";
-import { useActualContextID, useLang } from "@/utils";
+import { commonPrice, useActualContextID, useLang } from "@/utils";
 import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
+import { DatePicker } from "@nextui-org/react";
+import { DateValue, parseDate } from "@internationalized/date";
+
+
 
 //import { useQuery } from "@tanstack/react-query";
 
@@ -19,13 +23,17 @@ export default function ContextDetailsPage(): ReactNode {
   const { t } = useLang();
   //const user = useAppStore((s) => s.user);
 
+
   const { isOpen, onOpenChange } = useDisclosure();
+  // @ts-ignore
   const [errors, setErrors] = useState<object>([])
   const { id, isNew, nav } = useActualContextID();
   const [editMode, setEditMode] = useState(isNew);
-  const [withDiscounts, setWithDiscounts] = useState(true)
+  const [withDiscounts, setWithDiscounts] = useState(false)
   const [extraHour, setExtraHour] = useState(0)
   const [extraHour35, setExtraHour35] = useState(0)
+  const [typecalc, setTypeCalc] = useState(false)
+  const [date, setDate] = useState<DateValue>(parseDate("2024-04-04"));
   const [employee, setEmployee] = useState<TEmployee>({
     id: 0,
     salary: 0,
@@ -42,7 +50,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   const [payload, setPayload] = useState<TPayrolls>({
     ammount: 1,
-    Hours_ammount: 1,
+    Hours_ammount: 0,
     extra_hours_percentual: 0,
     extra_hours_unitary: 0,
     total_payment_ammount: 0,
@@ -58,7 +66,7 @@ export default function ContextDetailsPage(): ReactNode {
     employee_id: 0,
     ars: 0,
     afp: 0,
-    total_income: 0
+    total_income: 0,
   })
 
   // Queryed Hooks
@@ -66,9 +74,6 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getUniquePayroll(id),
     queryKey: [`Inventory-Profile-details`, id],
   });
-  console.log(data, isFetching, errors)
-
-
   //const [isLoading, setIsLoading] = useState(isFetching);
 
   function macroClick() {
@@ -134,7 +139,7 @@ export default function ContextDetailsPage(): ReactNode {
     const afp = Number(total_income) * 0.0287
     const ars = Number(total_income) * 0.0304
 
-    const monthlySalary = (Number(salary) - afp - ars)
+    const monthlySalary = !typecalc ? (Number(salary) - afp - ars) : (Number(total_income) - afp - ars)
     const salarynetYear = monthlySalary * 12
 
 
@@ -183,10 +188,11 @@ export default function ContextDetailsPage(): ReactNode {
       total_income: total_income,
       income_tax: income_tax,
       discounts: discounts,
-      total_payment_ammount: withDiscounts ? total_income - discounts : total_income
+      total_payment_ammount: withDiscounts === true ? total_income - discounts : total_income
     })); //  let hour100 = Number(employee.salary) * payload.extra_hours_percentual * 0.99
 
-  }, [extraHour, extraHour35, payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee, withDiscounts])
+  }, [extraHour, extraHour35, payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee, withDiscounts, typecalc])
+
 
   // Form Hook
   async function legalSave() {
@@ -195,6 +201,8 @@ export default function ContextDetailsPage(): ReactNode {
       payload.employee_id = Number(employee.id)
       payload.payment_type_id = employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1
       payload.with_disconts = withDiscounts
+      //@ts-ignore
+      payload.date = date.toDate().toISOString()
       if (isNew) {
         toast.promise(createPayroll(payload), {
           // loading: t("loading"),
@@ -238,9 +246,9 @@ export default function ContextDetailsPage(): ReactNode {
       setPayload((old) => ({
         ...old,
         ammount: data.ammount,
-        Hours_ammount: data.Hours_ammount,
-        // extra_hours_percentual: data.extra_hours_percentual,
-        // extra_hours_unitary: data.extra_hours_unitary,
+        Hours_ammount: data.Hours_ammount ? data.Hours_ammount : 0,
+        extra_hours_percentual: data.extra_hours_percentual ? data.extra_hours_percentual : 0,
+        extra_hours_unitary: data.extra_hours_unitary ? data.extra_hours_unitary : 0,
         total_payment_ammount: data.total_payment_ammount,
         income_tax: data.income_tax,
         fortnightly_advance: data.fortnightly_advance,
@@ -253,7 +261,8 @@ export default function ContextDetailsPage(): ReactNode {
       setExtraHour(data?.extra_hours_unitary ? data?.extra_hours_unitary.t : 0)
       setExtraHour35(data?.extra_hours_percentual ? data?.extra_hours_percentual : 0)
       setEmployee(data.Employee)
-      setWithDiscounts(withDiscounts !== undefined ? data?.with_disconts : true)
+      setWithDiscounts(withDiscounts !== undefined ? data?.with_disconts : false)
+      setDate(data.date ? parseDate(data.date.slice(0, 10)) : parseDate("2024-04-04"))
 
     }
   }, [data, isFetching])
@@ -267,7 +276,8 @@ export default function ContextDetailsPage(): ReactNode {
         </div>
         <div className="flex gap-2 ">
           {/* <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} /> */}
-          <CommonPrintableComponent t={t} employee={employee} payload={payload} />
+
+          <CommonPrintableComponent t={t} employee={employee} payload={payload} date={date?.day + "-" + date?.month + "-" + date?.year} />
           <IsEditButton
             t={t}
             is={editMode}
@@ -277,7 +287,15 @@ export default function ContextDetailsPage(): ReactNode {
         </div>
       </section>
       <section className="grid grid-cols-1 gap-4">
+        <div>
+          <label className="text-xl font-medium">{t("date")}</label>
+          <DatePicker className="max-w-[284px] bg-white" labelPlacement="outside" variant="bordered" value={date} onChange={setDate} />
+        </div>
+        <p className="text-default-500 text-sm">
+
+        </p>
         <Card isBlurred >
+
           <CardBody className="grid grid-cols-1 ">
             <div className="flex justify-between">
               <p className="text-xl font-medium leading-tight">{t("emp_data")}</p>
@@ -386,7 +404,7 @@ export default function ContextDetailsPage(): ReactNode {
 
               <Input
                 readOnly
-                value={employee?.Salary_type?.name ? t(employee?.Salary_type?.name) : employee?.Salary_type?.name}
+                value={employee?.Salary_type?.name ? t(employee?.Salary_type?.name) : (employee?.Salary_type?.name)}
                 variant="bordered"
                 onChange={() => { }}
                 labelPlacement="outside"
@@ -442,7 +460,7 @@ export default function ContextDetailsPage(): ReactNode {
               <p>{String(Number(payload.extra_hours_percentual).toFixed(2))}</p>
               <Input
                 readOnly
-                value={String(payload?.total_income)}
+                value={String(Number(payload?.total_income).toFixed(2))}
                 type="number"
                 variant="bordered"
                 onChange={() => { }}
@@ -457,11 +475,36 @@ export default function ContextDetailsPage(): ReactNode {
         </Card>
         <Card isBlurred>
           <CardHeader className="flex justify-between px-4 ">
+
             <h4 className="text-xl font-medium leading-tight">{t("discounts")}</h4>
+            <div className="flex justify-between">
+              <Checkbox isSelected={typecalc} onValueChange={setTypeCalc}>
+
+              </Checkbox>
+              <p className="text-xs">seleccione la casilla si desea calcular <br /> el ISR en base al total de ingresos</p>
+            </div>
+
+
           </CardHeader>
 
           <CardBody className="justify-start gap-4 md:col-end-2">
+            <div className="flex justify-between" dir="ltr">
+              <label>{t("Descuentos")}</label>
+              <div className="flex justify-between">
+                <Checkbox isSelected={withDiscounts} onValueChange={setWithDiscounts}>
 
+                </Checkbox>
+                <p className="text-xs">seleccione la casilla si desea restar <br />los descuentos al total neto a pagar</p>
+              </div>
+            </div>
+
+            {/* <div className="grid grid-cols-2" dir="ltr">
+              <label>{t("date")}</label>
+              <DatePicker className="max-w-[284px]" variant="bordered" value={value} onChange={setValue} />
+              <p className="text-default-500 text-sm">
+                Selected date: {value ? formatter.format(value.toDate(getLocalTimeZone())) : "--"}
+              </p>
+            </div> */}
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("income_tax")}</label>
               <Input readOnly value={payload?.income_tax ? String(Number(payload?.income_tax).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered"
@@ -510,15 +553,12 @@ export default function ContextDetailsPage(): ReactNode {
               <label>{t("total_discount")}</label>
               <Input readOnly value={payload?.discounts ? String(Number(payload?.discounts).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
-            <div className="grid grid-cols-2" dir="ltr">
-              <label>{t("Con Descuentos")}</label>
-              <Checkbox isSelected={withDiscounts} onValueChange={setWithDiscounts}>
 
-              </Checkbox>
-            </div>
+
+
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("net_payable")}</label>
-              <Input readOnly value={payload.total_payment_ammount ? String(Number(payload.total_payment_ammount).toFixed(2)) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
+              <Input readOnly value={payload.total_payment_ammount ? String(commonPrice(Number(payload.total_payment_ammount).toFixed(2))) : "0"} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
           </CardBody>
         </Card>

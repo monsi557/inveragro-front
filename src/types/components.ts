@@ -13,6 +13,7 @@ export interface ITranslatableComponent {
   t: TFunction<[string], undefined>;
   employee?: TEmployee,
   payload?: TPayrolls
+  date?: any
 }
 
 export interface SimpleModalProps extends ITranslatableComponent {
@@ -136,7 +137,7 @@ export interface ICommonDetailTableProps extends ITranslatableComponent {
   readonly?: boolean;
   id?: string | number;
   isDisabled?: boolean;
-  nav?: NavigateFunction;
+  nav: NavigateFunction;
   topContent?: any
 }
 
@@ -221,6 +222,7 @@ export interface IStatsCardProps {
   title?: string;
   isLoading?: boolean;
   ammount?: string | number;
+  onClick?: any
 }
 
 export interface IconsProps {

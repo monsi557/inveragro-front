@@ -82,6 +82,7 @@ export type TSuppliers = {
 export type TPucharshing = {
   currency_type_id?: number;
   items: TPricingsTableItem[];
+  Payment_type?: { name?: string, id?:number };
   id?: number;
   Supplier?: TSuppliers;
   supplier_id?: number;
@@ -208,6 +209,7 @@ export type TEquipment = {
 export type TPayrolls = {
   id?: string | number;
   create_time?: string;
+  date?: any;
   ammount: number;
   income_tax?: string | number;
   fortnightly_advance?: string | number;

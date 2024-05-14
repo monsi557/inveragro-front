@@ -16,8 +16,9 @@ import {
   TableHeader,
 } from "@nextui-org/react";
 
-import type { GTableHeader,  TPucharshing } from "@/types";
-import { getAllCreditPucharshing } from "@/api/pucharshing";
+import type { GTableHeader, TPucharshing } from "@/types";
+import { getAllCreditPucharshing, updatePucharse } from "@/api/pucharshing";
+import { toast } from "sonner";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -30,6 +31,7 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
+  const [mostrarLabel, setMostrarLabel] = useState(false);
 
   // Queryed Hooks
   const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TPucharshing>({
@@ -45,11 +47,34 @@ export default function ContextListPage(): ReactNode {
 
     { uid: "create_time", name: t("create_time") },
     { uid: "total", name: t("Total") },
+    { name: t("pay_type"), uid: "Payment_type", className: "text-center" },
+
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
 
   // Functions
+
+  const handleClickDerecho = (e: any, valor: number) => {
+    e.preventDefault(); // Evitar el comportamiento predeterminado del clic derecho
+    // @ts-ignore
+    toast.promise(updatePucharse({
+      payment_type_id: 1
+    }, String(valor)), {
+      loading: t("loading"),
+      error: (err) => {
+        console.log(err);
+        return "Hubo un error"
+      },
+      success: (response) => {
+        voidRefetch()
+        return response ? response?.message : "Compra Actualizada";
+      },
+    });
+
+  };
+
+
 
   function voidRefetch() {
     refetch();
@@ -57,7 +82,7 @@ export default function ContextListPage(): ReactNode {
   }
 
   function rowClickHandler(k: Key) {
-    nav(`/Accounting/Pucharshing/${JSON.stringify({ val: k })}`, {
+    nav(`/Pucharshing/${JSON.stringify({ val: k })}`, {
       unstable_viewTransition: true,
       preventScrollReset: true,
     });
@@ -104,6 +129,7 @@ export default function ContextListPage(): ReactNode {
     const base = (page - 1) * showingItems;
     return flatData.slice(base, base + showingItems);
   }, [page, flatData, showingItems]);
+
 
   const onSearchChange = useCallback((value?: string) => {
     if (value) setFilterValue(value);
@@ -164,8 +190,24 @@ export default function ContextListPage(): ReactNode {
     switch (columnKey) {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
-        case "total":
-          return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
+      case "total":
+        return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
+      case "Payment_type":
+        if (item[columnKey]?.id === 1) {
+          //@ts-ignore
+
+          return <p className="cursor-pointer bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
+        } else {
+          //@ts-ignore
+          return <div className="relative" > <p onContextMenu={(e) => handleClickDerecho(e, item?.id)}  onMouseLeave={() => setMostrarLabel(false)} className="cursor-pointer bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>{mostrarLabel && (
+            <label
+              className="absolute bg-gray-200 px-2 py-1 rounded-md text-sm"
+              style={{ bottom: '100%', left: '50%', transform: 'translateX(-50%)' }}
+            >
+              Presione
+            </label>
+          )}</div>;
+        }
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

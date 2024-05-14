@@ -31,10 +31,10 @@ export default function Navbar({ user, logOut, sbOpen, handleClose, changeLang, 
 
           {/* Header: Right side */}
           <div className="flex items-center space-x-3">
-            <div className="flex gap-4">
-              {/* <SearchBTN isOpen={isCMKOpen} onOpenChange={openChangeCMK} /> */}
+            {/* <div className="flex gap-4">
+              <SearchBTN isOpen={isCMKOpen} onOpenChange={openChangeCMK} />
               <Notifications ammount={1} />
-            </div>
+            </div> */}
             <hr className="w-px h-8 border-none bg-foreground" />
             <UserMenu
               t={t}

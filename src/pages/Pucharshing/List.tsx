@@ -45,11 +45,31 @@ export default function ContextListPage(): ReactNode {
     { uid: "create_time", name: t("create_time") },
     { uid: "invoice_date", name: t("purchase_date") },
     { uid: "total", name: t("Total") },
+    { name: t("pay_type"), uid: "Payment_type", className: "text-center" },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
 
   // Functions
+
+  const handleClickDerecho = (e: any, valor: number) => {
+    e.preventDefault(); // Evitar el comportamiento predeterminado del clic derecho
+    // @ts-ignore
+    toast.promise(updatePucharse({
+      payment_type_id: 1
+    }, String(valor)), {
+      loading: t("loading"),
+      error: (err:any) => {
+        console.log(err);
+        return "Hubo un error"
+      },
+      success: (response: any) => {
+        nav("/Pucharshing/List", { unstable_viewTransition: true });
+        return response ? response?.message : "Compra Actualizada";
+      },
+    });
+    // Aquí puedes hacer lo que necesites con el valor
+  };
 
   function voidRefetch() {
     refetch();
@@ -168,6 +188,16 @@ export default function ContextListPage(): ReactNode {
 
       case "total":
         return <p>{ item[columnKey]  ? commonPrice(item[columnKey]) : "0"}</p>
+
+        case "Payment_type":
+          if (item[columnKey]?.id === 1) {
+            //@ts-ignore
+  
+            return <p onContextMenu={(e) => handleClickDerecho(e, item?.id)} className="cursor-pointer bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
+          } else {
+            //@ts-ignore
+            return <p onContextMenu={(e) => handleClickDerecho(e, item?.id)} className="cursor-pointer bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
+          }
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

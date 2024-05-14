@@ -86,7 +86,7 @@ export default function HandBillingTableName(props: IBillingTableProps): ReactNo
                 startContent="$"
                 variant="bordered"
                 value={item.singlePrice + ""}
-                onChange={({ target: { value } }) => updateItemQty(parseFloat(value), id, "singlePrice")}
+                onChange={({ target: { value } }) => updateItemQty(Number(value), id, "singlePrice")}
               />
             </div>
           );
