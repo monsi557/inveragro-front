@@ -2,20 +2,21 @@ import { SignOut, GlobeHemisphereEast, DotsThree, IdentificationBadge, Sun, Moon
 import { Avatar, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, User } from "@nextui-org/react";
 import { defaultUser, useWindowSize, capitalize } from "@/utils";
 import { useTheme } from "@/providers/ThemeProvider";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 import type { IUserMenuProps } from "@/types";
 import type { ReactElement } from "react";
 
 export default function UserMenu(props: IUserMenuProps): ReactElement {
-  const { userData: { email, firstname, lastname, picture, id } = defaultUser, logOut, changeLang, t } = props;
+  const { userData: { email, firstname, lastname, picture, } = defaultUser, logOut, changeLang, t } = props;
+ // const { userData: { email, firstname, lastname, picture, id } = defaultUser, logOut, changeLang, t } = props;
   const { innerWidth } = useWindowSize();
   const { setTheme, theme } = useTheme();
-  const nav = useNavigate();
+  // const nav = useNavigate();
 
-  function goToProf() {
-    nav(`/Settings/Profile/${JSON.stringify({ val: id })}`, { unstable_viewTransition: true });
-  }
+  // function goToProf() {
+  //   nav(`/Settings/Profile/${JSON.stringify({ val: id })}`, { unstable_viewTransition: true });
+  // }
 
   return (
     <Dropdown as="div" showArrow backdrop="opaque" placement="bottom-end" aria-label="Profile DropDown">

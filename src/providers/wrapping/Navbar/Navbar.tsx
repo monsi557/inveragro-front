@@ -1,5 +1,4 @@
 import AppBreadcrumb from "./AppBreadcrumb.tsx";
-import Notifications from "./Notifications.tsx";
 import { List } from "@phosphor-icons/react";
 import { Button } from "@nextui-org/react";
 import UserMenu from "./UserMenu.tsx";

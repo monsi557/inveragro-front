@@ -145,7 +145,7 @@ export default function ContextDetailsPage(): ReactNode {
         </Card>
       </section>
 
-      <DetailsAreaTable t={t} id={id} />
+      <DetailsAreaTable t={t} id={id} nav={nav}/>
     </section>
   );
 }
