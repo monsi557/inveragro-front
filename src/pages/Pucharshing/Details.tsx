@@ -189,11 +189,11 @@ export default function ContextDetailsPage(): ReactNode {
         break;
 
       case "singlePrice":
-        clone[manipulatedIdx]["singlePrice"] = Number(value);
+        clone[manipulatedIdx]["singlePrice"] = value;
         clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]);
         break;
       case "total":
-        clone[manipulatedIdx]["total"] = parseFloat(value);
+        clone[manipulatedIdx]["total"] = (value);
         break;
     }
     setContent((_) => [...clone]);

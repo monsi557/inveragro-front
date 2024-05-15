@@ -401,10 +401,6 @@ export default function ClientSideCard({ t,
               errorMessage={errors?.invoice_date}
               variant="bordered"
               onChange={(e) => {
-                console.log(e.target.value)
-                console.log(new Date(e.target.value))
-                console.log(parseDate(e.target.value))
-                console.log(new Date(e.target.value).toDateString())
                 setInvoiceData({ ...invoiceData, invoice_date: parseDate(e.target.value) })
               }}
               labelPlacement="outside"
