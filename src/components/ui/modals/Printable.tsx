@@ -173,7 +173,9 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     // doc.text(`Comprobante: ${"B" + String(voucher)}`, 155, 10)
 
-    doc.text(`Fecha: ${fechaFormateada}`, 150, 30);
+    doc.text(`Fecha: ${fechaFormateada}`, 150, 25);
+    doc.text(`Valida hasta: 31/12/2025`, 140, 30);
+
    
 
     doc.text("Factura con credito fiscal:", 15, 40);
@@ -195,7 +197,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.text(`Tel: ${billData?.clientData?.phone_number}`, 105, 65);
 
     autoTable(doc, {
-      headStyles: { fillColor: "#a1491d", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+      headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
       bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
       columnStyles: {
         0: {
@@ -211,7 +213,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     if (show) {
       autoTable(doc, {
-        headStyles: { fillColor: "#a1491d", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+        headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
         bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.2 }, cellWidth: "wrap" },
         margin: { top: 0 },
         theme: "plain",
@@ -244,7 +246,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     //font
     doc.setFont("", "", 700)
 
-    doc.setDrawColor(100, 0, 0);
+   // doc.setDrawColor(100, 0, 0);
     doc.line(15, 275, 190, 275)
 
 
