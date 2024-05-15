@@ -325,7 +325,7 @@ export default function ContextDetailsPage(): ReactNode {
       }));
     }
   }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis]);
-
+  console.log(invoiceData.clientData, "si")
   return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-2">
@@ -334,7 +334,7 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 ">
-          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} setShow={setShow} show={show} />
+          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} setShow={setShow} show={show} />
           <IsEditButton
             t={t}
             is={editMode}

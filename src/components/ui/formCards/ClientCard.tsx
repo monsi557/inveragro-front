@@ -1,6 +1,6 @@
 import ClientSearchTable from "../tables/ClientSearchDataTable";
 import { useState, useEffect, type ReactElement } from "react";
-import {parseDate,} from "@internationalized/date";
+import { parseDate, } from "@internationalized/date";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 import {
   Card,
@@ -63,10 +63,10 @@ export default function ClientSideCard({ t,
   const [phone, setPhone] = useState<string>("");
   const [direction, setDirection] = useState<string>("");
   const [document_type_id, setDocument_type_id] = useState<string>("");
-  // const [clientType, setClientType] = useState<number>(1)
+  const [clientType, setClientType] = useState<number>(1)
   const [filterVouchers, setFilterVouchers] = useState(vouchers)
 
-
+  console.log(clientType)
   const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
     const nuevosCostosIndirectos = {
@@ -85,7 +85,7 @@ export default function ClientSideCard({ t,
     setRnc(() => (incData && incData.document ? incData.document : ""));
     setDirection(() => (incData && incData.address ? incData.address : ""));
     setPhone(() => (incData && incData.phone_number ? incData.phone_number : ""));
-    // setClientType(() => (incData && incData.client_type_id ? incData.client_type_id : ""))
+    setClientType(() => (incData && incData.client_type_id ? incData.client_type_id : ""))
     setDocument_type_id(() => (incData && incData.Document_Type ? incData.Document_Type.id + "" : ""));
     if (incData?.client_type_id && isNew) {
       setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
@@ -101,6 +101,7 @@ export default function ClientSideCard({ t,
       setRnc(() => data.document ?? "");
       setDirection(() => data.address ?? "");
       setPhone(() => data.phone_number ?? "");
+      setClientType(() => data && data.client_type_id ? data.client_type_id : 1)
       setDocument_type_id(() => (data && data.Document_Type ? data.Document_Type.id + "" : ""));
       setFilterVouchers(vouchers)
     }
@@ -406,7 +407,7 @@ export default function ClientSideCard({ t,
               labelPlacement="outside"
               value={invoiceData?.invoice_date}
             />
-             {/* <DatePicker className="max-w-[284px]"
+            {/* <DatePicker className="max-w-[284px]"
                variant="bordered" 
                labelPlacement="outside"
                label={t("invoice_date")}  onChange={(e) => {

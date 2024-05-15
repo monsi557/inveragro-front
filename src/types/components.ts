@@ -158,6 +158,8 @@ export interface IBillingModalProps extends ITranslatableComponent {
   voucher?:any
   show?:any
   setShow?:any
+  isItbis?:boolean;
+  
 }
 
 export interface ITClientTableProps extends ITranslatableComponent {
@@ -193,6 +195,7 @@ export interface CommonSideCardProps<G> extends ITranslatableComponent {
   setProjectSelector?: any,
   methodpaySelector?: any,
   setMethodpaySelector?: any
+  setClientType?:any
 
 }
 
