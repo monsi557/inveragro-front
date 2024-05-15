@@ -6,7 +6,7 @@ import { PurchaseFormType } from "@/configs";
 export async function getAllPucharshing(csr?: number, query?: string): TIncType<IGPAP<TPucharshing>> {
   const [response, error] = await appFetch<IGPAP<TPucharshing>>({
     httpMethod: "GET",
-    uri: `Pucharshing/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Pucharshing/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;
