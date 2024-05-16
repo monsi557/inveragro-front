@@ -1,5 +1,5 @@
 import { Printer } from "@phosphor-icons/react";
-import { generateSerial } from "@/utils";
+import { commonPrice, generateSerial } from "@/utils";
 // import { Invoice } from "@/components";
 import jsPDF from "jspdf";
 import 'jspdf-autotable'
@@ -29,6 +29,7 @@ import {
 import type { IBillingModalProps } from "@/types";
 import { ReactNode, useState } from "react";
 import { format } from "date-fns";
+import { constrainedMemory } from "process";
 
 export default function PritnerModal({ t, billData, voucher, show, setShow, date, }: IBillingModalProps): ReactNode {
   // Hooks
@@ -125,8 +126,17 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
   ];
 
   function reemplazarUltimosNumeros(nuevoValor: any) {
+    const vlength = nuevoValor.length
     const cadena = "B0100000000"
-    return cadena.replace(/\d{4}$/, nuevoValor);
+
+    if (vlength == 3) {
+      return cadena.replace(/\d{3}$/, nuevoValor);
+    }
+    if (vlength == 4) {
+      return cadena.replace(/\d{4}$/, nuevoValor);
+    }
+
+
   }
 
   function reemplazarPrimerosCaracteres(cadena: any, nuevoValor: any) {
@@ -136,21 +146,26 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
   let numVoucher = reemplazarUltimosNumeros(voucher)
 
   const currency = billData?.currency_type_id
+  let fechaVencimiento = "31/12/2025"
+  if (Number(voucher) >= 404 && Number(voucher) <= 431) {
+    fechaVencimiento = "31/12/2024"
+  }
 
 
   async function doPress() {
     const doc = new jsPDF()
     const it = billData?.content !== undefined ? billData?.content.map((e) => {
       //const { itemId, id, ...rest } = e;
-      const toPrint = [e.id, e.name, e.description, e.quantity, e.singlePrice, e.total]
+      const toPrint = [e.id, e.name, e.description, e.quantity, commonPrice(Number(e.singlePrice)), commonPrice(Number(e.total))]
       // console.log(rest)
       return toPrint
     }) : []
 
 
     const inv = billData?.content !== undefined ? rows2.map((e) => {
-      const { key, ...rest } = e; // Desestructurar el objeto, excluyendo la propiedad "key"
-      return Object.values(rest);
+      // const { key, ...rest } = e; // Desestructurar el objeto, excluyendo la propiedad "key"
+      const toPrint = [e.name, e.cant, e.unit, commonPrice(Number(e.price)), commonPrice(Number(e.total))]
+      return toPrint;
     }) : []
 
     const fecha = new Date(date);
@@ -174,10 +189,11 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     // doc.text(`Comprobante: ${"B" + String(voucher)}`, 155, 10)
 
-    doc.text(`Fecha: ${fechaFormateada}`, 150, 25);
-    doc.text(`Valida hasta: 31/12/2025`, 140, 30);
 
-   
+    doc.text(`Fecha: ${fechaFormateada}`, 150, 25);
+    doc.text(`Valida hasta: ${fechaVencimiento}`, 140, 30);
+
+
 
     doc.text("Factura con credito fiscal:", 15, 40);
     doc.text(`NCF:  ${Voucher}`, 105, 40);
@@ -247,7 +263,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     //font
     doc.setFont("", "", 700)
 
-   // doc.setDrawColor(100, 0, 0);
+    // doc.setDrawColor(100, 0, 0);
     doc.line(15, 275, 190, 275)
 
 
@@ -259,7 +275,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.text("TOTAL A PAGAR:", 110, 280)
     doc.text(String(billData?.total), 170, 280)
 
-    doc.save('table.pdf')
+    doc.save(`factura(${numVoucher}-${fechaFormateada}).pdf`)
   }
 
 
@@ -295,7 +311,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
               </ModalHeader>
 
               <ModalBody className="bg-white">
-             
+
 
                 {/* <div ref={printvoice}><Invoice t={t} billData={billData} /></div> */}
                 <Table aria-label="Example table with dynamic content">
@@ -310,15 +326,15 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
                     )}
                   </TableBody>
                 </Table>
-               <div className="flex gap-x-1">
-               <Checkbox isSelected={showtaxes} onValueChange={setShowtaxes} className="mr-2">
-                 Mostrar Impuestos
-                </Checkbox>
-                <Checkbox isSelected={show} onValueChange={setShow}>
-                  Costos indirectos
-                </Checkbox>
-               </div>
-               
+                <div className="flex gap-x-1">
+                  <Checkbox isSelected={showtaxes} onValueChange={setShowtaxes} className="mr-2">
+                    Mostrar Impuestos
+                  </Checkbox>
+                  <Checkbox isSelected={show} onValueChange={setShow}>
+                    Costos indirectos
+                  </Checkbox>
+                </div>
+
                 {show ? <Table aria-label="Example table with dynamic content">
                   <TableHeader columns={columns2}>
                     {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
