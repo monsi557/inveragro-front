@@ -29,7 +29,7 @@ import {
 import type { IBillingModalProps } from "@/types";
 import { ReactNode, useState } from "react";
 import { format } from "date-fns";
-import { constrainedMemory } from "process";
+
 
 export default function PritnerModal({ t, billData, voucher, show, setShow, date, }: IBillingModalProps): ReactNode {
   // Hooks
