@@ -325,7 +325,6 @@ export default function ContextDetailsPage(): ReactNode {
       }));
     }
   }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis]);
-  console.log(invoiceData.clientData, "si")
   return (
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-2">

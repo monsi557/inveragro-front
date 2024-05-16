@@ -22,8 +22,10 @@ export default function ContextListPage(): ReactNode {
   const [queryValue] = useState("");
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
   const [start, setStart] = useState('')
+  
   const [end, setEnd] = useState('')
   const [voucherType, setVoucherType] = useState('')
+  const [date, setDate] = useState("")
 
 
 
@@ -49,8 +51,9 @@ export default function ContextListPage(): ReactNode {
       toast.error("El parametro final debe ser mayor que inicio")
     } else {
 
-
+      console.log(date)
       const data = {
+
         start: Number(start),
         end: Number(end),
         voucher_type_id: Number(voucherType)
@@ -67,7 +70,7 @@ export default function ContextListPage(): ReactNode {
       })
 
     }
-  
+
   }
 
 
@@ -138,7 +141,7 @@ export default function ContextListPage(): ReactNode {
   function voidRefetch() {
     refetch();
     setPage(1);
-  
+
   }
   const topContent = useMemo(() => {
     return (
@@ -286,6 +289,9 @@ export default function ContextListPage(): ReactNode {
 
         </CardHeader>
         <CardBody>
+          <Input placeholder="Inicio" type="number" onChange={(e) => {
+            setDate(e.target.value)
+          }} />
           <Select
 
             label={t("select_type")}
