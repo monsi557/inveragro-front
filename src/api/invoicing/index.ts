@@ -6,7 +6,7 @@ import { InvoiceFormType, } from "@/configs";
 export async function getAllInvoice(csr?: number, query?: string): TIncType<IGPAP<TInvoice>> {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",
-    uri: `Invoices/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Invoices/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;
@@ -105,6 +105,20 @@ export async function updateInvoice(data?: InvoiceFormType, id?: string): TIncTy
   if (error) throw new Error(error.message);
   return response;
 }
+
+export async function deleteInvoiceDOP(id?: string): TIncType<TInvoice> {
+
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "DELETE",
+    uri: `Invoices/Delete/${id}`,
+    body:  JSON.stringify({}),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 
 
 export async function updateInvoiceUS(data?: InvoiceFormType, id?: string): TIncType<TInvoice> {

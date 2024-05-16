@@ -53,7 +53,6 @@ export default function ContextListPage(): ReactNode {
     { name: t("pay_type"), uid: "Payment_type", className: "text-center" },
 
   ];
-
   const pages: number = Math.ceil(flatData.length / showingItems);
 
   // Functions
@@ -126,7 +125,7 @@ export default function ContextListPage(): ReactNode {
               className="pt-1"
               variant="bordered"
               value={filterValue}
-              placeholder={t("sbid")}
+              placeholder={t("sbname")}
               labelPlacement="outside"
               onValueChange={onSearchChange}
               onClear={() => setFilterValue("")}

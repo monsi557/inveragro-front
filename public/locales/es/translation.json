@@ -243,6 +243,7 @@
      "dn_cre_serv": "Servicio creado de manera correcta",
      "err_upt_serv": "Error actualizando el servicio",
      "dn_upt_serv": "Servicio actualizado de manera correcta",
+     "inv_delete":"Factura Eliminada de manera correcta", 
      "def_consume": "Consumo base del equipo",
      "hrly_consume": "Consumo por hora del equipo",
      "travel_consume": "Consumo por viaje del equipo",

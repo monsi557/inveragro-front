@@ -1,12 +1,13 @@
-import { appFetch, queryfy, sanitize } from "@/utils";
+import { appFetch, sanitize } from "@/utils";
 
 import type { IGPAP, TIncType, TInvoice, TSMR, TSuppliers } from "@/types";
 import type { SupplierFormType } from "@/configs";
 
 export async function getAllSuppliers(csr?: number, query?: string): TIncType<IGPAP<TSuppliers>> {
+  console.log(query)
   const [response, error] = await appFetch<IGPAP<TSuppliers>>({
     httpMethod: "GET",
-    uri: `Suppliers/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Suppliers/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;

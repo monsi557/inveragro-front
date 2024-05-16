@@ -289,9 +289,8 @@ export default function ContextListPage(): ReactNode {
 
         </CardHeader>
         <CardBody>
-          <Input placeholder="Inicio" type="number" onChange={(e) => {
-            setDate(e.target.value)
-          }} />
+        
+      
           <Select
 
             label={t("select_type")}
@@ -323,6 +322,10 @@ export default function ContextListPage(): ReactNode {
             setEnd(value)
           }} />
           <br />
+          <Input placeholder="Fecha de Vencimiento" type="number" onChange={(e) => {
+            setDate(e.target.value)
+          }} />
+              <br/>
           <Button color="primary" onPress={createBashVouchers}>
             {t("create")} {t("vouchers")}
           </Button>

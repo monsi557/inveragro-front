@@ -1,8 +1,8 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
 import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
-import { Card, CardBody, CardHeader, Checkbox, Input } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
-import { createInvoice, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
+import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
 import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 
@@ -50,6 +50,7 @@ export default function ContextDetailsPage(): ReactNode {
   });
 
   // Internal State
+  const { isOpen, onOpen, onClose } = useDisclosure();
   const [discount, setDiscount] = useState(0);
   const [editMode, setEditMode] = useState(isNew);
   const [isLoading, setIsLoading] = useState(isFetching);
@@ -113,6 +114,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Functions
 
+
   // Ref's
 
   // Form Hook
@@ -137,7 +139,7 @@ export default function ContextDetailsPage(): ReactNode {
       invoice_items: content,
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
-      invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day) ,
+      invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day),
       project_id: Number(projectSelector),
       voucher_id: Number(voucher),
       method_type_id: Number(methodpaySelector),
@@ -191,6 +193,20 @@ export default function ContextDetailsPage(): ReactNode {
       return;
     }
 
+  }
+
+  function deleteInvoice() {
+    toast.promise(deleteInvoiceDOP(data.id), {
+      loading: t("loading"),
+      error: () => {
+        setIsLoading(() => false);
+        return t("err_cre_serv");
+      },
+      success: () => {
+        nav("/Invoicing/List", { unstable_viewTransition: true });
+        return t("inv_delete");
+      },
+    })
   }
 
   function deleteItem(item?: TPricingsTableItem): void {
@@ -297,7 +313,7 @@ export default function ContextDetailsPage(): ReactNode {
           reimbursable_insurance: { cant: data.indirect_costs[4].cant, price: data.indirect_costs[4].price, total: data.indirect_costs[4].total, id: data.indirect_costs[4].id },
           tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id: data.indirect_costs[5].id }
         }
-       
+
         setIsFormal(data?.billing_type_id === 2 ? false : true)
         setIsItbis(data?.isItbis !== undefined ? data?.isItbis : true)
         setIndirectCosts(indirec)
@@ -325,7 +341,7 @@ export default function ContextDetailsPage(): ReactNode {
       }));
     }
   }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis]);
-  return (
+  return (<>
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-2">
         <div className="flex gap-2 mt-2 font-bold">
@@ -333,6 +349,9 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 ">
+          {editMode ? <Button color="danger" variant="bordered" onPress={onOpen}>
+            {t("delete")}
+          </Button> : ""}
           <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} setShow={setShow} show={show} />
           <IsEditButton
             t={t}
@@ -340,6 +359,7 @@ export default function ContextDetailsPage(): ReactNode {
             isLoading={isLoading}
             pressAction={editMode ? legalSave : macroClick}
           />
+
         </div>
       </section>
 
@@ -396,17 +416,17 @@ export default function ContextDetailsPage(): ReactNode {
             {/* <div className="grid grid-cols-2" dir="ltr">
               <label>{t("credit")}</label>
               <div className="flex justify-end">
-                <Checkbox onValueChange={(e) => {
-                  setInvoiceData({
-                    ...invoiceData,
-                    credit: e
-                  })
-                }} isSelected={invoiceData?.credit} >
-
-                </Checkbox>
+              <Checkbox onValueChange={(e) => {
+                setInvoiceData({
+                  ...invoiceData,
+                  credit: e
+                })
+              }} isSelected={invoiceData?.credit} >
+              
+              </Checkbox>
               </div>
             </div> */}
-                <div className="grid grid-cols-2" dir="ltr">
+            <div className="grid grid-cols-2" dir="ltr">
               <label>{t("Con Impuestos")}</label>
               <Checkbox isSelected={isItbis} onValueChange={setIsItbis}>
 
@@ -443,5 +463,33 @@ export default function ContextDetailsPage(): ReactNode {
         </Card>
       </section>
     </section>
+    <Modal
+      size={'xs'}
+      isOpen={isOpen}
+      onClose={onClose}
+    >
+      <ModalContent>
+        {(onClose) => (
+          <>
+            <ModalHeader className="flex flex-col gap-1">Alerta</ModalHeader>
+            <ModalBody>
+              <p>
+                Esta accion es definitiva, desea eliminar la factura
+              </p>
+
+            </ModalBody>
+            <ModalFooter>
+              <Button color="danger" variant="light" onPress={onClose}>
+                {t("Cancelar")}
+              </Button>
+              <Button color="primary" onPress={deleteInvoice}>
+                {t("Aceptar")}
+              </Button>
+            </ModalFooter>
+          </>
+        )}
+      </ModalContent>
+    </Modal>
+  </>
   );
 }

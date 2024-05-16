@@ -241,6 +241,7 @@
      "dn_cre_serv": "Service created Correctly",
      "err_upt_serv": "Error updating service",
      "dn_upt_serv": "Service updated Correctly",
+     "inv_delete":"Invoice deleted Correctly", 
      "def_consume": "Default Equipment Consume",
      "hrly_consume": "Hourly Equipment Consume",
      "travel_consume": "Travel Equipment Consume",

@@ -258,7 +258,7 @@ export default function ContextDetailsPage(): ReactNode {
               label={t("phone_number")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
+             // pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
             //errorMessage={formState.errors.phone_number?.message}
             />
 
