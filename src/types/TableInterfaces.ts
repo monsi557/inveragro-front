@@ -10,7 +10,7 @@ export type TService = {
   create_time?: string;
   description?: string;
   Status?: TGIdNamePair;
-  currency_type_id?:string;
+  currency_type_id?: string;
   Pool_id?: string;
 };
 
@@ -27,7 +27,7 @@ export type TInventory = {
   Status?: TGIdNamePair;
   quantity_alert?: number;
   month?: any;
-  currency_type_id?:string;
+  currency_type_id?: string;
 };
 
 export type TProjects = {
@@ -76,13 +76,13 @@ export type TSuppliers = {
   contact_email?: string;
   contact_phone?: string;
   Document_Type?: TGIdNamePair;
-  supplier_type_id?:string
+  supplier_type_id?: string
 };
 
 export type TPucharshing = {
   currency_type_id?: number;
   items: TPricingsTableItem[];
-  Payment_type?: { name?: string, id?:number };
+  Payment_type?: { name?: string, id?: number };
   id?: number;
   Supplier?: TSuppliers;
   supplier_id?: number;
@@ -93,9 +93,9 @@ export type TPucharshing = {
   total: number
   project_id?: number;
   payment_type_id?: number;
-  invoice_date?:any;
-  voucher?:string;
-  method_type_id?:any
+  invoice_date?: any;
+  voucher?: string;
+  method_type_id?: any
   others: number
   isformal?: boolean
 };
@@ -139,7 +139,7 @@ export type TEmployee = {
   Nacionality?: TGIdNamePair;
   Document_Type?: TGIdNamePair;
   phone_number?: string;
-  
+
 };
 
 export type TAreas = {
@@ -162,7 +162,7 @@ export type TInvoice = {
   payment_type_id?: number;
   billing_type_id?: number;
   Billing_type?: TGIdNamePair;
-  Payment_type?: { name?: string, id?:number };
+  Payment_type?: { name?: string, id?: number };
   Employee?: { id?: number | string };
   Invoice_Details?: Array<TInvoicingItem>;
   Client?: { id?: number; company_name?: string; RNC?: string; name?: string };
@@ -174,9 +174,10 @@ export type TInvoice = {
 };
 
 export type TBash = {
-  id?:number
+  id?: number
   start?: number
-  end?: number 
+  end?: number
+  expiration_date?: string
   Voucher_Type?: {
     name?: string,
     id?: number
@@ -199,7 +200,7 @@ export type TEquipment = {
   Operator?: { first_name: string; last_name: string; id: number };
   Projects?: [
     {
-      Projects:{
+      Projects: {
         id: number
       }
     }

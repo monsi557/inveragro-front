@@ -3,7 +3,8 @@ import { createBashVoucher, getAllBashVoucher } from "@/api/vouchers";
 import { IconDropdown } from "@/components";
 import { TBash } from "@/types";
 import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
-import { Card, CardBody, CardHeader, Input, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Pagination, Button, Select, SelectItem } from "@nextui-org/react";
+import { DateValue, parseDate } from "@internationalized/date";
+import { Card, CardBody, CardHeader, Input, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Pagination, Button, Select, SelectItem, DatePicker } from "@nextui-org/react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Key, useCallback, useMemo, useState, type ReactNode } from "react";
@@ -22,10 +23,10 @@ export default function ContextListPage(): ReactNode {
   const [queryValue] = useState("");
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
   const [start, setStart] = useState('')
-  
+
   const [end, setEnd] = useState('')
   const [voucherType, setVoucherType] = useState('')
-  const [date, setDate] = useState("")
+  const [date, setDate] = useState<DateValue>(parseDate("2024-04-04"));
 
 
 
@@ -42,21 +43,26 @@ export default function ContextListPage(): ReactNode {
   });
 
   // Constants
-
   const pages: number = Math.ceil(flatData.length / showingItems);
 
   // Functions
+  console.log(date ? date.toDate("America/Santo_Domingo") : "---")
+
   const createBashVouchers = async () => {
     if (Number(start) >= Number(end)) {
       toast.error("El parametro final debe ser mayor que inicio")
-    } else {
 
-      console.log(date)
+    } else if (date === undefined) {
+      toast.error("Seleccion una fecha de expiracion")
+    }
+    else {
+
       const data = {
-
+        expiration_date: date.toDate("America/Santo_Domingo"),
         start: Number(start),
         end: Number(end),
         voucher_type_id: Number(voucherType)
+
       }
       toast.promise(createBashVoucher(data), {
         loading: t("loading"),
@@ -99,14 +105,21 @@ export default function ContextListPage(): ReactNode {
     {
       key: "Voucher_Type",
       label: "Tipo"
+    },
+    {
+      key: "expiration_date",
+      label: "Fecha de expiración"
     }
   ];
+
 
 
   const renderCell = useCallback((item: TBash, columnKey: Key) => {
     switch (columnKey) {
       case "Voucher_Type":
         return <p>{item?.Voucher_Type?.name}</p>
+      case "expiration_date":
+        return <p> {item[columnKey] ? item[columnKey]?.slice(0, 10) : ""}</p>
       default:
         return <p>{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
@@ -235,7 +248,6 @@ export default function ContextListPage(): ReactNode {
       <p>{t("sw_nf")}</p>
     );
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
-
   return (
     <>
       <Card className="mb-5">
@@ -289,8 +301,8 @@ export default function ContextListPage(): ReactNode {
 
         </CardHeader>
         <CardBody>
-        
-      
+
+
           <Select
 
             label={t("select_type")}
@@ -322,10 +334,12 @@ export default function ContextListPage(): ReactNode {
             setEnd(value)
           }} />
           <br />
-          <Input placeholder="Fecha de Vencimiento" type="number" onChange={(e) => {
+          {/* <Input placeholder="Fecha de Vencimiento" type="number" onChange={(e) => {
             setDate(e.target.value)
-          }} />
-              <br/>
+          }} /> */}
+          <DatePicker
+            label="Fecha de Vencimiento" value={date} onChange={setDate} />
+          <br />
           <Button color="primary" onPress={createBashVouchers}>
             {t("create")} {t("vouchers")}
           </Button>

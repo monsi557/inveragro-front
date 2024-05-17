@@ -155,7 +155,7 @@ export default function App() {
 
       </section>
     </div>
-    <Button color="primary" onPress={voidRefetch} className="my-4" variant="ghost" style={{ marginRight: 10 }} >
+    <Button color="primary" onPress={voidRefetch} className="my-4 mr-4" variant="ghost"  >
       {t("search")}
     </Button>
     <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets, project: projecto, total: total })} className="my-4" variant="ghost">
