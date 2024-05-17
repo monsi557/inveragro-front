@@ -2,7 +2,7 @@ import { Key, ReactNode, useCallback, useMemo, useState } from "react";
 import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Select, SelectItem } from "@nextui-org/react";
 
 
-import { commonPrice, useLang, useTablePagination } from "@/utils";
+import { commonPrice, printReport, useLang, useTablePagination } from "@/utils";
 
 //import { useNavigate } from "react-router-dom";
 import { reportSales } from "@/api/invoicing";
@@ -11,6 +11,8 @@ import SelectDay from "@/components/common/SelectDay";
 import SelectYear from "@/components/common/SelectYear";
 import { getProjecSelector } from "@/api/selector";
 import { useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
+import { es } from 'date-fns/locale';
 //import { useNavigate } from "react-router-dom";
 
 
@@ -25,7 +27,8 @@ export default function App() {
     start_year: 1700,
     end_day: 1,
     end_mounth: 1,
-    end_year: 3025
+    end_year: 3025,
+    project_id: undefined
   });
   // Hooks
   ///const nav = useNavigate();
@@ -76,6 +79,15 @@ export default function App() {
   }, [page, flatData, showingItems]);
 
 
+  let total = 0
+  const elemets = (items.map((item) => {
+    const nombreDelMes = format(new Date(2024, Number(item?.mounth), - 1, 1), 'MMMM', { locale: es });
+    const toPrint = [item?.year, nombreDelMes, commonPrice(Number(item.total))]
+    total = Number(item.total) + total
+    return toPrint
+  }))
+
+
   const changeFilter = (propiedad: any, value: any) => {
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
     const payloadata = {
@@ -116,6 +128,7 @@ export default function App() {
   }, []);
 
 
+  const projecto = queryValue?.project_id ? projects?.find((pj) => pj.id === Number(queryValue?.project_id)) : undefined
 
   return (<>
     <div>
@@ -153,8 +166,11 @@ export default function App() {
 
       </section>
     </div>
-    <Button color="primary" onPress={voidRefetch} className="my-4" variant="ghost">
+    <Button color="primary" onPress={voidRefetch} className="my-4 mr-4" variant="ghost">
       {t("search")}
+    </Button>
+    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets, project: projecto, total: total })} className="my-4" variant="ghost">
+      {t("print")}
     </Button>
     <Table
       aria-label="Example table with client side pagination"
