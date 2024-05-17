@@ -92,6 +92,18 @@
   transition-timing-function: ease;
   transition-property: transform, background;
 }
+.log-img-7 {
+  background-image: url("/statics/login-images/7.jpg");
+  transition: ease-in;
+  background-size: cover;
+  will-change: transform;
+  transition-duration: 1s;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  transition-timing-function: ease;
+  transition-property: transform, background;
+}
 
 /* width */
 ::-webkit-scrollbar {

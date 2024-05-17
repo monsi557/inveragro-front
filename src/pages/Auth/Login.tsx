@@ -24,13 +24,14 @@ export default function LoginPage(): ReactNode {
   });
 
   // State
+  // @ts-ignore
   const [CurrLogoIdx, setCurrLogoIdx] = useState(1);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [selected, setSelected] = useState<any | null | undefined>("login");
 
   // Constants
-  const totalClass = `flex flex-col items-center flex-auto min-w-0 duration-1000 log-img-${CurrLogoIdx} bg-background sm:flex-row md:items-start sm:justify-center md:justify-start`;
+  const totalClass = `flex flex-col items-center flex-auto min-w-0 duration-1000 log-img-7 bg-background sm:flex-row md:items-start sm:justify-center md:justify-start`;
 
   // Functions
   async function handleLog(data: LoginFormType): Promise<void> {
@@ -97,7 +98,7 @@ export default function LoginPage(): ReactNode {
                 <div className="flex flex-col justify-center gap-1">
                   <div className="flex justify-center">
                     <Image
-                      src="/statics/logos/lg.jpg"
+                      src="/statics/logos/accounting.png"
                       alt="Company Logo Image"
                       loading="lazy"
                       height={180}

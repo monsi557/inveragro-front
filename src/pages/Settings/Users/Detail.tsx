@@ -137,7 +137,6 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   useEffect(() => {
-    console.log(routes)
     if (data && !isFetching) {
       setValue("id", id);
       setValue("email", data.email ?? "");
