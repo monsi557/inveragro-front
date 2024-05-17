@@ -2,6 +2,7 @@ import { useRef, useState, useEffect, type ReactElement } from "react";
 import MobileSidebar from "./MobileSidebar.tsx";
 import SidebarItem from "./SidebarItem.tsx";
 import { NavLink } from "react-router-dom";
+// @ts-ignore
 import { Image } from "@nextui-org/react";
 
 import type { ISidebarProps } from "@/types";
@@ -56,7 +57,7 @@ export default function Sidebar({ isOpen, handle, options = [], onOpen }: ISideb
                 height={50}
                 loading="lazy"
                 alt="App Image"
-                src="/statics/logos/lg.jpg"
+                src="/statics/logos/accounting.png"
                 className="overflow-hidden transition-all"
               />
             </NavLink>
