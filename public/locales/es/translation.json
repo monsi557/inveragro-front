@@ -175,7 +175,7 @@
      "Out of Stock": "Agotado",
      "reset_form": "Reiniciar Formulario",
      "Home": "Inicio",
-     "home":"Inicio",
+     "home": "Inicio",
      "Profile": "Perfil",
      "List": "Lista",
      "total": "Total",
@@ -357,5 +357,7 @@
      "settings_area": "Area",
      "settings_projects": "Ajustes de projectos",
      "settings_equipment": "Ajustes de equipo",
-     "settings_invoices": "Comprobantes"
+     "settings_invoices": "Comprobantes",
+     "report_profit": "Reporte de Beneficio",
+     "sells":"Ventas"
 }

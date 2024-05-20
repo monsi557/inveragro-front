@@ -8,7 +8,7 @@ import { commonPrice, printReport, useLang, useTablePagination } from "@/utils";
 import SelectMonth from "@/components/common/SelectMonth";
 import SelectDay from "@/components/common/SelectDay";
 import SelectYear from "@/components/common/SelectYear";
-import { reportShopping } from "@/api/pucharshing";
+import { reportProfit } from "@/api/pucharshing";
 import { useQuery } from "@tanstack/react-query";
 import { getProjecSelector } from "@/api/selector";
 import { format } from 'date-fns';
@@ -42,10 +42,11 @@ export default function App() {
 
   // Queryed Hooks
   const { flatData, refetch } = useTablePagination<any>({
-    queryKey: ["PayrollCommonList", queryValue],
-    queryCaller: (pageParam: number) => reportShopping(pageParam, queryValue),
+    queryKey: ["ProfitCommonList", queryValue],
+    queryCaller: (pageParam: number) => reportProfit(pageParam, queryValue),
   });
 
+  console.log(flatData)
   const { data: projects, isLoading: projectsLoading } = useQuery({
     queryKey: ["select-projectSelector"],
     queryFn: getProjecSelector,
@@ -72,10 +73,11 @@ export default function App() {
   let total = 0
   const elemets = (items.map((item) => {
     const nombreDelMes = format(new Date(2024, Number(item?.mounth), - 1, 1), 'MMMM', { locale: es });
-    const toPrint = [item?.year, nombreDelMes, commonPrice(Number(item.total))]
+    const toPrint = [item?.year, nombreDelMes, item?.totalpurchase ? commonPrice(Number(item?.totalpurchase)) : "", item?.totaldop ? commonPrice(Number(item?.totaldop)) : "", commonPrice(Number(item.total))]
     total = Number(item.total) + total
     return toPrint
   }))
+  console.log(elemets)
 
   const changeFilter = (propiedad: any, value: any) => {
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
@@ -108,6 +110,12 @@ export default function App() {
         // @ts-ignore
         return <p className="text-center"> {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
 
+
+      case "mounth":
+        // console.log(item[columnKey])
+        const nombreDelMes = format(new Date(2024, Number(item?.mounth), - 1, 1), 'MMMM', { locale: es });
+        return <p>{nombreDelMes}</p>
+
       case "total":
         return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
 
@@ -120,7 +128,7 @@ export default function App() {
 
   return (<>
     <div>
-      <p className="text-xl font-medium leading-tight">{t("report_shopping")}</p>
+      <p className="text-xl font-medium leading-tight">{t("report_profit")}</p>
 
     </div>
     <br />
@@ -158,7 +166,7 @@ export default function App() {
     <Button color="primary" onPress={voidRefetch} className="my-4 mr-4" variant="ghost"  >
       {t("search")}
     </Button>
-    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets, project: projecto, total: total })} className="my-4" variant="ghost">
+    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("purcharsing"), t("sells"), t("total")]], body: elemets, project: projecto, total: total })} className="my-4" variant="ghost">
       {t("print")}
     </Button>
     <Table
@@ -184,6 +192,8 @@ export default function App() {
       <TableHeader>
         <TableColumn key="year">{t("year")}</TableColumn>
         <TableColumn key="mounth">{t("month")}</TableColumn>
+        <TableColumn key="totalpurchase">{t("purcharsing")}</TableColumn>
+        <TableColumn key="totaldop">{t("sells")}</TableColumn>
         <TableColumn key="total">{t("total")}</TableColumn>
       </TableHeader>
       <TableBody items={items}>

@@ -296,6 +296,7 @@
      "currency_rate":"Currency rate",
      "select_method_pay":"Select method pay",
      "select_type": "Select type",
-     "select_client": "Select client"
+     "select_client": "Select client",
+     "report_profit": "Report profit"
      
 }

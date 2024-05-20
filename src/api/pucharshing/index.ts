@@ -70,3 +70,16 @@ export async function reportShopping(csr?: number, data?: any) {
   if (error) throw new Error(error.message);
   return response;
 }
+
+export async function reportProfit(csr?: number, data?: any) {
+   
+  const [response, error] = await appFetch<any>({
+    httpMethod: "POST",
+    uri: `Pucharshing/Profit?currPage=${csr}`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  console.log(response, error) 
+  if (error) throw new Error(error.message);
+  return response;
+}

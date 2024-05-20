@@ -87,7 +87,7 @@ export const TOTAL_MENU_OPTIONS: Array<IMenuOption> = [
       { route: "/Accounting/Payable", icon: "payroll", title: "Accounts payable" },
       { route: "/Reporting/Sales", icon: "reporting", title: "Sales Reporting" },
       { route: "/Reporting/Shopping", icon: "reporting", title: "Purchasing Report" },
-      // { route: "/Reporting/Profit", icon: "reporting", title: "Profit Report" },
+      { route: "/Reporting/Profit", icon: "reporting", title: "Profit Report" },
     ],
   },
   {
