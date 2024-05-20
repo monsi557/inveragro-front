@@ -77,7 +77,6 @@ export default function App() {
     total = Number(item.total) + total
     return toPrint
   }))
-  console.log(elemets)
 
   const changeFilter = (propiedad: any, value: any) => {
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados

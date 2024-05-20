@@ -319,7 +319,7 @@
      "select_type": "Selecione tipo",
      "ammount": "Cantidad",
      "extra_hours_percentual": "Horas extras al 35%",
-     "extra_hours_unitary": "Horas exteas normales",
+     "extra_hours_unitary": "Horas extras normales",
      "total_payment_ammount": "Cantidad total de ingresos",
      "select_client": "Seleccione un Cliente",
      "date": "Fecha",
