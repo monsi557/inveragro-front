@@ -61,7 +61,8 @@ export default function ContextDetailsPage(): ReactNode {
   const [operatorName, setOperatorName] = useState("");
   const [isLoading, setIsLoading] = useState(isFetching);
   const [selectedValue, setSelectedValue] = useState("1");
-  const [selectProjects, setSelectedProject] = useState<Selection>(new Set([]));
+  // @ts-ignore
+  const [selectProjects, setSelectedProject] = useState<Selection>(new Set([""]));
 
 
   function handleManifest(data: EquipmentFormType) {
