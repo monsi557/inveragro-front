@@ -31,7 +31,7 @@ import { ReactNode, useState } from "react";
 import { format } from "date-fns";
 
 
-export default function PritnerModal({ t, billData, voucher, show, setShow, date, }: IBillingModalProps): ReactNode {
+export default function PritnerModal({ t, billData, voucher, show, setShow, date, isItbisConstruction }: IBillingModalProps): ReactNode {
   // Hooks
   const { isOpen, onOpenChange } = useDisclosure();
   const [showtaxes, setShowtaxes] = useState(true)
@@ -128,7 +128,12 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
   function reemplazarUltimosNumeros(nuevoValor: any) {
     const vlength = nuevoValor.length
     const cadena = "B0100000000"
-
+    if (vlength == 1) {
+      return cadena.replace(/\d{1}$/, nuevoValor);
+    }
+    if (vlength == 2) {
+      return cadena.replace(/\d{2}$/, nuevoValor);
+    }
     if (vlength == 3) {
       return cadena.replace(/\d{3}$/, nuevoValor);
     }
@@ -140,9 +145,9 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
   }
 
   function reemplazarPrimerosCaracteres(cadena: any, nuevoValor: any) {
+    console.log(cadena)
     return nuevoValor + cadena.slice(3);
   }
-
   let numVoucher = reemplazarUltimosNumeros(voucher)
 
   const currency = billData?.currency_type_id
@@ -151,7 +156,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     fechaVencimiento = "31/12/2024"
   }
 
-
+console.log(isItbisConstruction)
   async function doPress() {
     const doc = new jsPDF()
     const it = billData?.content !== undefined ? billData?.content.map((e) => {
@@ -219,6 +224,12 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       columnStyles: {
         0: {
           cellWidth: 20
+        },
+        1: {
+          cellWidth:60
+        },
+        2: {
+          cellWidth:60
         }
 
       },
@@ -255,9 +266,15 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.setFontSize(8);
 
     if (showtaxes) {
-      doc.text(t("ITBIS de la Dirección Técnica, De acuerdo norma 7-07"), 35, 265)
+      doc.text(t("ITBIS"), 35, 265)
       doc.text(t("% 18"), 110, 265)
       doc.text(String(billData?.iTbis), 170, 265)
+    }
+    
+    if (isItbisConstruction) {
+      doc.text(t("ITBIS de la Dirección Técnica, De acuerdo norma 7-07"), 35, 270)
+      doc.text(t("% 10"), 110, 270)
+      doc.text(String(billData?.iTbisConstruction), 170, 270)
     }
 
     //font

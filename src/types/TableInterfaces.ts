@@ -60,6 +60,7 @@ export type TClients = {
   contact_email?: string;
   contact_phone?: string;
   Document_Type?: TGIdNamePair;
+  comment?:string;
 };
 
 export type TSuppliers = {
@@ -98,6 +99,7 @@ export type TPucharshing = {
   method_type_id?: any
   others: number
   isformal?: boolean
+  rnc?:string
 };
 
 export type TUsers = {
@@ -168,8 +170,10 @@ export type TInvoice = {
   Client?: { id?: number; company_name?: string; RNC?: string; name?: string };
   Created_by?: { first_name?: string; last_name?: string; };
   currency_type_id?: number;
-  invoice_date?: Date;
+  invoice_date?: any;
   Project?: TProjects
+  voucher_id?: number
+  rnc?: string
 
 };
 

@@ -136,8 +136,8 @@ export default function ContextDetailsPage(): ReactNode {
     const extra_hours_unitary = extraHour > 0 ? salaryHour * extraHour : 0
     const extra_hours_percentual = extraHour35 > 0 ? salaryHour * extraHour35 * 1.35 : 0
     const total_income = Number(salary) * (payload.ammount ? Number(payload.ammount) : 0) + extra_hours_percentual + extra_hours_unitary
-    const afp = Number(total_income) * 0.0287
-    const ars = Number(total_income) * 0.0304
+    const afp = !typecalc ? Number(salary) * 0.0287 : Number(total_income) * 0.0287
+    const ars = !typecalc ? Number(salary) * 0.0304 : Number(total_income) * 0.0304
 
     const monthlySalary = !typecalc ? (Number(salary) - afp - ars) : (Number(total_income) - afp - ars)
     const salarynetYear = monthlySalary * 12
@@ -269,6 +269,8 @@ export default function ContextDetailsPage(): ReactNode {
 
   return (
     <section className="text-foreground">
+      <p className="text-xl font-medium leading-tight">{t("payroll")}</p>
+      <br />
       <section className="flex justify-between gap-4 mb-2">
         <div className="flex gap-2 mt-2 font-bold">
           <p>{t("status")} :</p>

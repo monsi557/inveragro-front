@@ -297,6 +297,10 @@
      "select_method_pay":"Select method pay",
      "select_type": "Select type",
      "select_client": "Select client",
-     "report_profit": "Report profit"
+     "report_profit": "Report profit",
+     "client:":"Client",
+     "Cliente":"Client",
+     "view": "See",
+     "pay": "Pay"
      
 }

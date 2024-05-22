@@ -7,7 +7,7 @@ import jsPDF from "jspdf";
 import 'jspdf-autotable'
 import autoTable from 'jspdf-autotable'
 import { commonPrice } from "@/utils";
-import { format } from "date-fns";
+// import { format } from "date-fns";
 
 export default function CommonPrintableComponent(props: ICommonPrintable): ReactNode {
   const { isOpen, onOpenChange } = useDisclosure();
@@ -126,8 +126,8 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     },
 
   ];
-  const date = props.date ? new Date(props?.date) : new Date()
-  const fechaFormateada = format(date, 'dd/MM/yyyy')
+  // const date = props.date ? new Date(props?.date) : new Date()
+  // const fechaFormateada = format(date, 'dd/MM/yyyy')
   const doPress = () => {
 
 
@@ -152,7 +152,7 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     doc.setFontSize(10);
 
     doc.text("COMPROBANTE DE PAGO:", 15, 40);
-    doc.text(`FECHA: ${fechaFormateada}`, 105, 40);
+    doc.text(`FECHA: ${props?.date}`, 105, 40);
     // doc.text("NCF: B0100000283", 105, 40);
 
     doc.text("MIKROG INGENIERIA S.R.L", 15, 45);
@@ -206,7 +206,7 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     //     body: inv
     //   })
 
-    doc.save(`doc-${props.employee?.document}-${fechaFormateada}.pdf`)
+    doc.save(`doc-${props.employee?.document}-${props?.date}.pdf`)
   }
 
 

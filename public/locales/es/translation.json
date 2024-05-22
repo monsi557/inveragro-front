@@ -306,7 +306,7 @@
      "invoices": "Facturas",
      "Cash Payment": "Sin Credito (Efectivo)",
      "Payment on Credit - 15 Days": "15 días Pago a credito ",
-     "Payment on Credit - 30 Daus": "30 días Pago a credito",
+     "Payment on Credit - 30 Days": "30 días Pago a credito",
      "Payment on Credit - 45 Days": "45 días Pago a credito",
      "Payment on Credit - 60 Days": "60 días Pago a credito",
      "Payment on Credit - 90 Days": "90 días Pago a credito",
@@ -359,5 +359,9 @@
      "settings_equipment": "Ajustes de equipo",
      "settings_invoices": "Comprobantes",
      "report_profit": "Reporte de Beneficio",
-     "sells":"Ventas"
+     "sells":"Ventas",
+     "client:":"Cliente",
+     "view": "Ver",
+     "pay": "Pagar"
+     
 }

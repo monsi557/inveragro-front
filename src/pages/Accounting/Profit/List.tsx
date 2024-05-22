@@ -88,6 +88,7 @@ export default function App() {
   }
 
   const renderCell = useCallback((item: any, columnKey: Key) => {
+    console.log(columnKey)
     switch (columnKey) {
       case "Created_by":
         return <p className="text-center">{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
@@ -109,11 +110,16 @@ export default function App() {
         // @ts-ignore
         return <p className="text-center"> {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
 
-
       case "mounth":
         // console.log(item[columnKey])
         const nombreDelMes = format(new Date(2024, Number(item?.mounth), - 1, 1), 'MMMM', { locale: es });
         return <p>{nombreDelMes}</p>
+
+      case "totalpurchase":
+        return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
+
+      case "totaldop":
+        return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
 
       case "total":
         return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>

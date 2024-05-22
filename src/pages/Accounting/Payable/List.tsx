@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, printTable, useLang, useTablePagination } from "@/utils";
 import { IconDropdown } from "@/components";
 import { useNavigate } from "react-router-dom";
 import {
@@ -14,6 +14,10 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
+  Dropdown,
+  DropdownTrigger,
+  DropdownMenu,
+  DropdownItem,
 } from "@nextui-org/react";
 
 import type { GTableHeader, TPucharshing } from "@/types";
@@ -31,7 +35,6 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
-  const [mostrarLabel, setMostrarLabel] = useState(false);
 
   // Queryed Hooks
   const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TPucharshing>({
@@ -41,7 +44,8 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TPucharshing> = [
-    { uid: "id", name: t("id") },
+    { name: t("NCF"), uid: "voucher", },
+    { name: t("RNC"), uid: "rnc", },
     { uid: "Supplier", name: t("supplier") },
     //  {uid:"subTotal", name: t("Subtotal")},
 
@@ -55,8 +59,7 @@ export default function ContextListPage(): ReactNode {
 
   // Functions
 
-  const handleClickDerecho = (e: any, valor: number) => {
-    e.preventDefault(); // Evitar el comportamiento predeterminado del clic derecho
+  const updatePayable = (valor: any) => {
     // @ts-ignore
     toast.promise(updatePucharse({
       payment_type_id: 1
@@ -82,6 +85,7 @@ export default function ContextListPage(): ReactNode {
   }
 
   function rowClickHandler(k: Key) {
+
     nav(`/Pucharshing/${JSON.stringify({ val: k })}`, {
       unstable_viewTransition: true,
       preventScrollReset: true,
@@ -153,19 +157,29 @@ export default function ContextListPage(): ReactNode {
             startContent={<MagnifyingGlass size={20} />}
             onKeyDown={({ key }) => key === "Enter" && setQueryValue((_) => filterValue)}
           />
+
           <Button color="primary" onPress={onSearchClick} className="mt-1" variant="ghost">
             {t("search")}
           </Button>
         </div>
-        {/* <div className="hidden md:flex md:gap-2">
-          <PopTableFilter isFetching={isFetching} />
+        <div className="hidden md:flex md:gap-2">
+          <Button color="default" onPress={() => printTable({
+            head: [[t("NCF"), t("supplier"), t("create_time"), t("purchase_date"), t("Total")]],
+            body: items,
+
+          })}
+
+            variant="ghost">
+            {t("print")}
+          </Button>
+          {/* <PopTableFilter isFetching={isFetching} />
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
           <Button onPress={goCreate} startContent={<Plus size={20} />} color="primary" variant="ghost">
             {t("n_prl")}
-          </Button>
-        </div> */}
+          </Button> */}
+        </div>
         <div className="pt-1 md:hidden">
           <IconDropdown
             options={[
@@ -190,24 +204,35 @@ export default function ContextListPage(): ReactNode {
     switch (columnKey) {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
+
+      case "rnc":
+        console.log("llegos")
+        return <p>{item.Supplier?.document}</p>
       case "total":
         return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
       case "Payment_type":
-        if (item[columnKey]?.id === 1) {
-          //@ts-ignore
+        return (
+          <div>
+            <Dropdown>
+              <DropdownTrigger>
+                <Button variant="light">
+                  {
+                    item[columnKey]?.id === 1 ? <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(String(item[columnKey]?.name)) : ""}</p>
+                      :
+                      <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(String(item[columnKey]?.name)) : ""}</p>
+                  }
 
-          return <p className="cursor-pointer bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
-        } else {
-          //@ts-ignore
-          return <div className="relative" > <p onContextMenu={(e) => handleClickDerecho(e, item?.id)}  onMouseLeave={() => setMostrarLabel(false)} className="cursor-pointer bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>{mostrarLabel && (
-            <label
-              className="absolute bg-gray-200 px-2 py-1 rounded-md text-sm"
-              style={{ bottom: '100%', left: '50%', transform: 'translateX(-50%)' }}
-            >
-              Presione
-            </label>
-          )}</div>;
-        }
+
+                </Button>
+              </DropdownTrigger>
+              <DropdownMenu>
+
+                <DropdownItem onClick={() => rowClickHandler(Number(item?.id))}>{t("view")}</DropdownItem>
+                <DropdownItem onClick={(() => updatePayable(Number(item?.id)))} >{t("pay")}</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+          </div>
+        )
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
@@ -254,28 +279,34 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Payroll's Maintenance Table"
-      classNames={{ wrapper: "max-h-[382px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_prl")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <>
+      <p className="text-xl font-medium leading-tight">{t("Cuenta por Pagar")}</p>
+      <br/>
+      <Table
+        isCompact
+        topContent={topContent}
+        topContentPlacement="outside"
+        bottomContent={bottomContent}
+        onRowAction={rowClickHandler}
+        bottomContentPlacement="outside"
+        aria-label="Payroll's Maintenance Table"
+        classNames={{ wrapper: "max-h-[382px]" }}
+
+      >
+        <TableHeader columns={columns}>
+          {(column) => (
+            <TableColumn key={column.uid} className={column.className}>
+              {column.name}
+            </TableColumn>
+          )}
+        </TableHeader>
+        <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_prl")}>
+          {(item) => (
+            <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </>
+
   );
 }

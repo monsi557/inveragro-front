@@ -106,6 +106,21 @@ export async function updateInvoice(data?: InvoiceFormType, id?: string): TIncTy
   return response;
 }
 
+
+export async function updateMethodPay(data?: any, id?: string): TIncType<TInvoice> {
+
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "PATCH",
+    uri: `Invoices/UpdateMethodPay/${id}`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+
 export async function deleteInvoiceDOP(id?: string): TIncType<TInvoice> {
 
   if (id === "new") return {};

@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, printTableinvoice, useLang, useTablePagination } from "@/utils";
 import { getAllInvoice } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown, DetailsUSDInvoicingTable } from "@/components";
@@ -20,6 +20,7 @@ import {
 } from "@nextui-org/react";
 
 import type { GTableHeader, TInvoice } from "@/types";
+import { format } from "date-fns";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -42,11 +43,11 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TInvoice> = [
-    { name: t("inv_id"), uid: "id", },
+    { name: t("NCF"), uid: "voucher_id", },
     { name: t("client_name"), uid: "Client", },
     { name: t("billing_type"), uid: "Billing_type", },
     { name: t("total_ammount"), uid: "total_ammount", },
-    { name: t("has_discount"), uid: "total_discount", },
+    // { name: t("has_discount"), uid: "total_discount", },
     { name: t("created_by"), uid: "Created_by", },
     { name: t("invoice_date"), uid: "invoice_date", },
     { name: t("create_time"), uid: "create_time", },
@@ -139,6 +140,15 @@ export default function ContextListPage(): ReactNode {
         </div>
         <div className="hidden md:flex md:gap-2">
           {/* <PopOverFilters t={t} /> */}
+          <Button color="default" onPress={() => printTableinvoice({
+            head: [[t("NCF"), t("client_name"), t("invoice_date"), t("create_time"), t("total_ammount"),]],
+            body: items,
+
+          })}
+
+            variant="ghost">
+            {t("print")}
+          </Button>
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
@@ -180,23 +190,23 @@ export default function ContextListPage(): ReactNode {
       case "Payment_type":
         if (item[columnKey]?.id === 1) {
           //@ts-ignore
-          
-          return <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ?  t(item[columnKey]?.name) : ""}</p>;
+
+          return <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
         } else {
           //@ts-ignore
-          return <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ?  t(item[columnKey]?.name) : ""}</p>;
+          return <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
         }
 
       case "invoice_date":
         // @ts-ignore
-        return <p > {item[columnKey] ? (item[columnKey].slice(0, 10)) : ""}</p>;
+        return <p> {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
 
       case "create_time":
         // @ts-ignore
-        return <p > {item[columnKey] ? item[columnKey].slice(0, 10) : ""}</p>;
+        return <p > {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
 
-        case "total_ammount":
-          return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])): 0}</p>
+      case "total_ammount":
+        return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])) : 0}</p>
 
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
@@ -244,45 +254,48 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
-      <Tab key="DOP" title={t("DOP")}>
-        <Table
-          isCompact
-          topContent={topContent}
-          topContentPlacement="outside"
-          bottomContent={bottomContent}
-          onRowAction={rowClickHandler}
-          bottomContentPlacement="outside"
-          aria-label="Invoice's Maintenance Table"
-          classNames={{ wrapper: "max-h-[382px]" }}
+    <>
+      <p className="text-xl font-medium leading-tight">{t("invoicing")}</p>
+      <br />
+      <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
+        <Tab key="DOP" title={t("DOP")}>
+          <Table
+            isCompact
+            topContent={topContent}
+            topContentPlacement="outside"
+            bottomContent={bottomContent}
+            onRowAction={rowClickHandler}
+            bottomContentPlacement="outside"
+            aria-label="Invoice's Maintenance Table"
+            classNames={{ wrapper: "max-h-[382px]" }}
           // selectionMode="multiple"
           // onSelectionChange={(e)=>{
           //   console.log(e)
           // }}
-        >
-          <TableHeader columns={columns}>
-            {(column) => (
-              <TableColumn key={column.uid} className={column.className}>
-                {column.name}
-              </TableColumn>
-            )}
-          </TableHeader>
-          <TableBody items={items.filter((item) => item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
-            {(item) => (
-              <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </Tab>
-      <Tab key="USD" title={t("USD")}>
-        <DetailsUSDInvoicingTable
-          t={t}
-          nav={nav}
-          changeLang={changeLang}
-          isDisabled={false}
-          topContent={topContent}
-        />
-        {/* <Table
+          >
+            <TableHeader columns={columns}>
+              {(column) => (
+                <TableColumn key={column.uid} className={column.className}>
+                  {column.name}
+                </TableColumn>
+              )}
+            </TableHeader>
+            <TableBody items={items.filter((item) => item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+              {(item) => (
+                <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </Tab>
+        <Tab key="USD" title={t("USD")}>
+          <DetailsUSDInvoicingTable
+            t={t}
+            nav={nav}
+            changeLang={changeLang}
+            isDisabled={false}
+            topContent={topContent}
+          />
+          {/* <Table
           isCompact
           topContent={topContent}
           topContentPlacement="outside"
@@ -305,8 +318,10 @@ export default function ContextListPage(): ReactNode {
             )}
           </TableBody>
         </Table> */}
-      </Tab>
-    </Tabs>
+        </Tab>
+      </Tabs>
+    </>
+
 
   );
 }

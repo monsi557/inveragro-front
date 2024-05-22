@@ -138,6 +138,7 @@ export interface LocationState {
 
 export type TActionCommonBillings = {
   iTbis?: string;
+  iTbisConstruction?: string
   total?: string;
   order_id?: number;
   subTotal?: string;
@@ -158,5 +159,6 @@ export type TActionCommonBillings = {
   invoice_date?: any;
   method_type_id?:string;
   project_id?:number;
+  comment?:string
   
 };

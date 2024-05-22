@@ -62,6 +62,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
   const [isFormal, setIsFormal] = useState(true)
   const [isItbis, setIsItbis] = useState(true)
+  const [isItbisConstruction, setIsItbisConstruction] = useState(false)
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
     currency_type_id: 1,
@@ -143,7 +144,11 @@ export default function ContextDetailsPage(): ReactNode {
       project_id: Number(projectSelector),
       voucher_id: Number(voucher),
       method_type_id: Number(methodpaySelector),
-      isItbis: isItbis
+      iTbis: invoiceData.iTbis ? Number(invoiceData.iTbis) : 0,
+      iTbisConstruction: invoiceData.iTbisConstruction ? Number(invoiceData.iTbisConstruction) : 0,
+      isItbis: isItbis,
+      isItbisConstruction: isItbisConstruction,
+      comment: invoiceData?.comment
     }
 
     try {
@@ -287,19 +292,22 @@ export default function ContextDetailsPage(): ReactNode {
         setContent(items)
       }
       if (!isNew) {
+        console.log(data?.comment)
         setInvoiceData({
           ...invoiceData,
           clientData: data.Client,
           total: data.total_ammount,
           subTotal: data.subTotal !== undefined ? data.subtotal : 0,
           iTbis: data.iTbis !== undefined ? data?.iTbis : 0,
+          iTbisConstruction: data?.isItbisConstruction !== undefined ? data?.isItbisConstruction : 0,
           billing_type_id: data?.billing_type_id,
           payment_type_id: data?.payment_type_id,
           currency_type_id: data?.currency_type_id,
           rnc: data?.rnc,
           ClientId: !isNew ? data?.Client.id : 1,
           credit: data.credit,
-          invoice_date: data?.invoice_date.slice(0, 10)
+          invoice_date: data?.invoice_date.slice(0, 10),
+          comment: data?.comment
         })
         setProjectSelector(data.project_id)
         setMethodpaySelector(data.method_type_id)
@@ -316,6 +324,7 @@ export default function ContextDetailsPage(): ReactNode {
 
         setIsFormal(data?.billing_type_id === 2 ? false : true)
         setIsItbis(data?.isItbis !== undefined ? data?.isItbis : true)
+        setIsItbisConstruction(data?.isItbisConstruction !== undefined ? data?.isItbisConstruction : false)
         setIndirectCosts(indirec)
       }
     }
@@ -331,16 +340,21 @@ export default function ContextDetailsPage(): ReactNode {
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       const preSum = parseFloat(subTotal - discountable + "");
       let ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
+
       if (!isItbis) ITBIS = 0
+
+      let ITBISCONSTRICTION = ITBIS * 0.1
+      if (!isItbisConstruction) ITBISCONSTRICTION = 0
       setInvoiceData((old) => ({
         ...old,
         indirectCosts: indirectCosts,
+        iTbisConstruction: commonPrice(parseFloat(ITBISCONSTRICTION + "")),
         iTbis: commonPrice(parseFloat(ITBIS + "")),
         subTotal: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + subTotal + "")),
-        total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + preSum + ITBIS + "")),
+        total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + preSum + ITBIS + ITBISCONSTRICTION + "")),
       }));
     }
-  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis]);
+  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis, isItbisConstruction]);
   return (<>
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-2">
@@ -352,7 +366,7 @@ export default function ContextDetailsPage(): ReactNode {
           {editMode ? <Button color="danger" variant="bordered" onPress={onOpen}>
             {t("delete")}
           </Button> : ""}
-          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} setShow={setShow} show={show} />
+          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} isItbisConstruction={isItbisConstruction} setShow={setShow} show={show} />
           <IsEditButton
             t={t}
             is={editMode}
@@ -404,7 +418,7 @@ export default function ContextDetailsPage(): ReactNode {
         updateItemQty={updateItemQty}
 
       />
-
+    
       <section className="grid grid-cols-2 mt-2" dir="rtl">
         <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full" isBlurred>
           <CardHeader className="flex justify-between px-4">
@@ -432,6 +446,7 @@ export default function ContextDetailsPage(): ReactNode {
 
               </Checkbox>
             </div>
+
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("sub_total")}</label>
               <Input readOnly value={invoiceData.subTotal} dir="rtl" labelPlacement="outside" variant="bordered" />
@@ -453,6 +468,15 @@ export default function ContextDetailsPage(): ReactNode {
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("taxes")}</label>
               <Input readOnly value={invoiceData.iTbis} dir="rtl" labelPlacement="outside" variant="bordered" />
+            </div>
+            <div className="flex" dir="ltr">
+              <label>{t("Calcular el 10% del 18%")}</label>
+              <Checkbox isSelected={isItbisConstruction} onValueChange={setIsItbisConstruction}>
+
+              </Checkbox>
+            </div>
+            <div className="grid grid-cols-1" dir="ltr">
+              <Input readOnly value={invoiceData.iTbisConstruction} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
 
             <div className="grid grid-cols-2" dir="ltr">

@@ -159,6 +159,7 @@ export interface IBillingModalProps extends ITranslatableComponent {
   show?:any
   setShow?:any
   isItbis?:boolean;
+  isItbisConstruction?: boolean
   
 }
 

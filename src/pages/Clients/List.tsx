@@ -39,10 +39,10 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TClients> = [
-    { name: t("name"), uid: "name",  },
-    { name: t("document_id"), uid: "document",  },
-    { name: t("email"), uid: "email",  },
-    { name: t("contact_name"), uid: "contact_name",  },
+    { name: t("name"), uid: "name", },
+    { name: t("document_id"), uid: "document", },
+    { name: t("email"), uid: "email", },
+    { name: t("contact_name"), uid: "contact_name", },
     { name: t("phone"), uid: "phone_number", },
     { name: t("status"), uid: "Status", },
   ];
@@ -206,29 +206,34 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Table
-      isCompact
-      selectionMode="single"
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Client's Maintenance Table"
-      classNames={{ wrapper: "max-h-[390px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_cnt")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <>
+      <p className="text-xl font-medium leading-tight">{t("clients")}</p>
+      <br />
+      <Table
+        isCompact
+        selectionMode="single"
+        topContent={topContent}
+        topContentPlacement="outside"
+        bottomContent={bottomContent}
+        onRowAction={rowClickHandler}
+        bottomContentPlacement="outside"
+        aria-label="Client's Maintenance Table"
+        classNames={{ wrapper: "max-h-[390px]" }}
+      >
+        <TableHeader columns={columns}>
+          {(column) => (
+            <TableColumn key={column.uid} className={column.className}>
+              {column.name}
+            </TableColumn>
+          )}
+        </TableHeader>
+        <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_cnt")}>
+          {(item) => (
+            <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </>
+
   );
 }

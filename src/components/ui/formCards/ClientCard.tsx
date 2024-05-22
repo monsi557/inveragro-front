@@ -417,6 +417,13 @@ export default function ClientSideCard({ t,
                 // setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
               }} /> */}
 
+            <Input
+               value={invoiceData?.comment}
+            onChange={(e) => {
+              setInvoiceData({ ...invoiceData, comment: e.target.value })
+            }}
+              label={t("comentario")} dir="rtl" labelPlacement="outside" variant="bordered"
+            />
           </CardBody>
 
         </Card>

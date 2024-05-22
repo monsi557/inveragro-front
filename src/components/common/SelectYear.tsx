@@ -10,7 +10,7 @@ interface Year {
 // Generar un array de años desde 1900 hasta 3000
 const years: Year[] = [];
 
-for (let year = 1800; year <= 2050; year++) {
+for (let year = 2024; year <= 2050; year++) {
     years.push({ value: year, label: String(year) });
 }
 

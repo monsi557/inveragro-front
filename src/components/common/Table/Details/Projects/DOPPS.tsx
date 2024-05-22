@@ -20,6 +20,7 @@ import {
 import type { GTableHeader, ICommonDetailTableProps,  TPucharshing } from "@/types";
 
 import { getPurchaseProjectDOP } from "@/api/projects";
+import { format } from "date-fns";
 //import { IconDropdown } from "@/components";
 
 export default function DetailContextTable(props: ICommonDetailTableProps): ReactNode {
@@ -39,15 +40,15 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     queryCaller: (pageParam: number) => getPurchaseProjectDOP(id, pageParam),
   });
 
-
+  console.log(flatData)
   // Constants
   const columns: GTableHeader<TPucharshing> = [
-    { uid: "id", name: t("id") },
-    { uid: "Supplier", name: t("supplier") },
+    { uid: "voucher", name: t("NCF"), className:"text-center"},
+    { uid: "Supplier", name: t("supplier"), className:"text-center" },
     //  {uid:"subTotal", name: t("Subtotal")},
-    { uid: "create_time", name: t("create_time") },
-    { uid: "invoice_date", name: t("purchase_date") },
-    { uid: "total", name: t("Total") },
+  //  { uid: "create_time", name: t("create_time") },
+    { uid: "invoice_date", name: t("purchase_date"), className:"text-center" },
+    { uid: "total", name: t("Total"), className:"text-center" },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -103,11 +104,11 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   const renderCell = useCallback((item: TPucharshing, columnKey: Key) => {
     switch (columnKey) {
       case "Supplier":
-        return <p>{item[columnKey]?.name}</p>
+        return <p className="text-center">{item[columnKey]?.name}</p>
       case "invoice_date":
-        return <p> {new Date(item[columnKey]).toDateString()}</p>
+        return <p className="text-center"> {item[columnKey] ? format(item[columnKey], 'dd/MM/yyyy') : ""}</p>;
       default:
-        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p className="text-center" >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

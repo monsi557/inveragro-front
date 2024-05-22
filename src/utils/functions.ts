@@ -4,10 +4,10 @@ import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import Cookies from "universal-cookie";
 
-import type { ErrorObj, FetchTypeData, IGPAP, IMenuOption, IUser, Repl, TAsyncIncResolver } from "@/types";
+import type { ErrorObj, FetchTypeData, IGPAP, IMenuOption, IUser, Repl, TAsyncIncResolver, TSuppliers } from "@/types";
 import type { InfiniteData } from "@tanstack/react-query";
 import type { RouteObject } from "react-router-dom";
-import type { TFunction } from "i18next";
+import { type TFunction } from "i18next";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import jsPDF from "jspdf";
@@ -323,8 +323,226 @@ interface PrinType {
   project?: any;
   total: number
 }
+
+interface PrinTypePurcharse {
+  head?: RowInput[]
+  body?: any
+  clientData?: TSuppliers
+  billData?: any;
+  total?: any
+  voucher?: string
+  purcharse?: any
+  others?: any,
+  date?: any,
+  currency?: any
+}
+
+export function printPurcharshing({ head, clientData, billData, voucher, others, purcharse, date, currency }: PrinTypePurcharse) {
+  const doc = new jsPDF()
+
+  const content = billData.map((e: any) => {
+    return [e?.quantity, e?.name, e?.description, e.singlePrice, e.total]
+  })
+
+  console.log(purcharse)
+  doc.addImage(img, 'JPEG', 15, 15, 55, 13);
+  doc.setFontSize(10);
+
+  // doc.text(`Comprobante: ${"B" + String(voucher)}`, 155, 10)
+
+
+  doc.text(`Fecha: ${format(date, 'dd/MM/yyyy')}`, 150, 25);
+  //doc.text(`Valida hasta: ${fechaVencimiento}`, 140, 30);
+
+
+
+  //doc.text("Factura con credito fiscal:", 15, 40);
+  doc.text(`NCF:  ${voucher}`, 105, 40);
+
+  doc.text("MIKROG INGENIERIA S.R.L", 15, 45);
+  doc.text(`SUPLIDOR: ${clientData?.name}`, 105, 45);
+
+  doc.text("RNC: 131389767", 15, 50);
+  doc.text(`DOC: ${clientData?.document}`, 105, 50);
+
+  doc.text("Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste", 15, 55);
+  doc.text(`CONTACTO: ${clientData?.contact_phone}`, 105, 55);
+
+  doc.text("E-Mail: mikrogingenieria@hotmail.com", 15, 60);
+  doc.text(`E-Mail: ${clientData?.email}`, 105, 60);
+
+  doc.text("Tel.: 829-893-9219; Cel: 829-855-8649", 15, 65);
+  doc.text(`Tel: ${clientData?.phone_number}`, 105, 65);
+
+  autoTable(doc, {
+    headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+    bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
+    columnStyles: {
+      0: {
+        cellWidth: 20
+      },
+      1: {
+        cellWidth: 60
+      },
+      2: {
+        cellWidth: 60
+      }
+
+    },
+    theme: "plain",
+    margin: { top: 80, bottom: 0 },
+    head: head,
+    body: content
+  })
+
+  // if (show) {
+  //   autoTable(doc, {
+  //     headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+  //     bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.2 }, cellWidth: "wrap" },
+  //     margin: { top: 0 },
+  //     theme: "plain",
+  //     head: [["Costos Indirectos", "Cant.", "Unidad", "Costo", "Total"]],
+  //     body: inv
+
+  //   })
+  // }
+
+  doc.setFontSize(10.5);
+
+  doc.text(`Moneda: ${currency === 1 ? "DOP" : "US"}`, 145, 245)
+  doc.text("Descuentos:", 145, 250)
+  doc.text(`${others}`, 170, 250)
+
+  doc.text("Itbis:", 145, 255)
+  doc.text(`${purcharse?.ITbis}`, 170, 255)
+
+
+
+
+
+  //font
+  doc.setFontSize(8);
+
+  // if (showtaxes) {
+  //   doc.text(t("ITBIS"), 35, 265)
+  //   doc.text(t("% 18"), 110, 265)
+  //   doc.text(String(billData?.iTbis), 170, 265)
+  // }
+
+  // if (isItbisConstruction) {
+  //   doc.text(t("ITBIS de la Dirección Técnica, De acuerdo norma 7-07"), 35, 270)
+  //   doc.text(t("% 10"), 110, 270)
+  //   doc.text(String(billData?.iTbisConstruction), 170, 270)
+  // }
+
+  //font
+  doc.setFont("", "", 700)
+
+  // doc.setDrawColor(100, 0, 0);
+  doc.line(15, 275, 190, 275)
+
+
+  doc.setLineWidth(0.4);
+  // doc.line(14.1, 80, 14.1, 100);
+  // doc.line(196, 80, 196, 100);
+
+  doc.setFontSize(11);
+  doc.text("TOTAL:", 110, 280)
+  doc.text(String(purcharse?.subtotal), 170, 280)
+
+  doc.save(`Compra.pdf`)
+}
+
+interface PrinTypeTable {
+  head?: RowInput[]
+  body?: any
+
+}
+
+export function printTable({ head, body }: PrinTypeTable) {
+  let total = 0
+  const content = body.map((e: any) => {
+    total = Number(e.total) + total
+    return [e?.voucher, e?.Supplier?.name, e?.create_time ? format(e?.create_time, 'dd/MM/yyyy') : '', e?.invoice_date ? format(e?.invoice_date, 'dd/MM/yyyy') : '', e?.total]
+  })
+  const doc = new jsPDF()
+  doc.addImage(img, 'JPEG', 15, 15, 55, 13);
+  doc.setFontSize(10);
+
+  doc.text("MIKROG INGENIERIA S.R.L", 15, 45);
+
+  doc.text("RNC: 131389767", 15, 50);
+
+  doc.text("Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste", 15, 55);
+
+  doc.text("E-Mail: mikrogingenieria@hotmail.com", 15, 60);
+
+  doc.text("Tel.: 829-893-9219; Cel: 829-855-8649", 15, 65);
+
+  autoTable(doc, {
+    headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+    bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
+    columnStyles: {
+      0: {
+        cellWidth: 40
+      }
+
+    },
+    theme: "plain",
+    margin: { top: 80, bottom: 0 },
+    head: head,
+    body: content
+  })
+
+  doc.text("TOTAL", 110, 280)
+  doc.text(String(commonPrice(total)), 170, 280)
+
+  doc.save(`Listado.pdf`)
+}
+
+export function printTableinvoice({ head, body }: PrinTypeTable) {
+  let total = 0
+  const content = body.map((e: any) => {
+    total = Number(e?.total_ammount) + total
+    return [e?.voucher_id, e?.Client?.name, e?.invoice_date ? format(e?.invoice_date, 'dd/MM/yyyy') : '', e?.create_time ? format(e?.create_time, 'dd/MM/yyyy') : '', e?.total_ammount ? commonPrice(e?.total_ammount) : 0,]
+  })
+  const doc = new jsPDF()
+  doc.addImage(img, 'JPEG', 15, 15, 55, 13);
+  doc.setFontSize(10);
+
+  doc.text("MIKROG INGENIERIA S.R.L", 15, 45);
+
+  doc.text("RNC: 131389767", 15, 50);
+
+  doc.text("Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste", 15, 55);
+
+  doc.text("E-Mail: mikrogingenieria@hotmail.com", 15, 60);
+
+  doc.text("Tel.: 829-893-9219; Cel: 829-855-8649", 15, 65);
+
+  autoTable(doc, {
+    headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+    bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
+    columnStyles: {
+      0: {
+        cellWidth: 40
+      }
+
+    },
+    theme: "plain",
+    margin: { top: 80, bottom: 0 },
+    head: head,
+    body: content
+  })
+
+  doc.text("TOTAL", 110, 280)
+  doc.text(String(commonPrice(total)), 170, 280)
+
+  doc.save(`Listado.pdf`)
+}
+
+
 export function printReport({ head, body, project, total }: PrinType) {
-  console.log(body)
   const doc = new jsPDF()
   doc.addImage(img, 'JPEG', 15, 15, 55, 13);
   doc.setFontSize(10);

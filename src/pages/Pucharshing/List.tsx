@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, printTable, useLang, useTablePagination } from "@/utils";
 import { getAllPucharshing } from "@/api/pucharshing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown } from "@/components";
@@ -18,6 +18,7 @@ import {
 } from "@nextui-org/react";
 
 import type { GTableHeader, TPucharshing } from "@/types";
+import { format } from "date-fns";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -37,10 +38,10 @@ export default function ContextListPage(): ReactNode {
     queryCaller: (pageParam: number) => getAllPucharshing(pageParam, queryValue),
   });
 
-  console.log(hasNextPage)
+  console.log(flatData)
   // Constants
   const columns: GTableHeader<TPucharshing> = [
-    { uid: "id", name: t("id") },
+    { uid: "voucher", name: t("NCF") },
     { uid: "Supplier", name: t("supplier") },
     //  {uid:"subTotal", name: t("Subtotal")},
     { uid: "create_time", name: t("create_time") },
@@ -60,7 +61,7 @@ export default function ContextListPage(): ReactNode {
       payment_type_id: 1
     }, String(valor)), {
       loading: t("loading"),
-      error: (err:any) => {
+      error: (err: any) => {
         console.log(err);
         return "Hubo un error"
       },
@@ -151,6 +152,15 @@ export default function ContextListPage(): ReactNode {
         </div>
         <div className="hidden md:flex md:gap-2">
           {/* <PopOverFilters t={t} /> */}
+          <Button color="default" onPress={() => printTable({
+            head: [[t("NCF"), t("supplier"), t("create_time"), t("purchase_date"), t("Total")]],
+            body: items,
+
+          })}
+
+            variant="ghost">
+            {t("print")}
+          </Button>
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
@@ -183,22 +193,22 @@ export default function ContextListPage(): ReactNode {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
       case "create_time":
-        return <p> {(item[columnKey].slice(0, 10))}</p>
+        return <p > {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
       case "invoice_date":
-        return <p> {item[columnKey].slice(0, 10)}</p>
+        return <p > {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
 
       case "total":
-        return <p>{ item[columnKey]  ? commonPrice(item[columnKey]) : "0"}</p>
+        return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
 
-        case "Payment_type":
-          if (item[columnKey]?.id === 1) {
-            //@ts-ignore
-  
-            return <p onContextMenu={(e) => handleClickDerecho(e, item?.id)} className="cursor-pointer bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
-          } else {
-            //@ts-ignore
-            return <p onContextMenu={(e) => handleClickDerecho(e, item?.id)} className="cursor-pointer bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
-          }
+      case "Payment_type":
+        if (item[columnKey]?.id === 1) {
+          //@ts-ignore
+
+          return <p onContextMenu={(e) => handleClickDerecho(e, item?.id)} className="cursor-pointer bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
+        } else {
+          //@ts-ignore
+          return <p onContextMenu={(e) => handleClickDerecho(e, item?.id)} className="cursor-pointer bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
+        }
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
@@ -245,28 +255,33 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      classNames={{ wrapper: "max-h-[382px]" }}
-      aria-label="Purchashing's Maintenance Table"
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_pcr")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <>
+      <p className="text-xl font-medium leading-tight">{t("purcharshing")}</p>
+      <br />
+      <Table
+        isCompact
+        topContent={topContent}
+        topContentPlacement="outside"
+        bottomContent={bottomContent}
+        onRowAction={rowClickHandler}
+        bottomContentPlacement="outside"
+        classNames={{ wrapper: "max-h-[382px]" }}
+        aria-label="Purchashing's Maintenance Table"
+      >
+        <TableHeader columns={columns}>
+          {(column) => (
+            <TableColumn key={column.uid} className={column.className}>
+              {column.name}
+            </TableColumn>
+          )}
+        </TableHeader>
+        <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_pcr")}>
+          {(item) => (
+            <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </>
+
   );
 }

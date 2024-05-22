@@ -39,11 +39,11 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TEquipment> = [
-    { name: t("model"), uid: "model",  },
+    { name: t("model"), uid: "model", },
     { name: t("brand"), uid: "brand", },
-    { name: t("year"), uid: "Year",  },
-    { name: t("chasis"), uid: "chasis_number",  },
-    { name: t("plate"), uid: "plate",  },
+    { name: t("year"), uid: "Year", },
+    { name: t("chasis"), uid: "chasis_number", },
+    { name: t("plate"), uid: "plate", },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -206,29 +206,34 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Table
-      isCompact
-      selectionMode="single"
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      classNames={{ wrapper: "max-h-[390px]" }}
-      aria-label="Equipment's Maintenance Table"
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_eqt")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <>
+      <p className="text-xl font-medium leading-tight">{t("equipments")}</p>
+      <br />
+      <Table
+        isCompact
+        selectionMode="single"
+        topContent={topContent}
+        topContentPlacement="outside"
+        bottomContent={bottomContent}
+        onRowAction={rowClickHandler}
+        bottomContentPlacement="outside"
+        classNames={{ wrapper: "max-h-[390px]" }}
+        aria-label="Equipment's Maintenance Table"
+      >
+        <TableHeader columns={columns}>
+          {(column) => (
+            <TableColumn key={column.uid} className={column.className}>
+              {column.name}
+            </TableColumn>
+          )}
+        </TableHeader>
+        <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_eqt")}>
+          {(item) => (
+            <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </>
+
   );
 }
