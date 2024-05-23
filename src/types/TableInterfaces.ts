@@ -155,7 +155,7 @@ export type TAreas = {
 };
 
 export type TInvoice = {
-  iTbis: any;
+  iTbis?: any;
   id?: number;
   notes?: string;
   order_id?: string;
