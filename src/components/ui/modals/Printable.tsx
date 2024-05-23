@@ -156,7 +156,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     fechaVencimiento = "31/12/2024"
   }
 
-console.log(isItbisConstruction)
+
   async function doPress() {
     const doc = new jsPDF()
     const it = billData?.content !== undefined ? billData?.content.map((e) => {
@@ -173,10 +173,16 @@ console.log(isItbisConstruction)
       return toPrint;
     }) : []
 
-    const fecha = new Date(date);
-
+    // const fecha = new Date(date);
+    let fechaFormateada = date
+    if (typeof date === "string"){
+      fechaFormateada = format(date, 'dd/MM/yyyy');
+    }else {
+      console.log(date.day+"/"+date.month+"/"+date.year )
+      fechaFormateada = date.day+"/"+date.month+"/"+date.year
+    }
     // Formatear la fecha al formato "dd/mm/yyyy"
-    const fechaFormateada = format(fecha, 'dd/MM/yyyy');
+   // const fechaFormateada = format(date, 'dd/MM/yyyy');
 
 
 
