@@ -40,7 +40,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     queryCaller: (pageParam: number) => getPurchaseProjectDOP(id, pageParam),
   });
 
-  console.log(flatData)
+ 
   // Constants
   const columns: GTableHeader<TPucharshing> = [
     { uid: "voucher", name: t("NCF"), className:"text-center"},

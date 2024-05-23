@@ -46,7 +46,7 @@ export default function App() {
     queryCaller: (pageParam: number) => reportProfit(pageParam, queryValue),
   });
 
-  console.log(flatData)
+
   const { data: projects, isLoading: projectsLoading } = useQuery({
     queryKey: ["select-projectSelector"],
     queryFn: getProjecSelector,

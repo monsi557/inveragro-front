@@ -21,7 +21,6 @@ export default function HomePage(): ReactNode {
     queryFn: () => getDashboardStadistics(),
   });
 
-
   return (
     <AppWrapper>
       <section className="flex justify-between">
@@ -51,7 +50,52 @@ export default function HomePage(): ReactNode {
       </section>
       <section className="grid grid-cols-1 gap-4 py-4 md:grid-cols-4">
         <StatsCard
-           onClick={() => nav(`/Settings/Employee`, {
+          onClick={() => nav(`/Invoicing/List`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
+          icon="money"
+          title={t("ttrevUSD")}
+          isLoading={isLoading}
+          note={t("ttrevUSDdesc")}
+          ammount={commonPrice(data?.totalUSDAmmount?._sum.total_ammount ?? "")}
+        />
+        <StatsCard
+          onClick={() => nav(`/Invoicing/List`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
+          icon="money"
+          title={t("ttrevDOP")}
+          note={t("ttrevnDOP")}
+          isLoading={isLoading}
+          ammount={commonPrice(data?.totalDOPAmmount?._sum.total_ammount ?? "")}
+        />
+        <StatsCard
+          onClick={() => nav(`/Pucharshing/List`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
+          icon="money"
+          title={t("ttspenses") + " "+ "en"+ " "+ "Pesos"}
+          note={t("ttspensesall")}
+          isLoading={isLoading}
+          ammount={commonPrice(data?.totalspenses?._sum.total ?? "")}
+        />
+
+        <StatsCard
+          onClick={() => nav(`/Pucharshing/List`, {
+            unstable_viewTransition: true,
+            preventScrollReset: true,
+          })}
+          icon="money"
+          title={t("ttspenses") + " "+ "en"+ " "+ "Dolares"}
+          note={t("ttspensesall")}
+          isLoading={isLoading}
+          ammount={commonPrice(data?.totalspensesUS?._sum.total ?? "")}
+        />
+          <StatsCard
+          onClick={() => nav(`/Settings/Employee`, {
             unstable_viewTransition: true,
             preventScrollReset: true,
           })}
@@ -72,47 +116,14 @@ export default function HomePage(): ReactNode {
           isLoading={isLoading}
           ammount={data?.totalProjects ?? ""}
         />
-        <StatsCard
-          onClick={() => nav(`/Invoicing/List`, {
-            unstable_viewTransition: true,
-            preventScrollReset: true,
-          })}
-          icon="money"
-          title={t("ttrevUSD")}
-          isLoading={isLoading}
-          note={t("ttrevUSDdesc")}
-          ammount={commonPrice(data?.totalUSDAmmount?._sum.total_ammount ?? "")}
-        />
-        <StatsCard
-         onClick={() => nav(`/Invoicing/List`, {
-          unstable_viewTransition: true,
-          preventScrollReset: true,
-        })}
-          icon="money"
-          title={t("ttrevDOP")}
-          note={t("ttrevnDOP")}
-          isLoading={isLoading}
-          ammount={commonPrice(data?.totalDOPAmmount?._sum.total_ammount ?? "")}
-        />
-        <StatsCard
-          onClick={() => nav(`/Pucharshing/List`, {
-            unstable_viewTransition: true,
-            preventScrollReset: true,
-          })}
-          icon="money"
-          title={t("ttspenses")}
-          note={t("ttspensesall")}
-          isLoading={isLoading}
-          ammount={commonPrice(data?.totalspenses?._sum.total ?? "")}
-        />
       </section>
 
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("dop")}>
-          <AdminDOPSTable t={t} nav={nav}/>
+          <AdminDOPSTable t={t} nav={nav} />
         </Tab>
         <Tab key="USD" title={t("usd")}>
-          <AdminUSDSTable t={t} nav={nav}/>
+          <AdminUSDSTable t={t} nav={nav} />
         </Tab>
       </Tabs>
     </AppWrapper>

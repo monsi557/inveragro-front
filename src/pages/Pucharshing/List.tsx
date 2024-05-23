@@ -38,7 +38,7 @@ export default function ContextListPage(): ReactNode {
     queryCaller: (pageParam: number) => getAllPucharshing(pageParam, queryValue),
   });
 
-  console.log(flatData)
+
   // Constants
   const columns: GTableHeader<TPucharshing> = [
     { uid: "voucher", name: t("NCF") },

@@ -35,7 +35,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     queryCaller: (pageParam: number) => getInvoicesProjectDOP(id, pageParam),
   });
 
-  console.log(flatData)
+ 
   // Constants
   const columns: GTableHeader<TInvoice> = [
     { name: t("Cliente"), uid: "Client", className: "text-center" },
