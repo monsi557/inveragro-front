@@ -292,7 +292,7 @@ export default function ContextDetailsPage(): ReactNode {
         setContent(items)
       }
       if (!isNew) {
-        console.log(data?.comment)
+        console.log(data?.invoice_date)
         setInvoiceData({
           ...invoiceData,
           clientData: data.Client,

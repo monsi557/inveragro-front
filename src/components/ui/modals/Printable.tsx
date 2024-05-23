@@ -28,7 +28,7 @@ import {
 
 import type { IBillingModalProps } from "@/types";
 import { ReactNode, useState } from "react";
-import { format } from "date-fns";
+import { format, addMinutes} from 'date-fns';
 
 
 export default function PritnerModal({ t, billData, voucher, show, setShow, date, isItbisConstruction }: IBillingModalProps): ReactNode {
@@ -174,15 +174,23 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     }) : []
 
     // const fecha = new Date(date);
+
+    console.log(date)
     let fechaFormateada = date
-    if (typeof date === "string"){
-      fechaFormateada = format(date, 'dd/MM/yyyy');
-    }else {
-      console.log(date.day+"/"+date.month+"/"+date.year )
-      fechaFormateada = date.day+"/"+date.month+"/"+date.year
+    if (typeof date === "string") {
+      const offsetHorario = 240
+      const fechaConOffset = addMinutes((date), offsetHorario);
+      console.log(fechaConOffset)
+      fechaFormateada = format(fechaConOffset, 'dd/MM/yyyy');
+
+
+    } else {
+      console.log(date.day + "/" + date.month + "/" + date.year)
+      fechaFormateada = date.day + "/" + date.month + "/" + date.year
     }
+    console.log(fechaFormateada)
     // Formatear la fecha al formato "dd/mm/yyyy"
-   // const fechaFormateada = format(date, 'dd/MM/yyyy');
+    // const fechaFormateada = format(date, 'dd/MM/yyyy');
 
 
 
@@ -232,10 +240,10 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
           cellWidth: 20
         },
         1: {
-          cellWidth:60
+          cellWidth: 60
         },
         2: {
-          cellWidth:60
+          cellWidth: 60
         }
 
       },
@@ -276,7 +284,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       doc.text(t("% 18"), 110, 265)
       doc.text(String(billData?.iTbis), 170, 265)
     }
-    
+
     if (isItbisConstruction) {
       doc.text(t("ITBIS de la Dirección Técnica, De acuerdo norma 7-07"), 35, 270)
       doc.text(t("% 10"), 110, 270)

@@ -20,7 +20,7 @@ import {
 } from "@nextui-org/react";
 
 import type { GTableHeader, TInvoice } from "@/types";
-import { format } from "date-fns";
+import { addMinutes, format } from "date-fns";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -177,6 +177,7 @@ export default function ContextListPage(): ReactNode {
   }, [isFetching, filterValue, changeLang]);
 
   const renderCell = useCallback((item: TInvoice, columnKey: Key) => {
+    const offsetHorario = 240
     switch (columnKey) {
       case "Created_by":
         return <p >{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
@@ -198,13 +199,17 @@ export default function ContextListPage(): ReactNode {
         }
 
       case "invoice_date":
+
+
+        const invoiceDate = addMinutes(new Date(item[columnKey]), offsetHorario)
         // @ts-ignore
-        return <p> {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
+        return <p> {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
 
       case "create_time":
-        // @ts-ignore
-        return <p > {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
 
+        const fechaConOffset = addMinutes(item.create_time ? new Date(item?.create_time) : new Date(), offsetHorario)
+        // @ts-ignore
+        return <p> {item[columnKey] ? format(fechaConOffset, 'dd/MM/yyyy') : ""}</p>;
       case "total_ammount":
         return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])) : 0}</p>
 
