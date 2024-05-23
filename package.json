@@ -37,6 +37,8 @@
     "sonner": "^1.4.0",
     "tailwind-merge": "^2.2.1",
     "universal-cookie": "^7.0.2",
+    "xlsx": "^0.18.5",
+    "xlsx-populate": "^1.21.0",
     "zod": "^3.22.4",
     "zod-i18n-map": "^2.27.0",
     "zustand": "^4.5.1"

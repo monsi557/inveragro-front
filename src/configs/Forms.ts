@@ -225,6 +225,7 @@ export const InvoiceFormSchema = Z.object({
   voucher_id: Z.number(),
   method_type_id: Z.any(),
   iTbis: Z.any(),
+  subtotal: Z.any(),
   iTbisConstruction: Z.any(),
   isItbis: Z.boolean(),
   isItbisConstruction: Z.boolean()

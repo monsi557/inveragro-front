@@ -1,5 +1,5 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
-import { commonPrice, defaultInvoiceData, useActualContextID, useLang } from "@/utils";
+import { commonPrice, defaultInvoiceData, setCommonPrice, useActualContextID, useLang } from "@/utils";
 import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
@@ -144,13 +144,14 @@ export default function ContextDetailsPage(): ReactNode {
       project_id: Number(projectSelector),
       voucher_id: Number(voucher),
       method_type_id: Number(methodpaySelector),
-      iTbis: invoiceData.iTbis ? Number(invoiceData.iTbis) : 0,
-      iTbisConstruction: invoiceData.iTbisConstruction ? Number(invoiceData.iTbisConstruction) : 0,
+      subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
+      iTbis: invoiceData.iTbis ? setCommonPrice(invoiceData.iTbis) : 0,
+      iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
       isItbis: isItbis,
       isItbisConstruction: isItbisConstruction,
       comment: invoiceData?.comment
     }
-
+    console.log(updatedata)
     try {
       InvoiceFormSchema.parse(updatedata);
       // Los datos son válidos, haz algo con ellos
@@ -418,7 +419,7 @@ export default function ContextDetailsPage(): ReactNode {
         updateItemQty={updateItemQty}
 
       />
-    
+
       <section className="grid grid-cols-2 mt-2" dir="rtl">
         <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full" isBlurred>
           <CardHeader className="flex justify-between px-4">

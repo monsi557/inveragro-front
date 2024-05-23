@@ -155,10 +155,12 @@ export type TAreas = {
 };
 
 export type TInvoice = {
+  iTbis: any;
   id?: number;
   notes?: string;
   order_id?: string;
   create_time?: Date;
+  subtotal?: any;
   total_ammount?: string;
   total_discount?: number;
   payment_type_id?: number;

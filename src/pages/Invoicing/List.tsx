@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, printTableinvoice, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, generateExcel, printTableinvoice, useLang, useTablePagination } from "@/utils";
 import { getAllInvoice } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown, DetailsUSDInvoicingTable } from "@/components";
@@ -26,13 +26,13 @@ export default function ContextListPage(): ReactNode {
   // Hooks
   const nav = useNavigate();
   const { t, changeLang } = useLang();
-
   // Internal State
   const [page, setPage] = useState(1);
   const [queryValue, setQueryValue] = useState("");
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
+  const offsetHorario = 240
 
   // Queryed Hooks
 
@@ -62,6 +62,13 @@ export default function ContextListPage(): ReactNode {
     refetch();
     setPage(1);
   }
+
+  const handleDownload = () => {
+
+    const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
+  
+    generateExcel(flatData, date, `Facturas-${date}.xlsx`);
+  };
 
   function rowClickHandler(k: Key) {
     nav(`/Invoicing/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
@@ -141,14 +148,19 @@ export default function ContextListPage(): ReactNode {
         <div className="hidden md:flex md:gap-2">
           {/* <PopOverFilters t={t} /> */}
           <Button color="default" onPress={() => printTableinvoice({
-            head: [[t("NCF"), t("client_name"), t("invoice_date"), t("create_time"), t("total_ammount"),]],
-            body: items,
+            head: [[t("NCF"), t("client_name"), t("invoice_date"), t("create_time"), t("subtotal"), t("ITBIS"), t("total_ammount"),]],
+            body: flatData,
 
           })}
 
             variant="ghost">
-            {t("print")}
+
+
+            {t("pdf")}
           </Button>
+          <Button color="default" onPress={handleDownload}
+
+            variant="ghost">xlsx</Button>
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
@@ -177,7 +189,7 @@ export default function ContextListPage(): ReactNode {
   }, [isFetching, filterValue, changeLang]);
 
   const renderCell = useCallback((item: TInvoice, columnKey: Key) => {
-    const offsetHorario = 240
+
     switch (columnKey) {
       case "Created_by":
         return <p >{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
