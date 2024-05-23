@@ -148,7 +148,7 @@ export default function ContextListPage(): ReactNode {
         <div className="hidden md:flex md:gap-2">
           {/* <PopOverFilters t={t} /> */}
           <Button color="default" onPress={() => printTableinvoice({
-            head: [[t("NCF"), t("client_name"), t("invoice_date"), t("create_time"), t("subtotal"), t("ITBIS"), t("total_ammount"),]],
+            head: [[t("NCF"), t("client_name"), t("invoice_date"), t("subtotal"), "ITB 10%" ,t("ITBIS"), t("total_ammount"),]],
             body: flatData,
 
           })}
