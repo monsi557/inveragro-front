@@ -23,6 +23,7 @@ import {
 import type { GTableHeader, TPucharshing } from "@/types";
 import { getAllCreditPucharshing, updatePucharse } from "@/api/pucharshing";
 import { toast } from "sonner";
+import { addMinutes, format } from "date-fns";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -44,14 +45,14 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TPucharshing> = [
-    { name: t("NCF"), uid: "voucher", },
-    { name: t("RNC"), uid: "rnc", },
+    { uid: "voucher", name: t("NCF") },
     { uid: "Supplier", name: t("supplier") },
     //  {uid:"subTotal", name: t("Subtotal")},
-
     { uid: "create_time", name: t("create_time") },
+    { uid: "invoice_date", name: t("purchase_date") },
     { uid: "total", name: t("Total") },
-    { name: t("pay_type"), uid: "Payment_type", className: "text-center" },
+    { name: t("pay_type"), uid: "Payment_type", },
+
 
   ];
 
@@ -200,14 +201,23 @@ export default function ContextListPage(): ReactNode {
     );
   }, [isFetching, filterValue, changeLang]);
 
+ 
   const renderCell = useCallback((item: TPucharshing, columnKey: Key) => {
     switch (columnKey) {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
 
       case "rnc":
-        console.log("llegos")
+
         return <p>{item.Supplier?.document}</p>
+      case "create_time":
+        const createDate = addMinutes(new Date(item[columnKey]), 240)
+        return <p > {item[columnKey] ? format(createDate, 'dd/MM/yyyy') : ""}</p>;
+
+
+      case "invoice_date":
+        const invoiceDate = addMinutes(new Date(item[columnKey]), 240)
+        return <p > {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
       case "total":
         return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
       case "Payment_type":
@@ -281,7 +291,7 @@ export default function ContextListPage(): ReactNode {
   return (
     <>
       <p className="text-xl font-medium leading-tight">{t("Cuenta por Pagar")}</p>
-      <br/>
+      <br />
       <Table
         isCompact
         topContent={topContent}

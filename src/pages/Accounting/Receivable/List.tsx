@@ -56,7 +56,7 @@ export default function ContextListPage(): ReactNode {
     { name: t("created_by"), uid: "Created_by", },
     { name: t("invoice_date"), uid: "invoice_date", },
     { name: t("create_time"), uid: "create_time", },
-    { name: t("tipo de factura"), uid: "Payment_type", className: "text-center" },
+    { name: t("tipo de factura"), uid: "Payment_type", },
 
   ];
 

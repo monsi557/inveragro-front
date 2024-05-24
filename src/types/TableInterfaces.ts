@@ -155,7 +155,7 @@ export type TAreas = {
 };
 
 export type TInvoice = {
-  iTbisConstruction: any;
+  iTbisConstruction?: any;
   iTbis?: any;
   id?: number;
   notes?: string;

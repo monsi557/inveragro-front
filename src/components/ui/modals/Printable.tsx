@@ -109,7 +109,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     },
     {
       key: "cant",
-      label: "Cant.",
+      label: "Cantidad",
     },
     {
       key: "unit",
@@ -237,19 +237,28 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
       columnStyles: {
         0: {
-          cellWidth: 20
+          cellWidth: 15
         },
         1: {
-          cellWidth: 60
+          cellWidth: 40
         },
         2: {
-          cellWidth: 60
+          cellWidth: 55
+        },
+        3: {
+          cellWidth:20
+        },
+        4: {
+          cellWidth:25
+        }, 
+        5: {
+          cellWidth:27
         }
 
       },
       theme: "plain",
       margin: { top: 80, bottom: 0 },
-      head: [["Partida", "Nombre", "Descripción", "Cant.", "P.U", "Valor"]],
+      head: [["Partida", "Nombre", "Descripción", "Cantidad", "P.U", "Valor"]],
       body: it
     })
 
@@ -259,7 +268,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
         bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.2 }, cellWidth: "wrap" },
         margin: { top: 0 },
         theme: "plain",
-        head: [["Costos Indirectos", "Cant.", "Unidad", "Costo", "Total"]],
+        head: [["Costos Indirectos", "Cantidad", "Unidad", "Costo", "Total"]],
         body: inv
 
       })
@@ -267,7 +276,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     doc.setFontSize(10.5);
 
-    doc.text(`Moneda: ${currency === 1 ? "DOP" : "US"}`, 145, 250)
+   // doc.text(`Moneda: ${currency === 1 ? "DOP" : "US"}`, 145, 250)
     doc.text("Descuentos:", 145, 255)
     doc.text(billData?.total_discount !== undefined ? String(billData?.total_discount) : "0", 170, 255)
 
@@ -288,7 +297,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     if (isItbisConstruction) {
       doc.text(t("ITBIS de la Dirección Técnica, De acuerdo norma 7-07"), 35, 270)
       doc.text(t("% 10"), 110, 270)
-      doc.text(String(billData?.iTbisConstruction), 170, 270)
+      doc.text(billData?.iTbisConstruction ? String(billData?.iTbisConstruction): "0", 170, 270)
     }
 
     //font
@@ -304,7 +313,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     doc.setFontSize(11);
     doc.text("TOTAL A PAGAR:", 110, 280)
-    doc.text(String(billData?.total), 170, 280)
+    doc.text(`${currency === 1 ? "DOP" : "US"} ${String(billData?.total)}`, 170, 280)
 
     doc.save(`factura(${numVoucher}-${fechaFormateada}).pdf`)
   }

@@ -18,7 +18,7 @@ import {
 } from "@nextui-org/react";
 
 import type { GTableHeader, TPucharshing } from "@/types";
-import { format } from "date-fns";
+import { addMinutes, format } from "date-fns";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -193,9 +193,13 @@ export default function ContextListPage(): ReactNode {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
       case "create_time":
-        return <p > {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
+        const createDate = addMinutes(new Date(item[columnKey]), 240)
+        return <p > {item[columnKey] ? format(createDate, 'dd/MM/yyyy') : ""}</p>;
+
+
       case "invoice_date":
-        return <p > {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
+        const invoiceDate = addMinutes(new Date(item[columnKey]), 240)
+        return <p > {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
 
       case "total":
         return <p>{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
