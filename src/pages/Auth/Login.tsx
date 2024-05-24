@@ -91,7 +91,7 @@ export default function LoginPage(): ReactNode {
         {/* Left Side */}
         <div className="flex-col w-full p-6 md:flex md:items-center md:justify-center sm:w-auto md:h-full xl:w-2/5 md:p-10 lg:p-10 sm:rounded-lg md:rounded-none">
           <div className="w-full max-w-md space-y-8">
-            <Card className="max-w-full h-[595px] shadow-2xl border-medium transition-all">
+            <Card className="max-w-full  shadow-2xl border-medium flex items-center transition-all">
               {/* Headers */}
               <CardHeader className="flex justify-center pt-4">
                 <div className="flex flex-col justify-center gap-1">
@@ -100,8 +100,8 @@ export default function LoginPage(): ReactNode {
                       src="/statics/logos/lg.jpg"
                       alt="Company Logo Image"
                       loading="lazy"
-                      height={180}
-                      width={180}
+                      height={280}
+                      width={280}
                     />
                   </div>
                 </div>
