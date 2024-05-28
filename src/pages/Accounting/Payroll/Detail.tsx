@@ -538,7 +538,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("fortnightly_advance")}</label>
-              <Input type="number" value={String(Number(payload?.fortnightly_advance).toFixed(2))} dir="rtl" labelPlacement="outside" variant="bordered"
+              <Input type="number" value={String(Number(payload?.fortnightly_advance))} dir="rtl" labelPlacement="outside" variant="bordered"
                 onValueChange={(e) => { onChagePayload("fortnightly_advance", e) }}
               />
             </div>

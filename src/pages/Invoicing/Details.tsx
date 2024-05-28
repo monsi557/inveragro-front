@@ -341,10 +341,10 @@ export default function ContextDetailsPage(): ReactNode {
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       const preSum = parseFloat(subTotal - discountable + "");
       let ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
-
+     
       if (!isItbis) ITBIS = 0
-
-      let ITBISCONSTRICTION = ITBIS * 0.1
+      let ITBISFORSERVICE = parseFloat((preSum * 0.18).toFixed(2));
+      let ITBISCONSTRICTION = ITBISFORSERVICE * 0.1
       if (!isItbisConstruction) ITBISCONSTRICTION = 0
       setInvoiceData((old) => ({
         ...old,
