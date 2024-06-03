@@ -90,6 +90,7 @@ export default function ContextDetailsPage(): ReactNode {
     let dt = {
       supplier_id: Number(supplier?.id),
       credit: data.credit,
+      iTbis: purchase.ITbis ? Number(purchase.ITbis) : 0,
       subTotal: 0,
       total: purchase?.subtotal,
       currency_type_id: Number(selectedCurrency),
@@ -100,7 +101,7 @@ export default function ContextDetailsPage(): ReactNode {
       voucher: voucher,
       others: others,
       method_type_id: Number(methodpaySelector),
-      isformal: isSelected
+      isformal: isSelected,
     }
     if (isNew) {
       toast.promise(createPucharse(dt), {
@@ -111,7 +112,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         error: () => {
           // setIsLoading(() => false);
-          return t("err_upt_serv");
+          return t("err_upt_purcharse");
         },
       });
     } else {
@@ -259,7 +260,7 @@ export default function ContextDetailsPage(): ReactNode {
             billData: content,
             purcharse: purchase,
             others: others,
-            date: invoiceDate, 
+            date: invoiceDate,
             currency: selectedCurrency
           })}
             className="my-4 mx-2"

@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, printTable, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, generatePurcharseExcel, offsetHorario, printTable, useLang, useTablePagination } from "@/utils";
 import { getAllPucharshing } from "@/api/pucharshing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown } from "@/components";
@@ -15,10 +15,14 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
+  RangeValue,
 } from "@nextui-org/react";
+import { DateRangePicker } from "@nextui-org/date-picker";
+
 
 import type { GTableHeader, TPucharshing } from "@/types";
 import { addMinutes, format } from "date-fns";
+import { parseDate } from "@internationalized/date";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -31,11 +35,16 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
+  const [range, setRange] = useState<RangeValue<any>>({
+    start: parseDate("2024-04-01"),
+    end: parseDate("2025-04-08"),
+  });
+
 
   // Queryed Hooks
   const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TPucharshing>({
     queryKey: ["PucharshingCommonList", queryValue],
-    queryCaller: (pageParam: number) => getAllPucharshing(pageParam, queryValue),
+    queryCaller: (pageParam: number) => getAllPucharshing(pageParam, queryValue, range),
   });
 
 
@@ -78,6 +87,11 @@ export default function ContextListPage(): ReactNode {
     setPage(1);
   }
 
+  const handleDownload = () => {
+    const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
+    generatePurcharseExcel(flatData, date, `Compras-${date}.xlsx`);
+  };
+
   function rowClickHandler(k: Key) {
     nav(`/Pucharshing/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
   }
@@ -116,6 +130,7 @@ export default function ContextListPage(): ReactNode {
 
   function onSearchClick() {
     setQueryValue((_) => filterValue);
+    refetch()
   }
 
   // Memo Based Components
@@ -146,9 +161,18 @@ export default function ContextListPage(): ReactNode {
             startContent={<MagnifyingGlass size={20} />}
             onKeyDown={({ key }) => key === "Enter" && setQueryValue((_) => filterValue)}
           />
+
+          <DateRangePicker
+            className="pt-1"
+            labelPlacement="outside"
+            variant="bordered"
+            value={range}
+            onChange={setRange}
+          />
           <Button color="primary" onPress={onSearchClick} className="mt-1" variant="ghost">
             {t("search")}
           </Button>
+
         </div>
         <div className="hidden md:flex md:gap-2">
           {/* <PopOverFilters t={t} /> */}
@@ -159,8 +183,11 @@ export default function ContextListPage(): ReactNode {
           })}
 
             variant="ghost">
-            {t("print")}
+            PDF
           </Button>
+          <Button color="default" onPress={handleDownload}
+
+            variant="ghost">XLSX</Button>
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
@@ -193,12 +220,12 @@ export default function ContextListPage(): ReactNode {
       case "Supplier":
         return <p>{item[columnKey]?.name}</p>
       case "create_time":
-        const createDate = addMinutes(new Date(item[columnKey]), 240)
+        const createDate = addMinutes(new Date(item[columnKey]), offsetHorario)
         return <p > {item[columnKey] ? format(createDate, 'dd/MM/yyyy') : ""}</p>;
 
 
       case "invoice_date":
-        const invoiceDate = addMinutes(new Date(item[columnKey]), 240)
+        const invoiceDate = addMinutes(new Date(item[columnKey]), offsetHorario)
         return <p > {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
 
       case "total":

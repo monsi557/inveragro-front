@@ -121,7 +121,7 @@
      "emp_address": "Employee Address",
      "payroll_id": "Payment Id",
      "inv_id": "Invoice Id",
-     "billing_type": "Payment Type",
+     "billing_type": "Billing Type",
      "sell_type":"Sell type",
      "total_ammount": "Total Ammount",
      "has_discount": "Has Discount",
@@ -301,6 +301,9 @@
      "client:":"Client",
      "Cliente":"Client",
      "view": "See",
-     "pay": "Pay"
+     "pay": "Pay",
+     "err_upt_purcharse" :"",
+     "expences":"Expences",
+     "expencesp":"Project expences"
      
 }

@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, printTable, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, generatePurcharseExcel, offsetHorario, printTable, useLang, useTablePagination } from "@/utils";
 import { IconDropdown } from "@/components";
 import { useNavigate } from "react-router-dom";
 import {
@@ -84,6 +84,11 @@ export default function ContextListPage(): ReactNode {
     refetch();
     setPage(1);
   }
+
+  const handleDownload = () => {
+    const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
+    generatePurcharseExcel(flatData, date, `Cuentas-por-Pagar-${date}.xlsx`);
+  };
 
   function rowClickHandler(k: Key) {
 
@@ -171,8 +176,11 @@ export default function ContextListPage(): ReactNode {
           })}
 
             variant="ghost">
-            {t("print")}
+            PDF
           </Button>
+          <Button color="default" onPress={handleDownload}
+
+            variant="ghost">XLSX</Button>
           {/* <PopTableFilter isFetching={isFetching} />
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
@@ -201,7 +209,7 @@ export default function ContextListPage(): ReactNode {
     );
   }, [isFetching, filterValue, changeLang]);
 
- 
+
   const renderCell = useCallback((item: TPucharshing, columnKey: Key) => {
     switch (columnKey) {
       case "Supplier":
@@ -237,8 +245,8 @@ export default function ContextListPage(): ReactNode {
               </DropdownTrigger>
               <DropdownMenu>
 
-                <DropdownItem onClick={() => rowClickHandler(Number(item?.id))}>{t("view")}</DropdownItem>
-                <DropdownItem onClick={(() => updatePayable(Number(item?.id)))} >{t("pay")}</DropdownItem>
+                <DropdownItem onClick={() => rowClickHandler(Number(item?.id))}>{t("Ver Detalle")}</DropdownItem>
+                <DropdownItem onClick={(() => updatePayable(Number(item?.id)))} >{t("Colocar como pagada")}</DropdownItem>
               </DropdownMenu>
             </Dropdown>
           </div>

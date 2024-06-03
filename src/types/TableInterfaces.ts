@@ -60,7 +60,7 @@ export type TClients = {
   contact_email?: string;
   contact_phone?: string;
   Document_Type?: TGIdNamePair;
-  comment?:string;
+  comment?: string;
 };
 
 export type TSuppliers = {
@@ -89,17 +89,19 @@ export type TPucharshing = {
   supplier_id?: number;
   create_time?: any;
   update_time?: Date;
-  credit?: boolean
-  subTotal: number
-  total: number
+  credit?: boolean;
+  iTbis?: number;
+  subTotal: number;
+  total: number;
   project_id?: number;
   payment_type_id?: number;
   invoice_date?: any;
   voucher?: string;
-  method_type_id?: any
-  others: number
-  isformal?: boolean
-  rnc?:string
+  method_type_id?: any;
+  others: number;
+  isformal?: boolean;
+  rnc?: string;
+  Employee?: TEmployee
 };
 
 export type TUsers = {
@@ -236,6 +238,7 @@ export type TPayrolls = {
   Employee?: TEmployee;
   Document?: TEmployee;
   with_disconts?: boolean;
+  project_id?:any
 };
 
 export type TPricingsTableItem = {

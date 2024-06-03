@@ -171,7 +171,7 @@ export default function App() {
     <Button color="primary" onPress={voidRefetch} className="my-4 mr-4" variant="ghost"  >
       {t("search")}
     </Button>
-    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("purcharsing"), t("sells"), t("total")]], body: elemets, project: projecto, total: total })} className="my-4" variant="ghost">
+    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("purcharsing"), t("sells"), t("total")]], body: elemets, project: projecto, total: total, name: 'Reporte_de_beneficio' })} className="my-4" variant="ghost">
       {t("print")}
     </Button>
     <Table

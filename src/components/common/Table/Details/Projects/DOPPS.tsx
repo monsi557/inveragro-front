@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
-import { ArrowsClockwise,} from "@phosphor-icons/react";
-import { useTablePagination } from "@/utils";
+import { ArrowsClockwise, } from "@phosphor-icons/react";
+import { commonPrice, useTablePagination } from "@/utils";
 import {
   Card,
   Table,
@@ -17,7 +17,7 @@ import {
 
 } from "@nextui-org/react";
 
-import type { GTableHeader, ICommonDetailTableProps,  TPucharshing } from "@/types";
+import type { GTableHeader, ICommonDetailTableProps, TPucharshing } from "@/types";
 
 import { getPurchaseProjectDOP } from "@/api/projects";
 import { format } from "date-fns";
@@ -40,15 +40,15 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     queryCaller: (pageParam: number) => getPurchaseProjectDOP(id, pageParam),
   });
 
- 
+
   // Constants
   const columns: GTableHeader<TPucharshing> = [
-    { uid: "voucher", name: t("NCF"), className:"text-center"},
-    { uid: "Supplier", name: t("supplier"), className:"text-center" },
+    { uid: "voucher", name: (t("NCF") + "/" + "Doc"), className: "text-center" },
+    { uid: "Supplier", name:( t("supplier")+ "/" + "Personal"), className: "text-center" },
     //  {uid:"subTotal", name: t("Subtotal")},
-  //  { uid: "create_time", name: t("create_time") },
-    { uid: "invoice_date", name: t("purchase_date"), className:"text-center" },
-    { uid: "total", name: t("Total"), className:"text-center" },
+    //  { uid: "create_time", name: t("create_time") },
+    { uid: "invoice_date", name: t("date"), className: "text-center" },
+    { uid: "total", name: t("Total"), className: "text-center" },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -62,7 +62,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
 
 
- 
+
 
   function handlePageChange(next: number) {
     const isUphill = next > page;
@@ -104,7 +104,18 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   const renderCell = useCallback((item: TPucharshing, columnKey: Key) => {
     switch (columnKey) {
       case "Supplier":
-        return <p className="text-center">{item[columnKey]?.name}</p>
+        let supplier = ""
+        if (item?.Supplier?.name) {
+          supplier = item?.Supplier?.name
+        }
+        if (item?.Employee) {
+          supplier = item?.Employee?.first_name + " " + item?.Employee?.last_name
+        }
+        return <p className="text-center">{supplier} </p>
+      case "voucher":
+        return <p className="text-center">{item?.voucher ? item?.voucher : item?.Employee?.document} </p>
+      case "total":
+        return <p  className="text-center">{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
       case "invoice_date":
         return <p className="text-center"> {item[columnKey] ? format(item[columnKey], 'dd/MM/yyyy') : ""}</p>;
       default:
@@ -156,7 +167,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     <Card isBlurred className="" isDisabled={isDisabled}>
       <CardHeader>
         <div className="flex justify-between w-full gap-4">
-          <p className="text-xl">{t("purcharsing")}</p>
+          <p className="text-xl">{t("expencesp")}</p>
           <Button
             color="default"
             variant="ghost"
@@ -177,7 +188,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
         <Table
           isCompact
           onRowAction={goSeeDetails}
-         // topContent={topContent}
+          // topContent={topContent}
           bottomContent={bottomContent}
           bottomContentPlacement="outside"
           aria-label="Client's Invoices Table"

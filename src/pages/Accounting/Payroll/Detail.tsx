@@ -4,7 +4,7 @@ import { IsEditButton, SearchEmployee } from "@/components";
 //import { useAppStore } from "@/configs";
 import { TEmployee, TPayrolls } from "@/types";
 import { commonPrice, useActualContextID, useLang } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalContent, ModalFooter, ModalHeader, Select, SelectItem, useDisclosure } from "@nextui-org/react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { DatePicker } from "@nextui-org/react";
@@ -17,6 +17,7 @@ import { DateValue, parseDate } from "@internationalized/date";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import CommonPrintableComponent from "@/components/ui/printables/Payroll";
+import { getProjecSelector } from "@/api/selector";
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
@@ -33,6 +34,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [extraHour, setExtraHour] = useState(0)
   const [extraHour35, setExtraHour35] = useState(0)
   const [typecalc, setTypeCalc] = useState(false)
+  const [selectProjects, setSelectedProject] = useState(new Set([]));
   const [date, setDate] = useState<DateValue>(parseDate("2024-04-04"));
   const [employee, setEmployee] = useState<TEmployee>({
     id: 0,
@@ -73,6 +75,11 @@ export default function ContextDetailsPage(): ReactNode {
   const { data, isFetching } = useQuery({
     queryFn: () => getUniquePayroll(id),
     queryKey: [`Inventory-Profile-details`, id],
+  });
+
+  const { data: projects, isLoading: projectsLoading } = useQuery({
+    queryKey: ["select-projectSelector"],
+    queryFn: getProjecSelector,
   });
   //const [isLoading, setIsLoading] = useState(isFetching);
 
@@ -194,13 +201,18 @@ export default function ContextDetailsPage(): ReactNode {
   }, [extraHour, extraHour35, payload.ammount, payload.extra_hours_percentual, payload.extra_hours_unitary, payload.ars, payload.afp, payload.income_tax, payload.fortnightly_advance, payload.other_disconts, employee, withDiscounts, typecalc])
 
 
+
   // Form Hook
+
   async function legalSave() {
 
     try {
       payload.employee_id = Number(employee.id)
       payload.payment_type_id = employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1
       payload.with_disconts = withDiscounts
+      
+      //@ts-ignore
+      payload.project_id = selectProjects?.currentKey ? String(selectProjects?.currentKey): undefined
       //@ts-ignore
       payload.date = date.toDate().toISOString()
       if (isNew) {
@@ -289,9 +301,36 @@ export default function ContextDetailsPage(): ReactNode {
         </div>
       </section>
       <section className="grid grid-cols-1 gap-4">
-        <div>
-          <label className="text-xl font-medium">{t("date")}</label>
-          <DatePicker className="max-w-[284px] bg-white" labelPlacement="outside" variant="bordered" value={date} onChange={setDate} />
+        <div className="flex gap-3 flex-wrap">
+
+          <div>
+            {/* <label className="text-xl font-medium">{t("date")}</label> */}
+            <DatePicker className="max-w-[284px] bg-white" labelPlacement="outside" variant="bordered" value={date} onChange={setDate} label={t("date")} />
+          </div>
+          <Select
+            size="md"
+            radius="md"
+            variant="bordered"
+            disabled={!editMode}
+            label={t("projects")}
+            placeholder={t("projects")}
+            selectedKeys={selectProjects}
+            className="max-w-xs"
+            // @ts-ignore
+            onSelectionChange={setSelectedProject}
+            isRequired={editMode}
+            isDisabled={!editMode}
+          
+            labelPlacement="outside"
+
+          >
+            {!projectsLoading && projects ? projects.map((project: any) => (
+              <SelectItem key={project.id} value={project.value}>
+                {project.name}
+              </SelectItem>
+            )) : <SelectItem key={"1"}>
+            </SelectItem>}
+          </Select>
         </div>
         <p className="text-default-500 text-sm">
 

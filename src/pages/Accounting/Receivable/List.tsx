@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, printTableinvoice, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, generateInvoiceExcel, offsetHorario, printTableinvoice, useLang, useTablePagination } from "@/utils";
 import { getCreditInvoice, updateMethodPay } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown } from "@/components";
@@ -22,7 +22,7 @@ import {
   DropdownMenu,
   DropdownItem,
 } from "@nextui-org/react";
-import { format } from 'date-fns';
+import { addMinutes, format } from 'date-fns';
 
 import type { GTableHeader, TInvoice } from "@/types";
 import { toast } from "sonner";
@@ -56,7 +56,7 @@ export default function ContextListPage(): ReactNode {
     { name: t("created_by"), uid: "Created_by", },
     { name: t("invoice_date"), uid: "invoice_date", },
     { name: t("create_time"), uid: "create_time", },
-    { name: t("tipo de factura"), uid: "Payment_type", },
+    { name: t("payment_type"), uid: "Payment_type", },
 
   ];
 
@@ -87,6 +87,13 @@ export default function ContextListPage(): ReactNode {
     refetch();
     setPage(1);
   }
+
+
+  const handleDownload = () => {
+    const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
+    generateInvoiceExcel(flatData, date, `Cuentas-por-cobrar-${date}.xlsx`);
+  };
+
 
   function rowClickHandler(k: Key) {
     nav(`/Invoicing/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
@@ -139,6 +146,7 @@ export default function ContextListPage(): ReactNode {
     else setFilterValue("");
   }, []);
 
+
   const topContent = useMemo(() => {
     return (
       <section className="flex justify-between gap-3">
@@ -171,8 +179,11 @@ export default function ContextListPage(): ReactNode {
           })}
 
             variant="ghost">
-            {t("print")}
+         PDF
           </Button>
+          <Button color="default" onPress={handleDownload}
+
+            variant="ghost">XLSX</Button>
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
@@ -234,8 +245,8 @@ export default function ContextListPage(): ReactNode {
               </DropdownTrigger>
               <DropdownMenu>
 
-                <DropdownItem onClick={() => rowClickHandler(Number(item?.id))}>{t("view")}</DropdownItem>
-                <DropdownItem onClick={(() => updateReceivable(Number(item?.id), item.currency_type_id ? Number(item?.currency_type_id) : 1))} >{t("pay")}</DropdownItem>
+                <DropdownItem onClick={() => rowClickHandler(Number(item?.id))}>{t("Ver Detalle")}</DropdownItem>
+                <DropdownItem onClick={(() => updateReceivable(Number(item?.id), item.currency_type_id ? Number(item?.currency_type_id) : 1))} >{t("Colocar como pagada")}</DropdownItem>
               </DropdownMenu>
             </Dropdown>
           </div>

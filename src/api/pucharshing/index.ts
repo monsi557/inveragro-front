@@ -2,11 +2,14 @@ import { appFetch, queryfy, sanitize } from "@/utils";
 
 import type { IGPAP, TIncType, TPucharshing, TSMR } from "@/types";
 import { PurchaseFormType } from "@/configs";
+import { RangeValue } from "@nextui-org/react";
 
-export async function getAllPucharshing(csr?: number, query?: string): TIncType<IGPAP<TPucharshing>> {
+export async function getAllPucharshing(csr?: number, query?: string , range?:RangeValue<any>): TIncType<IGPAP<TPucharshing>> {
+  const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day
+  const to = range?.end.year + "-" + range?.end.month + "-" + range?.end.day
   const [response, error] = await appFetch<IGPAP<TPucharshing>>({
     httpMethod: "GET",
-    uri: `Pucharshing/Get?currPage=${csr}&name=${query}`,
+    uri: `Pucharshing/Get?currPage=${csr}&name=${query}&from=${from}&to=${to}`,
   });
   if (error) throw new Error(error.message);
   return response;

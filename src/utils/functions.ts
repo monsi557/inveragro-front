@@ -1,10 +1,10 @@
 import { AdminHomePageObject, EmployeeHomePageObject, TOTAL_APP_ROUTES } from "@/pages";
-import { HOST, TOTAL_MENU_OPTIONS } from "./contants.ts";
+import { HOST, TOTAL_MENU_OPTIONS, offsetHorario } from "./contants.ts";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import Cookies from "universal-cookie";
 
-import type { ErrorObj, FetchTypeData, IGPAP, IMenuOption, IUser, Repl, TAsyncIncResolver, TInvoice, TSuppliers } from "@/types";
+import type { ErrorObj, FetchTypeData, IGPAP, IMenuOption, IUser, Repl, TAsyncIncResolver, TInvoice, TPucharshing, TSuppliers } from "@/types";
 import type { InfiniteData } from "@tanstack/react-query";
 import type { RouteObject } from "react-router-dom";
 import { t, type TFunction } from "i18next";
@@ -344,6 +344,7 @@ interface PrinType {
   body: any
   project?: any;
   total: number
+  name?: string
 }
 
 interface PrinTypePurcharse {
@@ -526,7 +527,7 @@ export function printTableinvoice({ head, body }: PrinTypeTable) {
   let total = 0
   const content = body.map((e: TInvoice) => {
     total = Number(e?.total_ammount) + total
-    return [e?.voucher_id, e?.Client?.name, e?.invoice_date ? format(e?.invoice_date, 'dd/MM/yyyy') : '',  e.subtotal ? commonPrice(e.subtotal) : 0, e?.iTbisConstruction ? commonPrice(e.iTbis) : 0, e?.iTbis ? commonPrice(e.iTbis) : 0, e?.total_ammount ? commonPrice(e?.total_ammount) : 0,]
+    return [e?.voucher_id, e?.Client?.name, e?.invoice_date ? format(e?.invoice_date, 'dd/MM/yyyy') : '',  e.subtotal ? commonPrice(e.subtotal) : 0, e?.iTbisConstruction ? commonPrice(e.iTbisConstruction) : 0, e?.iTbis ? commonPrice(e.iTbis) : 0, e?.total_ammount ? commonPrice(e?.total_ammount) : 0,]
   })
   const doc = new jsPDF()
   doc.addImage(img, 'JPEG', 15, 15, 55, 13);
@@ -576,7 +577,7 @@ export function printTableinvoice({ head, body }: PrinTypeTable) {
 }
 
 
-export function printReport({ head, body, project, total }: PrinType) {
+export function printReport({ head, body, project, total, name }: PrinType) {
   const doc = new jsPDF()
   doc.addImage(img, 'JPEG', 15, 15, 55, 13);
   doc.setFontSize(10);
@@ -633,13 +634,13 @@ export function printReport({ head, body, project, total }: PrinType) {
   doc.text("TOTAL", 110, 280)
   doc.text(String(commonPrice(total)), 170, 280)
 
-  doc.save(`Reporte.pdf`)
+  doc.save(`${name}.pdf`)
 
 }
 
-export const generateExcel = (data: any, date: string, fileName = 'data.xlsx') => {
+export const generateInvoiceExcel = (data: any, date: string, fileName = 'data.xlsx') => {
   // Crear una hoja de trabajo (worksheet)
-  const offsetHorario = 240
+
   let total = 0
   const worksheet = XLSX.utils.aoa_to_sheet([
     ['MIKROG INGENIERIA S.R.L'],  // Fila para el título
@@ -657,7 +658,7 @@ export const generateExcel = (data: any, date: string, fileName = 'data.xlsx') =
           e?.Client?.name, e?.invoice_date ? format(addMinutes(new Date(e?.invoice_date), offsetHorario), 'dd/MM/yyyy') : '',
           e?.create_time ? format(addMinutes(e?.create_time ? new Date(e?.create_time) : new Date(), offsetHorario), 'dd/MM/yyyy') : '',
           e.subtotal ? commonPrice(e.subtotal) : 0,
-          e?.iTbisConstruction ? commonPrice(e.iTbis) : 0,
+          e?.iTbisConstruction ? commonPrice(e.iTbisConstruction) : 0,
           e?.iTbis ? commonPrice(e.iTbis) : 0,
           e?.total_ammount ? commonPrice(e?.total_ammount) : 0,
         ]
@@ -669,6 +670,67 @@ export const generateExcel = (data: any, date: string, fileName = 'data.xlsx') =
     [],
     [],
     [`Total         ${total}`]
+  ]);
+
+  // Aplicar estilos (opcional)
+  worksheet['A1'].s = { font: { sz: 16, bold: true } }; // Estilo para el título
+  worksheet['A2'].s = { font: { sz: 12, italic: true } }; // Estilo para el subtítulo
+
+  // Crear un libro de trabajo (workbook) y agregar la hoja de trabajo
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+
+  // Generar el archivo Excel en formato binario
+  const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+
+  // Crear un Blob con el contenido del archivo Excel
+  const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+
+  // Crear una URL para el Blob y simular la descarga
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+
+  // Limpiar después de la descarga
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+export const generatePurcharseExcel = (data: any, date: string, fileName = 'data.xlsx') => {
+  // Crear una hoja de trabajo (worksheet)
+
+  let  total_ammount = 0
+  const worksheet = XLSX.utils.aoa_to_sheet([
+    ['MIKROG INGENIERIA S.R.L'],  // Fila para el título
+    [`FECHA: ${date}`],
+    ['RNC: 131389767'], // Fila para el subtítulo
+    ['Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste'],
+    ['E-Mail: mikrogingenieria@hotmail.com'],
+    [],
+    [t("NCF"), t("supli_name"), t("invoice_date"), t("create_time"), t("ITBIS"),  t("total_ammount"),], // Fila para los encabezados de columnas de datos
+    ...data.map((e: TPucharshing) => {
+      total_ammount = Number(e?.total) + total_ammount
+      return (
+        [
+          e?.voucher,
+          e?.Supplier?.name, e?.invoice_date ? format(addMinutes(new Date(e?.invoice_date), offsetHorario), 'dd/MM/yyyy') : '',
+          e?.create_time ? format(addMinutes(e?.create_time ? new Date(e?.create_time) : new Date(), offsetHorario), 'dd/MM/yyyy') : '',
+         // e.subTotal ? commonPrice(e.subTotal) : 0,
+          // e?.iTbisConstruction ? commonPrice(e.iTbis) : 0,
+          e?.iTbis ? commonPrice(e.iTbis) : 0,
+          e?.total ? commonPrice(e?.total) : 0,
+        ]
+      )
+    }
+    )
+    , // Los datos
+    [],
+    [],
+    [],
+    [`Total         ${total_ammount}`]
   ]);
 
   // Aplicar estilos (opcional)

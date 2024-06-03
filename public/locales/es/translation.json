@@ -122,7 +122,7 @@
      "emp_address": "Dirección del empleado",
      "payroll_id": "Id Comprobante",
      "inv_id": "Número de Factura",
-     "billing_type": "Tipo de pago",
+     "billing_type": "Tipo de Factura",
      "sell_type": "Tipo de venta",
      "total_ammount": "Monto total",
      "has_discount": "Tiene descuento",
@@ -294,8 +294,8 @@
      "amount": "Cantidad",
      "location": "Locación",
      "purchase_date": "Fecha de factura de compra",
-     "project_DOP_invoices": "Facturas en pesos del projecto",
-     "project_USD_invoices": "Facturas en dolares del projecto",
+     "project_DOP_invoices": "Entradas en pesos del projecto",
+     "project_USD_invoices": "Entradas en dolares del projecto",
      "equipments setting": "Tipos de Equipos",
      "voucher_create_description": "Escriba desde el inicio de los comprantes hasta el ultimo",
      "create voucher group": "Crear grupo de comprobantes",
@@ -362,6 +362,9 @@
      "sells":"Ventas",
      "client:":"Cliente",
      "view": "Ver",
-     "pay": "Pagar"
+     "pay": "Pagar",
+     "err_upt_purcharse":"Hubo un error con el formulario de envio, confirme los datos e intente de nuevo",
+     "expences":"Gastos",
+     "expencesp":"Gastos del Proyecto"
      
 }

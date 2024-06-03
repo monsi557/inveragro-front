@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, commonPrice, generateExcel, printTableinvoice, useLang, useTablePagination } from "@/utils";
+import { DropdownIconClasses, commonPrice, generateInvoiceExcel, offsetHorario, printTableinvoice, useLang, useTablePagination } from "@/utils";
 import { getAllInvoice } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
 import { IconDropdown, DetailsUSDInvoicingTable } from "@/components";
@@ -32,7 +32,7 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
-  const offsetHorario = 240
+
 
   // Queryed Hooks
 
@@ -67,7 +67,7 @@ export default function ContextListPage(): ReactNode {
 
     const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
   
-    generateExcel(flatData, date, `Facturas-${date}.xlsx`);
+    generateInvoiceExcel(flatData, date, `Facturas-${date}.xlsx`);
   };
 
   function rowClickHandler(k: Key) {
@@ -156,11 +156,11 @@ export default function ContextListPage(): ReactNode {
             variant="ghost">
 
 
-            {t("pdf")}
+           PDF
           </Button>
           <Button color="default" onPress={handleDownload}
 
-            variant="ghost">xlsx</Button>
+            variant="ghost">XLSX</Button>
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
