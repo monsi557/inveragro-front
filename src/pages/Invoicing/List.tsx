@@ -17,10 +17,13 @@ import {
   TableHeader,
   Tabs,
   Tab,
+  RangeValue,
+  DateRangePicker,
 } from "@nextui-org/react";
 
 import type { GTableHeader, TInvoice } from "@/types";
 import { addMinutes, format } from "date-fns";
+import { parseDate } from "@internationalized/date";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -32,13 +35,17 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
+  const [range, setRange] = useState<RangeValue<any>>({
+    start: parseDate("2024-04-01"),
+    end: parseDate("2025-04-08"),
+  });
 
 
   // Queryed Hooks
 
   const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TInvoice>({
     queryKey: ["InvoicesCommonList", queryValue],
-    queryCaller: (pageParam: number) => getAllInvoice(pageParam, queryValue),
+    queryCaller: (pageParam: number) => getAllInvoice(pageParam, queryValue, range),
   });
 
   // Constants
@@ -108,6 +115,7 @@ export default function ContextListPage(): ReactNode {
 
   function onSearchClick() {
     setQueryValue((_) => filterValue);
+    refetch()
   }
 
   // Memo Based Components
@@ -141,6 +149,13 @@ export default function ContextListPage(): ReactNode {
               onKeyDown={({ key }) => key === "Enter" && setQueryValue((_) => filterValue)}
             />
           </div>
+          <DateRangePicker
+            className="pt-1"
+            labelPlacement="outside"
+            variant="bordered"
+            value={range}
+            onChange={setRange}
+          />
           <Button color="primary" onPress={onSearchClick} className="mt-1" variant="ghost">
             {t("search")}
           </Button>
