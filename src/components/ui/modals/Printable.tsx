@@ -273,6 +273,8 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
       })
     }
+    doc.setFontSize(8);
+    doc.text(billData?.comment ? billData?.comment : "", 35, 235)
 
     doc.setFontSize(10.5);
 

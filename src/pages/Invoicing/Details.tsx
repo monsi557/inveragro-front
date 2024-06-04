@@ -106,7 +106,18 @@ export default function ContextDetailsPage(): ReactNode {
         cant: 0,
         price: 0,
         total: 0
+      },
+      sureties: {
+        cant: 0,
+        price: 0,
+        total: 0
+      },
+      employment_benefits: {
+        cant: 0,
+        price: 0,
+        total: 0
       }
+
     }
   )
 
@@ -151,7 +162,7 @@ export default function ContextDetailsPage(): ReactNode {
       isItbisConstruction: isItbisConstruction,
       comment: invoiceData?.comment
     }
-    console.log(updatedata)
+   
     try {
       InvoiceFormSchema.parse(updatedata);
       // Los datos son válidos, haz algo con ellos
@@ -341,7 +352,7 @@ export default function ContextDetailsPage(): ReactNode {
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       const preSum = parseFloat(subTotal - discountable + "");
       let ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
-     
+
       if (!isItbis) ITBIS = 0
       let ITBISFORSERVICE = parseFloat((preSum * 0.18).toFixed(2));
       let ITBISCONSTRICTION = ITBISFORSERVICE * 0.1
