@@ -334,12 +334,12 @@ export default function ContextDetailsPage(): ReactNode {
         // @ts-ignore
         setVoucher(data.voucher_id ? String(data.voucher_id) : "")
         const indirec = {
-          technical_direction: { cant: data.indirect_costs[0].cant, price: data.indirect_costs[0].price, total: data.indirect_costs[0].total, id: data.indirect_costs[0].id },
-          administrative_expenses: { cant: data.indirect_costs[1].cant, price: data.indirect_costs[1].price, total: data.indirect_costs[1].total, id: data.indirect_costs[1].id },
-          transport: { cant: data.indirect_costs[2].cant, price: data.indirect_costs[2].price, total: data.indirect_costs[2].total, id: data.indirect_costs[2].id },
-          social_security: { cant: data.indirect_costs[3].cant, price: data.indirect_costs[3].price, total: data.indirect_costs[3].total, id: data.indirect_costs[3].id },
-          reimbursable_insurance: { cant: data.indirect_costs[4].cant, price: data.indirect_costs[4].price, total: data.indirect_costs[4].total, id: data.indirect_costs[4].id },
-          tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id: data.indirect_costs[5].id },
+          technical_direction: { cant: data.indirect_costs[0]?.cant, price: data.indirect_costs[0]?.price, total: data.indirect_costs[0]?.total, id: data.indirect_costs[0]?.id },
+          administrative_expenses: { cant: data.indirect_costs[1]?.cant, price: data.indirect_costs[1]?.price, total: data.indirect_costs[1]?.total, id: data.indirect_costs[1]?.id },
+          transport: { cant: data.indirect_costs[2]?.cant, price: data.indirect_costs[2]?.price, total: data.indirect_costs[2]?.total, id: data.indirect_costs[2]?.id },
+          social_security: { cant: data.indirect_costs[3]?.cant, price: data.indirect_costs[3]?.price, total: data.indirect_costs[3]?.total, id: data.indirect_costs[3]?.id },
+          reimbursable_insurance: { cant: data.indirect_costs[4]?.cant, price: data.indirect_costs[4]?.price, total: data.indirect_costs[4]?.total, id: data.indirect_costs[4]?.id },
+          tax: { cant: data.indirect_costs[5]?.cant, price: data.indirect_costs[5]?.price, total: data.indirect_costs[5]?.total, id: data.indirect_costs[5]?.id },
           sureties:{ cant: data.indirect_costs[6]?.cant ? data.indirect_costs[6]?.cant : 0, price: data.indirect_costs[6]?.price? data.indirect_costs[6]?.price : 0, total: data.indirect_costs[6]?.total? data.indirect_costs[6]?.total : 0, id: data.indirect_costs[6]?.id ?  data.indirect_costs[6]?.id: null },
           employment_benefits:{ cant: data.indirect_costs[7]?.cant ? data.indirect_costs[7]?.cant : 0, price: data.indirect_costs[7]?.price? data.indirect_costs[7]?.price : 0, total: data.indirect_costs[7]?.total? data.indirect_costs[7]?.total : 0, id: data.indirect_costs[7]?.id ?  data.indirect_costs[7]?.id: null },
         }
@@ -357,7 +357,7 @@ export default function ContextDetailsPage(): ReactNode {
     if (data && !isFetching) {
       console.log(content)
       const subTotal = content.reduce(
-        (prev, curr) => (curr.total + prev) ,
+        (prev, curr) => (curr?.total + prev) ,
         0.0
       );
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");

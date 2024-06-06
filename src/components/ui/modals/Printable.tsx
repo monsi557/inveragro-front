@@ -171,7 +171,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     return
   }
 
-  addNewlines(billData?.clientData?.name ? billData?.clientData?.name : "", 46)
+  addNewlines(billData?.clientData?.name ? billData?.clientData?.name : "", 36)
 
 
 
