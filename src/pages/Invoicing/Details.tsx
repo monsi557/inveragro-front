@@ -133,10 +133,12 @@ export default function ContextDetailsPage(): ReactNode {
   async function legalSave() {
 
     if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
+      if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
     if (!methodpaySelector) return toast.error(t("select_method_pay"))
     if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
     if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
+    
     if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")  ) return toast.error(t("select_rnc"))
    
  
@@ -337,7 +339,9 @@ export default function ContextDetailsPage(): ReactNode {
           transport: { cant: data.indirect_costs[2].cant, price: data.indirect_costs[2].price, total: data.indirect_costs[2].total, id: data.indirect_costs[2].id },
           social_security: { cant: data.indirect_costs[3].cant, price: data.indirect_costs[3].price, total: data.indirect_costs[3].total, id: data.indirect_costs[3].id },
           reimbursable_insurance: { cant: data.indirect_costs[4].cant, price: data.indirect_costs[4].price, total: data.indirect_costs[4].total, id: data.indirect_costs[4].id },
-          tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id: data.indirect_costs[5].id }
+          tax: { cant: data.indirect_costs[5].cant, price: data.indirect_costs[5].price, total: data.indirect_costs[5].total, id: data.indirect_costs[5].id },
+          sureties:{ cant: data.indirect_costs[6]?.cant ? data.indirect_costs[6]?.cant : 0, price: data.indirect_costs[6]?.price? data.indirect_costs[6]?.price : 0, total: data.indirect_costs[6]?.total? data.indirect_costs[6]?.total : 0, id: data.indirect_costs[6]?.id ?  data.indirect_costs[6]?.id: null },
+          employment_benefits:{ cant: data.indirect_costs[7]?.cant ? data.indirect_costs[7]?.cant : 0, price: data.indirect_costs[7]?.price? data.indirect_costs[7]?.price : 0, total: data.indirect_costs[7]?.total? data.indirect_costs[7]?.total : 0, id: data.indirect_costs[7]?.id ?  data.indirect_costs[7]?.id: null },
         }
 
         setIsFormal(data?.billing_type_id === 2 ? false : true)

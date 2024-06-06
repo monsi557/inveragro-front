@@ -308,6 +308,7 @@
      "select_date":"Select a valid invoice date",
      "select_voucher": "Select voucher",
      "select_billing":"Select billing type",
-     "select_rnc":"Select RNC"
+     "select_rnc":"Select RNC",
+     "select_payment": "Select sell type"
      
 }
