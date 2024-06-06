@@ -351,8 +351,9 @@ export default function ContextDetailsPage(): ReactNode {
 
   useEffect(() => {
     if (data && !isFetching) {
+      console.log(content)
       const subTotal = content.reduce(
-        (prev, curr) => (parseFloat(curr.singlePrice + "") + prev) * parseFloat(curr.quantity + ""),
+        (prev, curr) => (curr.total + prev) ,
         0.0
       );
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
@@ -363,6 +364,7 @@ export default function ContextDetailsPage(): ReactNode {
       let ITBISFORSERVICE = parseFloat((preSum * 0.18).toFixed(2));
       let ITBISCONSTRICTION = ITBISFORSERVICE * 0.1
       if (!isItbisConstruction) ITBISCONSTRICTION = 0
+     
       setInvoiceData((old) => ({
         ...old,
         indirectCosts: indirectCosts,
