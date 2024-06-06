@@ -13,8 +13,8 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const columns: GTableHeader<TPricingsTableItem> = [
     { name: t("delete"), uid: "Actions", className: "text-left" },
     { name: t("quantity"), uid: "quantity" },
-    { name: t("name"), uid: "name", className: "w-min-{200px}" },
-    { name: t("desc"), uid: "description", className: "w-full" },
+    { name: t("desc"), uid: "name", className: "w-full" },
+   // { name: t("desc"), uid: "description", className: "w-full" },
     { name: t("price"), uid: "singlePrice", className: "text-end" },
     { name: t("import"), uid: "total", className: "text-end" },
   ];
@@ -49,8 +49,8 @@ console.log(items)
         case "name":
 
           return (
-            <div className="text-center w-56">
-              {<Input
+       
+              <Input
                 min={1}
                 size="sm"
                 className="w-full"
@@ -85,19 +85,19 @@ console.log(items)
                 // </>}
               />
 
-              }
+              
 
-            </div>
+          
           );
         case "description":
           return (
-
             <Input
               min={1}
               size="sm"
+              type="text"
               className="w-full"
               variant="bordered"
-              value={item.description + ""}
+              value={item?.description + ""}
               onChange={({ target: { value } }) => updateItemQty(value, id, "description")}
             />
           );

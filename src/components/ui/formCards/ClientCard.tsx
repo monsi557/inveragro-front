@@ -224,6 +224,7 @@ export default function ClientSideCard({ t,
                 label={t("client_doc")}
                 labelPlacement="outside"
                 onValueChange={() => { }}
+                errorMessage={errors?.rnc}
                 endContent={
                   <>
                     <label className="sr-only" htmlFor="doc_id_type">

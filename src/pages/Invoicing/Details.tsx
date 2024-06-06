@@ -132,9 +132,14 @@ export default function ContextDetailsPage(): ReactNode {
   // Form Hook
   async function legalSave() {
 
-    if (!invoiceData.ClientId) toast.error("select_client")
-    if (!methodpaySelector) toast.error(t("select_method_pay"))
-
+    if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
+    if (!invoiceData?.ClientId) return toast.error(t("select_client"))
+    if (!methodpaySelector) return toast.error(t("select_method_pay"))
+    if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
+    if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
+    if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")  ) return toast.error(t("select_rnc"))
+   
+ 
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -152,7 +157,7 @@ export default function ContextDetailsPage(): ReactNode {
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
       invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day),
-      project_id: Number(projectSelector),
+      project_id: Number.isNaN(Number(projectSelector))  ? null:  Number(projectSelector),
       voucher_id: Number(voucher),
       method_type_id: Number(methodpaySelector),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
@@ -162,9 +167,10 @@ export default function ContextDetailsPage(): ReactNode {
       isItbisConstruction: isItbisConstruction,
       comment: invoiceData?.comment
     }
-   
+
     try {
       InvoiceFormSchema.parse(updatedata);
+
       // Los datos son válidos, haz algo con ellos
       if (isNew) {
         toast.promise(createInvoice(updatedata), {
@@ -239,7 +245,7 @@ export default function ContextDetailsPage(): ReactNode {
         clone[manipulatedIdx]["name"] = value.name;
         clone[manipulatedIdx]["itemId"] = value.id;
         clone[manipulatedIdx]["singlePrice"] = value.price;
-        clone[manipulatedIdx]["description"] = value.description;
+        //    clone[manipulatedIdx]["description"] = value.description;
         clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]);
         break;
       case "quantity":

@@ -304,6 +304,10 @@
      "pay": "Pay",
      "err_upt_purcharse" :"",
      "expences":"Expences",
-     "expencesp":"Project expences"
+     "expencesp":"Project expences",
+     "select_date":"Select a valid invoice date",
+     "select_voucher": "Select voucher",
+     "select_billing":"Select billing type",
+     "select_rnc":"Select RNC"
      
 }
