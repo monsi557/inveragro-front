@@ -180,7 +180,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     const doc = new jsPDF()
     const it = billData?.content !== undefined ? billData?.content.map((e) => {
       //const { itemId, id, ...rest } = e;
-      const toPrint = [e.id, e.name, e.quantity, commonPrice(Number(e.singlePrice)), commonPrice(Number(e.total))]
+      const toPrint = [e.id, e?.name, e?.description, e?.quantity, commonPrice(Number(e.singlePrice)), commonPrice(Number(e.total))]
       // console.log(rest)
       return toPrint
     }) : []
@@ -259,11 +259,10 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
           cellWidth: 15
         },
         1: {
-          cellWidth: 92
+          cellWidth: 77
         },
-
         2: {
-          cellWidth: 25
+          cellWidth: 15
         },
         3: {
           cellWidth: 25
@@ -271,12 +270,15 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
         4: {
           cellWidth: 25
         },
+        5: {
+          cellWidth: 25
+        },
 
 
       },
       theme: "plain",
       margin: { top: 80, bottom: 0 },
-      head: [["Partida", "Descripción", "Cantidad", "P.U", "Valor"]],
+      head: [["Partida", "Descripción", "Unidad", "Cantidad", "P.U", "Valor"]],
       body: it
     })
 

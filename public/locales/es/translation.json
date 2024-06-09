@@ -370,5 +370,6 @@
      "select_voucher": "Seleccione un comprobante",
      "select_billing": "Seleccione el tipo de pago",
      "select_rnc": "El campo RNC es requerido cuando el tipo de facturación es proforma",
-     "select_payment": "Seleccione tipo de venta"
+     "select_payment": "Seleccione tipo de venta",
+     "unit": "Unidad"
 }

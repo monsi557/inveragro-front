@@ -1,11 +1,11 @@
 import { Button, Input,  Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
-import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useState, useEffect } from "react";
+import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo,  } from "react";
 import { Plus, XCircle } from "@phosphor-icons/react";
 import { commonPrice } from "@/utils";
 
 
 import type { GTableHeader, IBillingTableProps, TPricingsTableItem } from "@/types";
-import { getServicesandProduct } from "@/api/invoicing";
+//import { getServicesandProduct } from "@/api/invoicing";
 
 export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const { t, content, updateItemQty, handleDelete, handleAdd } = props;
@@ -14,19 +14,19 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
     { name: t("delete"), uid: "Actions", className: "text-left" },
     { name: t("quantity"), uid: "quantity" },
     { name: t("desc"), uid: "name", className: "w-full" },
-   // { name: t("desc"), uid: "description", className: "w-full" },
+    { name: t("unit"), uid: "description",  },
     { name: t("price"), uid: "singlePrice", className: "text-end" },
     { name: t("import"), uid: "total", className: "text-end" },
   ];
 
-  const [items, setItems] = useState([])
-console.log(items)
-  useEffect(() => {
-    getServicesandProduct().then((res: any): any => {
-      setItems(res)
-      // console.log(res)
-    })
-  }, [])
+//   const [items, setItems] = useState([])
+// console.log(items)
+//   useEffect(() => {
+//     getServicesandProduct().then((res: any): any => {
+//       setItems(res)
+//       // console.log(res)
+//     })
+//   }, [])
   const renderCell = useCallback(
     function (item: TPricingsTableItem, columnKey: Key, id?: string | number) {
       switch (columnKey) {
@@ -95,7 +95,7 @@ console.log(items)
               min={1}
               size="sm"
               type="text"
-              className="w-full"
+              className="w-[100px]"
               variant="bordered"
               value={item?.description + ""}
               onChange={({ target: { value } }) => updateItemQty(value, id, "description")}
