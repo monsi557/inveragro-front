@@ -275,19 +275,19 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
           cellWidth: 15
         },
         1: {
-          cellWidth: 77
+          cellWidth: 75
         },
         2: {
           cellWidth: 15
         },
         3: {
-          cellWidth: 25
+          cellWidth: 19
         },
         4: {
-          cellWidth: 25
+          cellWidth: 29
         },
         5: {
-          cellWidth: 25
+          cellWidth: 29
         },
 
 
