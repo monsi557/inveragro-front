@@ -374,8 +374,8 @@ export default function ContextDetailsPage(): ReactNode {
         indirectCosts: indirectCosts,
         iTbisConstruction: commonPrice(parseFloat(ITBISCONSTRICTION + "")),
         iTbis: commonPrice(parseFloat(ITBIS + "")),
-        subTotal: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + subTotal + "")),
-        total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + preSum + ITBIS + ITBISCONSTRICTION + "")),
+        subTotal: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + indirectCosts?.sureties?.total + indirectCosts?.employment_benefits?.total + subTotal + "")),
+        total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + indirectCosts.sureties.total + indirectCosts.employment_benefits.total + preSum + ITBIS + ITBISCONSTRICTION + "")),
       }));
     }
   }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis, isItbisConstruction]);

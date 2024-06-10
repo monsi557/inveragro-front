@@ -99,6 +99,22 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       price: billData?.indirectCosts?.tax?.price,
       total: billData?.indirectCosts?.tax?.total
     },
+    {
+      key: "sureties",
+      name: "Fianzas",
+      cant: billData?.indirectCosts?.sureties?.cant,
+      unit: "P.A",
+      price: billData?.indirectCosts?.sureties?.price,
+      total: billData?.indirectCosts?.sureties?.total
+    },
+    {
+      key: "employment_benefits",
+      name: "Liquidacion personal",
+      cant: billData?.indirectCosts?.employment_benefits?.cant,
+      unit: "P.A",
+      price: billData?.indirectCosts?.employment_benefits?.price,
+      total: billData?.indirectCosts?.employment_benefits?.total
+    },
   ];
 
   const columns2 = [
