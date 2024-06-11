@@ -255,7 +255,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.text(`NCF:  ${Voucher}`, 105, 40);
 
     doc.text("NOMBRE DE COMPAÑIA S.R.L", 15, 45);
-    doc.text(`CLIENTE: ${billData?.clientData?.name}`, 105, 45);
+    doc.text(`CLIENTE: ${clienName}`, 105, (45 + spaces));
 
     doc.text("RNC: 130000000", 15, 50);
     doc.text(`RNC: ${billData?.clientData?.document}`, 105, 50);
