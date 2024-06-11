@@ -1,5 +1,5 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
-import { useTablePagination } from "@/utils";
+import { commonPrice, useTablePagination } from "@/utils";
 import {
 
   Table,
@@ -17,6 +17,7 @@ import {
 
 import type { GTableHeader, ICommonDetailTableProps, TInvoice } from "@/types";
 import { getAllInvoiceUS } from "@/api/invoicing";
+import { format } from "date-fns";
 
 export default function DetailContextTable(props: ICommonDetailTableProps): ReactNode {
   // Props
@@ -36,11 +37,11 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   // Constants
   const columns: GTableHeader<TInvoice> = [
-    { name: t("inv_id"), uid: "id", },
+    { name: t("NCF"), uid: "voucher_id", },
     { name: t("client_name"), uid: "Client", },
     { name: t("billing_type"), uid: "Billing_type", },
     { name: t("total_ammount"), uid: "total_ammount", },
-    { name: t("has_discount"), uid: "total_discount", },
+   // { name: t("has_discount"), uid: "total_discount", },
     { name: t("created_by"), uid: "Created_by", },
     { name: t("invoice_date"), uid: "invoice_date", },
     { name: t("create_time"), uid: "create_time", },
@@ -105,23 +106,30 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
       case "Payment_type":
         if (item[columnKey]?.id === 1) {
-          return <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name}</p>;
+          //@ts-ignore
+
+          return <p className="bg-[green] text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
         } else {
-          return <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name}</p>;
+          //@ts-ignore
+          return <p className="bg-gray-700 text-[white] rounded text-center p-1">{item[columnKey]?.name ? t(item[columnKey]?.name) : ""}</p>;
         }
 
       case "invoice_date":
         // @ts-ignore
-        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+        return <p> {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
 
       case "create_time":
         // @ts-ignore
-        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+        return <p > {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
+
+      case "total_ammount":
+        return <p>{item[columnKey] ? commonPrice(Number(item[columnKey])) : 0}</p>
 
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
+
   const bottomContent = useMemo(() => {
     const totalPages =
       showingItems === 50 && flatData.length % 5 === 0 && flatData.length % 2 === 0 ? pages + 1 : pages;

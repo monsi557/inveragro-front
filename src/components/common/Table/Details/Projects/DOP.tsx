@@ -1,6 +1,6 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
-import { useTablePagination } from "@/utils";
+import { commonPrice, useTablePagination } from "@/utils";
 import {
   Card,
   Table,
@@ -18,6 +18,7 @@ import {
 
 import type { GTableHeader, ICommonDetailTableProps, TInvoice } from "@/types";
 import { getInvoicesProjectDOP } from "@/api/projects";
+import { format } from "date-fns";
 
 export default function DetailContextTable(props: ICommonDetailTableProps): ReactNode {
   // Props
@@ -34,15 +35,17 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
     queryCaller: (pageParam: number) => getInvoicesProjectDOP(id, pageParam),
   });
 
+
   // Constants
   const columns: GTableHeader<TInvoice> = [
-    { name: t("inv_id"), uid: "id" },
-    { name: t("billing_type"), uid: "Billing_type"  },
-    { name: t("total_ammount"), uid: "total_ammount" },
-    { name: t("has_discount"), uid: "total_discount" },
-    { name: t("created_by"), uid: "Employee" },
-    { name: t("create_time"), uid: "create_time" },
-    { name: t("project"), uid: "Project" },
+    { name: t("Cliente"), uid: "Client", className: "text-center" },
+    { name: t("NCF"), uid: "voucher_id", className: "text-center" },
+    { name: t("invoice_date"), uid: "invoice_date", className: "text-center" },
+    { name: t("total_ammount"), uid: "total_ammount", className: "text-center" },
+    // { name: t("has_discount"), uid: "total_discount" },
+    // { name: t("created_by"), uid: "Employee" },
+    // { name: t("create_time"), uid: "create_time" },
+    // { name: t("project"), uid: "Project" },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -96,27 +99,29 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
         return <p >{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
 
       case "Client":
-        return <p >{item[columnKey]?.name}</p>;
+        return <p className="text-center">{item[columnKey]?.name}</p>;
 
       case "Billing_type":
-        return <p >{item[columnKey]?.name}</p>;
+        return <p className="text-center">{item[columnKey]?.name}</p>;
 
       case "Payment_type":
-        return <p >{item[columnKey]?.name}</p>;
+        return <p className="text-center">{item[columnKey]?.name}</p>;
 
       case "invoice_date":
         // @ts-ignore
-        return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
+        return <p className="text-center"> {item[columnKey] ? format(item[columnKey], 'dd/MM/yyyy') : ""}</p>;
 
+      case "total_ammount":
+        return <p className="text-center">{item[columnKey] ? commonPrice(Number(item[columnKey])) : 0}</p>
       case "create_time":
         // @ts-ignore
         return <p > {item[columnKey] ? new Date(item[columnKey]).toDateString() : ""}</p>;
-        case "Project":
-          // @ts-ignore
-          return <p > {item[columnKey] ? item[columnKey].name : ""}</p>;
+      case "Project":
+        // @ts-ignore
+        return <p > {item[columnKey] ? item[columnKey].name : ""}</p>;
 
       default:
-        return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
+        return <p className="text-center">{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
   }, []);
 

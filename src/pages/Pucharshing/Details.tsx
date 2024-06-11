@@ -4,7 +4,7 @@ import { PurchaseFormSchema, PurchaseFormType, } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useActualContextID, useLang } from "@/utils";
+import { printPurcharshing, useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -90,6 +90,7 @@ export default function ContextDetailsPage(): ReactNode {
     let dt = {
       supplier_id: Number(supplier?.id),
       credit: data.credit,
+      iTbis: purchase.ITbis ? Number(purchase.ITbis) : 0,
       subTotal: 0,
       total: purchase?.subtotal,
       currency_type_id: Number(selectedCurrency),
@@ -100,7 +101,7 @@ export default function ContextDetailsPage(): ReactNode {
       voucher: voucher,
       others: others,
       method_type_id: Number(methodpaySelector),
-      isformal: isSelected
+      isformal: isSelected,
     }
     if (isNew) {
       toast.promise(createPucharse(dt), {
@@ -111,7 +112,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         error: () => {
           // setIsLoading(() => false);
-          return t("err_upt_serv");
+          return t("err_upt_purcharse");
         },
       });
     } else {
@@ -250,7 +251,25 @@ export default function ContextDetailsPage(): ReactNode {
           <p>{t("status")} : </p>
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
-        <IsEditButton t={t} is={editMode} pressAction={editMode ? legalSave : macroClick} />
+        <div>
+          <Button color="default" onPress={() => printPurcharshing({
+            head: [[t("quantity"), t("name"), t("desc"), t("price"), t("import")]],
+            body: [[]],
+            voucher: voucher,
+            clientData: supplier,
+            billData: content,
+            purcharse: purchase,
+            others: others,
+            date: invoiceDate,
+            currency: selectedCurrency
+          })}
+            className="my-4 mx-2"
+            variant="ghost">
+            {t("print")}
+          </Button>
+          <IsEditButton t={t} is={editMode} pressAction={editMode ? legalSave : macroClick} />
+
+        </div>
       </section>
       {/* <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2"> */}
       <SupplierSideCard

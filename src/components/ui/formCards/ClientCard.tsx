@@ -107,6 +107,7 @@ export default function ClientSideCard({ t,
     }
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
+
   const rows = [
     {
       key: "technical_direction",
@@ -149,6 +150,20 @@ export default function ClientSideCard({ t,
     {
       key: "tax",
       name: "Impuesto de ley 686",
+      cant: 0,
+      price: 0,
+      unit: "P.A"
+    },
+    {
+      key: "sureties",
+      name: "Fianzas",
+      cant: 0,
+      price: 0,
+      unit: "P.A"
+    },
+    {
+      key: "employment_benefits",
+      name: "Liquidacion personal y Prestaciones laborales",
       cant: 0,
       price: 0,
       unit: "P.A"
@@ -209,6 +224,7 @@ export default function ClientSideCard({ t,
                 label={t("client_doc")}
                 labelPlacement="outside"
                 onValueChange={() => { }}
+                errorMessage={errors?.rnc}
                 endContent={
                   <>
                     <label className="sr-only" htmlFor="doc_id_type">
@@ -335,12 +351,13 @@ export default function ClientSideCard({ t,
             <Select
               variant="bordered"
               label={t("projects")}
-              onChange={({ target: { value } }) => {
-                setProjectSelector(value)
+              onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+                setProjectSelector(e.target.value)
               }}
               labelPlacement="outside"
               errorMessage={errors?.project_id}
-              selectedKeys={String(projectSelector)}
+              selectedKeys={[String(projectSelector)]}
+              multiple={false}
               //  defaultSelectedKeys={String(invoiceData?.project_id)}
               items={projects ?? []}
               isLoading={projectsLoading}
@@ -417,6 +434,13 @@ export default function ClientSideCard({ t,
                 // setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
               }} /> */}
 
+            <Input
+              value={invoiceData?.comment}
+              onChange={(e) => {
+                setInvoiceData({ ...invoiceData, comment: e.target.value })
+              }}
+              label={t("comentario")} dir="rtl" labelPlacement="outside" variant="bordered"
+            />
           </CardBody>
 
         </Card>
@@ -433,7 +457,7 @@ export default function ClientSideCard({ t,
                 {(columnKey) => {
                   if (columnKey === "total") {
                     return (
-                      <TableCell>{indirectCosts[item.key].total}</TableCell>
+                      <TableCell>{indirectCosts[item.key]?.total}</TableCell>
                     )
                   }
                   else if (columnKey === "cant") {
@@ -444,7 +468,7 @@ export default function ClientSideCard({ t,
                           type="number"
                           placeholder="0"
                           variant="bordered"
-                          value={indirectCosts[item.key].cant.toString()} // Mostrar la cantidad actual de technical_direction
+                          value={indirectCosts[item.key]?.cant ? indirectCosts[item.key]?.cant.toString() : 0} // Mostrar la cantidad actual de technical_direction
                           onChange={({ target: { value } }) => {
                             const nuevaCantidad = value; // Convertir el valor a un número entero
                             actualizarCostosIndirectos(item.key, Number(nuevaCantidad), indirectCosts[item.key].price);
@@ -460,7 +484,7 @@ export default function ClientSideCard({ t,
                           placeholder="0.00"
                           size="sm"
                           variant="bordered"
-                          value={indirectCosts[item.key].price.toString()} // Mostrar el precio actual de technical_direction
+                          value={indirectCosts[item.key]?.price ? indirectCosts[item.key].price.toString(): 0} // Mostrar el precio actual de technical_direction
                           onChange={({ target: { value } }) => {
 
                             const nuevoPrecio = value; // Convertir el valor a un número entero

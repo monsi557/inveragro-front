@@ -6,6 +6,8 @@ import { Printer } from "@phosphor-icons/react";
 import jsPDF from "jspdf";
 import 'jspdf-autotable'
 import autoTable from 'jspdf-autotable'
+import { commonPrice } from "@/utils";
+// import { format } from "date-fns";
 
 export default function CommonPrintableComponent(props: ICommonPrintable): ReactNode {
   const { isOpen, onOpenChange } = useDisclosure();
@@ -98,7 +100,7 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     {
       key: "total_payment_ammount",
       name: props.t("total_payment_ammount"),
-      total: props.payload?.total_payment_ammount ? Number(props.payload?.total_payment_ammount).toFixed(2): "0"
+      total: props.payload?.total_payment_ammount ? Number(props.payload?.total_payment_ammount).toFixed(2) : "0"
     }
 
 
@@ -124,22 +126,29 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     },
 
   ];
+  // const date = props.date ? new Date(props?.date) : new Date()
+  // const fechaFormateada = format(date, 'dd/MM/yyyy')
   const doPress = () => {
 
+
     const income = Ingresos !== undefined ? Ingresos.map((e) => {
-      const { key, ...rest } = e; // Desestructurar el objeto, excluyendo la propiedad "key"
-      return Object.values(rest)
+      //  const { key, ...rest } = e; // Desestructurar el objeto, excluyendo la propiedad "key"
+      if (e.key === "ammount") {
+        return [e.name, e.total]
+      }
+      return [e.name, commonPrice(e.total)]
     }) : []
 
     const discounts = Descuentos !== undefined ? Descuentos.map((e) => {
-      const { key, ...rest } = e; // Desestructurar el objeto, excluyendo la propiedad "key"
+      //   const { key, ...rest } = e; // Desestructurar el objeto, excluyendo la propiedad "key"
+      const vl = [e.name, commonPrice(e.total)]
+      return vl
 
-      return Object.values(rest);
     }) : []
 
 
     const doc = new jsPDF()
-    doc.addImage(img, 'JPEG', 10, -5, 60, 50);
+    doc.addImage(img, 'JPEG', 15, 15, 55, 13);
     doc.setFontSize(10);
 
     doc.text("COMPROBANTE DE PAGO:", 15, 40);
@@ -156,6 +165,9 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     doc.text(`Contacto: ${props.employee?.phone_number ? props.employee?.phone_number : ""}`, 105, 55);
 
     autoTable(doc, {
+      headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+      bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
+      theme: "plain",
       margin: { top: 80 },
       head: [["Ingresos", "Monto Total "]],
       // @ts-ignore
@@ -163,16 +175,29 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     })
 
     autoTable(doc, {
+      headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
+      bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
+      theme: "plain",
       margin: { top: 80 },
       head: [["Descuentos", "Monto Total"]],
       // @ts-ignore
       body: discounts
     })
-    doc.setFontSize(14);
+
+    doc.setFont("", "", 700)
+
+    // doc.setDrawColor(100, 0, 0);
+    doc.line(15, 275, 190, 275)
 
 
-    doc.text("Neto a Recibir:", 15, 260)
-    doc.text(String(Number(props?.payload?.total_payment_ammount).toFixed(2) + "$"), 80, 260)
+    doc.setLineWidth(0.4);
+    // doc.line(14.1, 80, 14.1, 100);
+    // doc.line(196, 80, 196, 100);
+
+    doc.setFontSize(11);
+    doc.text("Neto a Recibir:", 110, 280)
+    doc.text(String(commonPrice(Number(props?.payload?.total_payment_ammount))), 170, 280)
+
 
     //  autoTable(doc, {
     //     margin: { top: 60 },
@@ -181,7 +206,7 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     //     body: inv
     //   })
 
-    doc.save('table.pdf')
+    doc.save(`doc-${props.employee?.document}-${props?.date}.pdf`)
   }
 
 
@@ -215,7 +240,7 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
               {/* <div ref={printvoice}><Invoice t={t} billData={billData} /></div> */}
               <Table aria-label="Example table with dynamic content">
                 <TableHeader columns={columns}>
-                  {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
+                  {(column) => <TableColumn key={column.key}>{props.t(column.label)}</TableColumn>}
                 </TableHeader>
                 <TableBody items={rows}>
                   {(item) => (

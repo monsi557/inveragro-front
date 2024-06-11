@@ -159,6 +159,7 @@ export interface IBillingModalProps extends ITranslatableComponent {
   show?:any
   setShow?:any
   isItbis?:boolean;
+  isItbisConstruction?: boolean
   
 }
 
@@ -216,7 +217,12 @@ export type TAdminDashboardStats = {
     _sum: {
       total?: number | null;
     };
-  }
+  },
+  totalspensesUS: {
+    _sum: {
+      total?: number | null;
+    };
+  },
 };
 
 export interface IStatsCardProps {

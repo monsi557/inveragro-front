@@ -2,11 +2,14 @@ import { appFetch, queryfy, sanitize } from "@/utils";
 
 import type { IGPAP, TIncType, TPucharshing, TSMR } from "@/types";
 import { PurchaseFormType } from "@/configs";
+import { RangeValue } from "@nextui-org/react";
 
-export async function getAllPucharshing(csr?: number, query?: string): TIncType<IGPAP<TPucharshing>> {
+export async function getAllPucharshing(csr?: number, query?: string , range?:RangeValue<any>): TIncType<IGPAP<TPucharshing>> {
+  const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day
+  const to = range?.end.year + "-" + range?.end.month + "-" + range?.end.day
   const [response, error] = await appFetch<IGPAP<TPucharshing>>({
     httpMethod: "GET",
-    uri: `Pucharshing/Get?currPage=${csr}&name=${query}`,
+    uri: `Pucharshing/Get?currPage=${csr}&name=${query}&from=${from}&to=${to}`,
   });
   if (error) throw new Error(error.message);
   return response;
@@ -63,6 +66,19 @@ export async function reportShopping(csr?: number, data?: any) {
   const [response, error] = await appFetch<any>({
     httpMethod: "POST",
     uri: `Pucharshing/ShoppingByMounth?currPage=${csr}`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  console.log(response, error) 
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+export async function reportProfit(csr?: number, data?: any) {
+   
+  const [response, error] = await appFetch<any>({
+    httpMethod: "POST",
+    uri: `Pucharshing/Profit?currPage=${csr}`,
     body: JSON.stringify(data),
     extraHeaders: [{ "Content-Type": "application/json" }],
   });

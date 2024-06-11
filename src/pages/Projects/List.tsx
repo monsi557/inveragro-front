@@ -39,10 +39,10 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TProjects> = [
-    { uid: "name", name: t("pro_name"),  },
+    { uid: "name", name: t("pro_name"), },
     { uid: "location", name: t("location"), },
-    { uid: "Province", name: t("province"),  },
-    { uid: "Status", name: t("status"),  },
+    { uid: "Province", name: t("province"), },
+    { uid: "Status", name: t("status"), },
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -99,12 +99,12 @@ export default function ContextListPage(): ReactNode {
     const base = (page - 1) * showingItems;
     return flatData.slice(base, base + showingItems);
   }, [page, flatData, showingItems]);
-  
+
   const onSearchChange = useCallback((value?: string) => {
     if (value) setFilterValue(value);
     else setFilterValue("");
   }, []);
-  
+
   const topContent = useMemo(() => {
     return (
       <section className="flex justify-between gap-3">
@@ -154,14 +154,14 @@ export default function ContextListPage(): ReactNode {
       </section>
     );
   }, [isFetching, filterValue, changeLang]);
-  
+
   const renderCell = useCallback((item: TProjects, columnKey: Key) => {
     switch (columnKey) {
       case "Status":
-        return  <p >{item?.Status?.name}</p>
-    case "Province":
-      return <p >{item?.Province?.name}</p>
-      
+        return <p >{item?.Status?.name}</p>
+      case "Province":
+        return <p >{item?.Province?.name}</p>
+
       default:
         return <p>{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }
@@ -206,30 +206,35 @@ export default function ContextListPage(): ReactNode {
       <p className="text-sm">{t("sw_nf")}</p>
     );
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
- // console.log(items)
+  // console.log(items)
   return (
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Projects's Maintenance Table"
-      classNames={{ wrapper: "max-h-[382px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_prj")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <>
+      <p className="text-xl font-medium leading-tight">{t("projects")}</p>
+      <br />
+
+      <Table
+        isCompact
+        topContent={topContent}
+        topContentPlacement="outside"
+        bottomContent={bottomContent}
+        onRowAction={rowClickHandler}
+        bottomContentPlacement="outside"
+        aria-label="Projects's Maintenance Table"
+        classNames={{ wrapper: "max-h-[382px]" }}
+      >
+        <TableHeader columns={columns}>
+          {(column) => (
+            <TableColumn key={column.uid} className={column.className}>
+              {column.name}
+            </TableColumn>
+          )}
+        </TableHeader>
+        <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_prj")}>
+          {(item) => (
+            <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </>
   );
 }

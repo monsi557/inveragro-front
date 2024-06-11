@@ -1,9 +1,9 @@
-import { Button, Card, CardBody, Select, SelectItem, Input as NInput, Selection } from "@nextui-org/react";
+import { Button, Card, CardBody, Select, SelectItem, Input as NInput} from "@nextui-org/react";
 import { DetailsEquipmentTable, Input, IsEditButton, SearchEmployee } from "@/components";
 import { createEquipment, getUniqueEquipment, updateEquipment } from "@/api/equipment";
 import { EquipmentFormSchema, type EquipmentFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
-import { getEquipmentTypeSelector,} from "@/api/selector";
+import { getEquipmentTypeSelector, getProjecSelector,} from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -32,10 +32,10 @@ export default function ContextDetailsPage(): ReactNode {
     queryKey: [`Equipment-Type-Selector`],
     queryFn: () => getEquipmentTypeSelector(),
   });
-  // const { data: projects, isLoading: projectsLoading } = useQuery({
-  //   queryKey: ["select-projectSelector"],
-  //   queryFn: getProjecSelector,
-  // });
+  const { data: projects, isLoading: projectsLoading } = useQuery({
+    queryKey: ["select-projectSelector"],
+    queryFn: getProjecSelector,
+  });
 
   const { formState, handleSubmit, control, reset, register, setValue } = useForm<EquipmentFormType>({
     resolver: zodResolver(EquipmentFormSchema),
@@ -61,7 +61,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [operatorName, setOperatorName] = useState("");
   const [isLoading, setIsLoading] = useState(isFetching);
   const [selectedValue, setSelectedValue] = useState("1");
-  const [selectProjects, setSelectedProject] = useState<Selection>(new Set([]));
+  const [selectProjects, setSelectedProject] = useState(new Set([]));
 
 
   function handleManifest(data: EquipmentFormType) {
@@ -386,7 +386,7 @@ export default function ContextDetailsPage(): ReactNode {
             </Select>
 
             <div className="flex w-full max-w-xs flex-col gap-2">
-              {/* <Select
+              <Select
                 size="md"
                 radius="md"
                 variant="bordered"
@@ -396,6 +396,7 @@ export default function ContextDetailsPage(): ReactNode {
                 placeholder={t("projects")}
                 selectedKeys={selectProjects}
                 className="max-w-xs"
+                // @ts-ignore
                 onSelectionChange={setSelectedProject}
                 isRequired={editMode}
                 isDisabled={!editMode}
@@ -403,13 +404,13 @@ export default function ContextDetailsPage(): ReactNode {
                 labelPlacement="outside"
 
               >
-                {!projectsLoading && projects ? projects.map((project) => (
+                {!projectsLoading && projects ? projects.map((project: any) => (
                   <SelectItem key={project.id} value={project.value}>
                     {project.name}
                   </SelectItem>
                 )) : <SelectItem key={"1"}>
                 </SelectItem>}
-              </Select> */}
+              </Select>
               {/* <p className="text-small text-default-500">Selected: {Array.from(selectProjects).join(", ")}</p> */}
             </div>
             {/* <Select

@@ -2,11 +2,14 @@ import { appFetch, queryfy } from "@/utils";
 
 import type { IGPAP, TIncType, TInvoice } from "@/types";
 import { InvoiceFormType, } from "@/configs";
+import { RangeValue } from "@nextui-org/react";
 
-export async function getAllInvoice(csr?: number, query?: string): TIncType<IGPAP<TInvoice>> {
+export async function getAllInvoice(csr?: number, query?: string, range?:RangeValue<any>): TIncType<IGPAP<TInvoice>> {
+  const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day
+  const to = range?.end.year + "-" + range?.end.month + "-" + range?.end.day
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",
-    uri: `Invoices/Get?currPage=${csr}&name=${query}`,
+    uri: `Invoices/Get?currPage=${csr}&name=${query}&from=${from}&to=${to}`,
   });
   if (error) throw new Error(error.message);
   return response;
@@ -105,6 +108,21 @@ export async function updateInvoice(data?: InvoiceFormType, id?: string): TIncTy
   if (error) throw new Error(error.message);
   return response;
 }
+
+
+export async function updateMethodPay(data?: any, id?: string): TIncType<TInvoice> {
+
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "PATCH",
+    uri: `Invoices/UpdateMethodPay/${id}`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 
 export async function deleteInvoiceDOP(id?: string): TIncType<TInvoice> {
 

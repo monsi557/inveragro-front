@@ -28,10 +28,10 @@ import {
 
 import type { IBillingModalProps } from "@/types";
 import { ReactNode, useState } from "react";
-import { format } from "date-fns";
+import { format, addMinutes } from 'date-fns';
 
 
-export default function PritnerModal({ t, billData, voucher, show, setShow, date, }: IBillingModalProps): ReactNode {
+export default function PritnerModal({ t, billData, voucher, show, setShow, date, isItbisConstruction }: IBillingModalProps): ReactNode {
   // Hooks
   const { isOpen, onOpenChange } = useDisclosure();
   const [showtaxes, setShowtaxes] = useState(true)
@@ -44,7 +44,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
   const columns = [
     { label: t("quantity"), key: "quantity", },
     { label: t("name"), key: "name" },
-    { label: t("desc"), key: "description" },
+    // { label: t("desc"), key: "description" },
     { label: t("price"), key: "singlePrice", className: "text-end" },
     { label: t("import"), key: "total", className: "text-end" },
   ];
@@ -101,6 +101,22 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       price: billData?.indirectCosts?.tax?.price,
       total: billData?.indirectCosts?.tax?.total
     },
+    {
+      key: "sureties",
+      name: "Fianzas",
+      cant: billData?.indirectCosts?.sureties?.cant,
+      unit: "P.A",
+      price: billData?.indirectCosts?.sureties?.price,
+      total: billData?.indirectCosts?.sureties?.total
+    },
+    {
+      key: "employment_benefits",
+      name: "Liquidacion personal",
+      cant: billData?.indirectCosts?.employment_benefits?.cant,
+      unit: "P.A",
+      price: billData?.indirectCosts?.employment_benefits?.price,
+      total: billData?.indirectCosts?.employment_benefits?.total
+    },
   ];
 
   const columns2 = [
@@ -110,7 +126,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     },
     {
       key: "cant",
-      label: "Cant.",
+      label: "Cantidad",
     },
     {
       key: "unit",
@@ -129,7 +145,12 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
   function reemplazarUltimosNumeros(nuevoValor: any) {
     const vlength = nuevoValor.length
     const cadena = "B0100000000"
-
+    if (vlength == 1) {
+      return cadena.replace(/\d{1}$/, nuevoValor);
+    }
+    if (vlength == 2) {
+      return cadena.replace(/\d{2}$/, nuevoValor);
+    }
     if (vlength == 3) {
       return cadena.replace(/\d{3}$/, nuevoValor);
     }
@@ -141,9 +162,9 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
   }
 
   function reemplazarPrimerosCaracteres(cadena: any, nuevoValor: any) {
+    console.log(cadena)
     return nuevoValor + cadena.slice(3);
   }
-
   let numVoucher = reemplazarUltimosNumeros(voucher)
 
   const currency = billData?.currency_type_id
@@ -152,12 +173,32 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     fechaVencimiento = "31/12/2024"
   }
 
+  let clienName = ""
+  let spaces = 0
+  function addNewlines(text: string, interval: number) {
+    let result = '';
+    let lines = 0
+    for (let i = 0; i < text.length; i += interval) {
+
+      result += text.slice(i, i + interval) + '\n';
+      lines = Math.floor(Number(text.length / interval))
+
+    }
+    clienName = result
+    spaces = lines
+    return
+  }
+
+  addNewlines(billData?.clientData?.name ? billData?.clientData?.name : "", 36)
+
+
 
   async function doPress() {
+
     const doc = new jsPDF()
     const it = billData?.content !== undefined ? billData?.content.map((e) => {
       //const { itemId, id, ...rest } = e;
-      const toPrint = [e.id, e.name, e.description, e.quantity, commonPrice(Number(e.singlePrice)), commonPrice(Number(e.total))]
+      const toPrint = [e.id, e?.name, e?.description, e?.quantity, commonPrice(Number(e.singlePrice)), commonPrice(Number(e.total))]
       // console.log(rest)
       return toPrint
     }) : []
@@ -169,10 +210,24 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       return toPrint;
     }) : []
 
-    const fecha = new Date(date);
+    // const fecha = new Date(date);
 
+
+    let fechaFormateada = date
+    if (typeof date === "string") {
+      const offsetHorario = 240
+      const fechaConOffset = addMinutes((date), offsetHorario);
+
+      fechaFormateada = format(fechaConOffset, 'dd/MM/yyyy');
+
+
+    } else {
+      console.log(date.day + "/" + date.month + "/" + date.year)
+      fechaFormateada = date.day + "/" + date.month + "/" + date.year
+    }
+    console.log(fechaFormateada)
     // Formatear la fecha al formato "dd/mm/yyyy"
-    const fechaFormateada = format(fecha, 'dd/MM/yyyy');
+    // const fechaFormateada = format(date, 'dd/MM/yyyy');
 
 
 
@@ -219,13 +274,29 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
       columnStyles: {
         0: {
-          cellWidth: 20
-        }
+          cellWidth: 15
+        },
+        1: {
+          cellWidth: 75
+        },
+        2: {
+          cellWidth: 15
+        },
+        3: {
+          cellWidth: 19
+        },
+        4: {
+          cellWidth: 29
+        },
+        5: {
+          cellWidth: 29
+        },
+
 
       },
       theme: "plain",
       margin: { top: 80, bottom: 0 },
-      head: [["Partida", "Nombre", "Descripción", "Cant.", "P.U", "Valor"]],
+      head: [["Partida", "Descripción", "Unidad", "Cantidad", "P.U", "Valor"]],
       body: it
     })
 
@@ -235,15 +306,17 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
         bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.2 }, cellWidth: "wrap" },
         margin: { top: 0 },
         theme: "plain",
-        head: [["Costos Indirectos", "Cant.", "Unidad", "Costo", "Total"]],
+        head: [["Costos Indirectos", "Cantidad", "Unidad", "Costo", "Total"]],
         body: inv
 
       })
     }
+    doc.setFontSize(8);
+    doc.text(billData?.comment ? billData?.comment : "", 35, 235)
 
     doc.setFontSize(10.5);
 
-    doc.text(`Moneda: ${currency === 1 ? "DOP" : "US"}`, 145, 250)
+    // doc.text(`Moneda: ${currency === 1 ? "DOP" : "US"}`, 145, 250)
     doc.text("Descuentos:", 145, 255)
     doc.text(billData?.total_discount !== undefined ? String(billData?.total_discount) : "0", 170, 255)
 
@@ -256,9 +329,15 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.setFontSize(8);
 
     if (showtaxes) {
-      doc.text(t("ITBIS de la Dirección Técnica, De acuerdo norma 7-07"), 35, 265)
+      doc.text(t("ITBIS"), 35, 265)
       doc.text(t("% 18"), 110, 265)
       doc.text(String(billData?.iTbis), 170, 265)
+    }
+
+    if (isItbisConstruction) {
+      doc.text(t("ITBIS de la Dirección Técnica, De acuerdo norma 7-07"), 35, 270)
+      doc.text(t("% 10"), 110, 270)
+      doc.text(billData?.iTbisConstruction ? String(billData?.iTbisConstruction) : "0", 170, 270)
     }
 
     //font
@@ -274,7 +353,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     doc.setFontSize(11);
     doc.text("TOTAL A PAGAR:", 110, 280)
-    doc.text(String(billData?.total), 170, 280)
+    doc.text(`${currency === 1 ? "DOP" : "US"} ${String(billData?.total)}`, 170, 280)
 
     doc.save(`factura(${numVoucher}-${fechaFormateada}).pdf`)
   }

@@ -13,7 +13,7 @@ export default function HandBillingTableName(props: IBillingTableProps): ReactNo
   const columns: GTableHeader<TPricingsTableItem> = [
     { name: t("delete"), uid: "Actions", className: "text-left" },
     { name: t("quantity"), uid: "quantity" },
-    { name: t("name"), uid: "name", className: "w-min-{200px}" },
+   // { name: t("name"), uid: "name", className: "w-min-{200px}" },
     { name: t("desc"), uid: "description", className: "w-full" },
     { name: t("price"), uid: "singlePrice", className: "text-end" },
     { name: t("import"), uid: "total", className: "text-end" },

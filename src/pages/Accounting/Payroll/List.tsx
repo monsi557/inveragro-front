@@ -54,8 +54,8 @@ export default function ContextListPage(): ReactNode {
     },
     {
       name: t("create_time"),
-      uid:"create_time"
-  }
+      uid: "create_time"
+    }
   ];
 
   const pages: number = Math.ceil(flatData.length / showingItems);
@@ -175,7 +175,7 @@ export default function ContextListPage(): ReactNode {
     switch (columnKey) {
       case "Employee":
         return <p>{item[columnKey]?.first_name + " " + item[columnKey]?.first_name}</p>;
-        case "Document":
+      case "Document":
         return <p>{item["Employee"]?.document}</p>;
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
@@ -223,28 +223,33 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
 
   return (
-    <Table
-      isCompact
-      topContent={topContent}
-      topContentPlacement="outside"
-      bottomContent={bottomContent}
-      onRowAction={rowClickHandler}
-      bottomContentPlacement="outside"
-      aria-label="Payroll's Maintenance Table"
-      classNames={{ wrapper: "max-h-[382px]" }}
-    >
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn key={column.uid} className={column.className}>
-            {column.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_prl")}>
-        {(item) => (
-          <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <>
+      <p className="text-xl font-medium leading-tight">{t("payroll")}</p>
+      <br />
+
+      <Table
+        isCompact
+        topContent={topContent}
+        topContentPlacement="outside"
+        bottomContent={bottomContent}
+        onRowAction={rowClickHandler}
+        bottomContentPlacement="outside"
+        aria-label="Payroll's Maintenance Table"
+        classNames={{ wrapper: "max-h-[382px]" }}
+      >
+        <TableHeader columns={columns}>
+          {(column) => (
+            <TableColumn key={column.uid} className={column.className}>
+              {column.name}
+            </TableColumn>
+          )}
+        </TableHeader>
+        <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_prl")}>
+          {(item) => (
+            <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </>
   );
 }

@@ -60,6 +60,7 @@ export type TClients = {
   contact_email?: string;
   contact_phone?: string;
   Document_Type?: TGIdNamePair;
+  comment?: string;
 };
 
 export type TSuppliers = {
@@ -88,16 +89,19 @@ export type TPucharshing = {
   supplier_id?: number;
   create_time?: any;
   update_time?: Date;
-  credit?: boolean
-  subTotal: number
-  total: number
+  credit?: boolean;
+  iTbis?: number;
+  subTotal: number;
+  total: number;
   project_id?: number;
   payment_type_id?: number;
   invoice_date?: any;
   voucher?: string;
-  method_type_id?: any
-  others: number
-  isformal?: boolean
+  method_type_id?: any;
+  others: number;
+  isformal?: boolean;
+  rnc?: string;
+  Employee?: TEmployee
 };
 
 export type TUsers = {
@@ -153,10 +157,13 @@ export type TAreas = {
 };
 
 export type TInvoice = {
+  iTbisConstruction?: any;
+  iTbis?: any;
   id?: number;
   notes?: string;
   order_id?: string;
   create_time?: Date;
+  subtotal?: any;
   total_ammount?: string;
   total_discount?: number;
   payment_type_id?: number;
@@ -168,8 +175,10 @@ export type TInvoice = {
   Client?: { id?: number; company_name?: string; RNC?: string; name?: string };
   Created_by?: { first_name?: string; last_name?: string; };
   currency_type_id?: number;
-  invoice_date?: Date;
+  invoice_date?: any;
   Project?: TProjects
+  voucher_id?: number
+  rnc?: string
 
 };
 
@@ -229,6 +238,7 @@ export type TPayrolls = {
   Employee?: TEmployee;
   Document?: TEmployee;
   with_disconts?: boolean;
+  project_id?:any
 };
 
 export type TPricingsTableItem = {

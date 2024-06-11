@@ -272,12 +272,20 @@ export const TOTAL_APP_ROUTES: Array<RouteObject> = [
       },
       {
         path: "Shopping",
-        element:  <AccountingProfitListPage />
+        element:  <AccountingPurchasingListPage/>
       },
       {
         path: "Shopping/:id",
         element: <AccountingProfitDetailPage />,
-      }
+      },
+      {
+        path: "Profit",
+        element: <AccountingProfitListPage />,
+      },
+      {
+        path: "Profit/:id",
+        element: <AccountingProfitDetailPage />,
+      },
     ]
     
   },
