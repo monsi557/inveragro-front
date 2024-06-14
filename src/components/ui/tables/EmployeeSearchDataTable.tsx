@@ -28,7 +28,7 @@ export default function EmployeeSearchTable({ t, changeLang, clickHandle }: ITCl
   // Hooks
   const { flatData, isFetching, hasNextPage, fetchNextPage, refetch } = useTablePagination<TEmployee>({
     queryKey: ["EmployeeSearchTableQuery", queryValue],
-    queryCaller: (pageParam: number) => getAllSearchableEmployees(pageParam, "name", queryValue),
+    queryCaller: (pageParam: number) => getAllSearchableEmployees(pageParam, "doc", queryValue),
   });
 
   // Constants

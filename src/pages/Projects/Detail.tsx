@@ -312,7 +312,6 @@ export default function ContextDetailsPage(): ReactNode {
                 name="description"
                 variant="bordered"
                 disabled={!editMode}
-                isRequired={editMode}
                 isReadOnly={!editMode}
                 labelPlacement="outside"
                 className="grid grid-cols-1"

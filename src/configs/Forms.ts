@@ -72,15 +72,15 @@ export type ServiceFormType = Z.infer<typeof ServiceFormSchema>;
 export const ClientFormSchema = Z.object({
   id: Z.any(),
   name: Z.string().min(1),
-  email: Z.string().email(),
+  email: Z.any(),
   address: Z.string().min(1),
   status_type_id: Z.string(),
   document: Z.string().min(1),
   document_type_id: Z.string(),
-  phone_number: Z.string().min(1),
-  contact_name: Z.string().min(1),
+  phone_number: Z.any(),
+  contact_name: Z.any(),
   contact_phone: Z.string().min(1),
-  contact_email: Z.string().email(),
+  contact_email: Z.any(),
   client_type_id: Z.string(),
   
  
@@ -166,7 +166,7 @@ export const InventoryFormSchema = Z.object({
   price: Z.string(),
   quantity: Z.string(),
   status_id: Z.string(),
-  description: Z.string(),
+  description: Z.any(),
   quantity_alert: Z.string(),
   currency_type_id:Z.string()
 });

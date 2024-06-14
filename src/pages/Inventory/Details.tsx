@@ -311,7 +311,7 @@ export default function ContextDetailsPage(): ReactNode {
                 labelPlacement="outside"
                 className="grid grid-cols-1"
                 aria-label="description_product_form"
-                errorMessage={formState.errors.description?.message}
+               /// errorMessage={formState.errors.description?.message}
               />
 
             </form>

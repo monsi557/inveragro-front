@@ -184,7 +184,7 @@ export default function ContextDetailsPage(): ReactNode {
               label={t("client_email")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              errorMessage={formState.errors.email?.message}
+           //   errorMessage={formState.errors.email?.message}
             />
 
             <Input
@@ -238,14 +238,14 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="phone_number"
               disabled={!editMode}
-              isRequired={editMode}
+            //  isRequired={editMode}
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("phone_number")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
-              errorMessage={formState.errors.phone_number?.message}
+             // pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
+            //  errorMessage={formState.errors.phone_number?.message}
             />
 
             <Input
@@ -256,13 +256,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_name"
               disabled={!editMode}
-              isRequired={editMode}
+            //  isRequired={editMode}
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_name")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              errorMessage={formState.errors.contact_name?.message}
+             // errorMessage={formState.errors.contact_name?.message}
             />
 
             <Input
@@ -273,13 +273,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_email"
               disabled={!editMode}
-              isRequired={editMode}
+           //   isRequired={editMode}
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_email")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-              errorMessage={formState.errors.contact_email?.message}
+           //   errorMessage={formState.errors.contact_email?.message}
             />
 
             <Input

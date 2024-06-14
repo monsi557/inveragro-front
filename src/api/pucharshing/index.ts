@@ -1,4 +1,4 @@
-import { appFetch, queryfy, sanitize } from "@/utils";
+import { appFetch, sanitize } from "@/utils";
 
 import type { IGPAP, TIncType, TPucharshing, TSMR } from "@/types";
 import { PurchaseFormType } from "@/configs";
@@ -15,10 +15,11 @@ export async function getAllPucharshing(csr?: number, query?: string , range?:Ra
   return response;
 }
 
-export async function getAllCreditPucharshing(csr?: number, query?: string): TIncType<IGPAP<TPucharshing>> {
+export async function getAllCreditPucharshing(csr?: number, query?: string, order?:string): TIncType<IGPAP<TPucharshing>> {
+  console.log( order)
   const [response, error] = await appFetch<IGPAP<TPucharshing>>({
     httpMethod: "GET",
-    uri: `Pucharshing/GetCredit?currPage=${csr}${queryfy(query)}`,
+    uri: `Pucharshing/GetCredit?currPage=${csr}&name=${query}&order=${order}`,
   });
   if (error) throw new Error(error.message);
   return response;

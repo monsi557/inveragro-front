@@ -371,5 +371,7 @@
      "select_billing": "Seleccione el tipo de pago",
      "select_rnc": "El campo RNC es requerido cuando el tipo de facturación es proforma",
      "select_payment": "Seleccione tipo de venta",
-     "unit": "Unidad"
+     "unit": "Unidad",
+     "select_supplier": "Seleccione un suplidor",
+     "select_item": "Seleccione un articulo"
 }
