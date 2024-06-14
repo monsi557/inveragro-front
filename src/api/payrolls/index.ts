@@ -1,11 +1,14 @@
 import { appFetch} from "@/utils";
 
 import type { IGPAP, TIncType, TPayrolls, TSMR } from "@/types";
+import { RangeValue } from "@nextui-org/react";
 
-export async function getAllPayrolls(csr?: number, query?: string): TIncType<IGPAP<TPayrolls>> {
+export async function getAllPayrolls(csr?: number, query?: string, range?:RangeValue<any>): TIncType<IGPAP<TPayrolls>> {
+  const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day
+  const to = range?.end.year + "-" + range?.end.month + "-" + range?.end.day
   const [response, error] = await appFetch<IGPAP<TPayrolls>>({
     httpMethod: "GET",
-    uri: `Payroll/Get?currPage=${csr}&name=${query}`,
+    uri: `Payroll/Get?currPage=${csr}&name=${query}&from=${from}&to=${to}`,
   });
   if (error) throw new Error(error.message);
   return response;
