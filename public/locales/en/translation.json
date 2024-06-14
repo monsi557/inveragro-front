@@ -312,6 +312,7 @@
      "select_payment": "Select sell type",
      "unit":"Unit",
      "select_supplier":"Select supplier",
-     "select_item":"Select item"
+     "select_item":"Select item",
+     "print_info":"Print information"
      
 }

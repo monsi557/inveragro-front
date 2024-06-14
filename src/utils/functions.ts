@@ -527,7 +527,7 @@ export function printTableinvoice({ head, body }: PrinTypeTable) {
   let total = 0
   const content = body.map((e: TInvoice) => {
     total = Number(e?.total_ammount) + total
-    return [e?.voucher_id, e?.Client?.name, e?.invoice_date ? format(e?.invoice_date, 'dd/MM/yyyy') : '',  e.subtotal ? commonPrice(e.subtotal) : 0, e?.iTbisConstruction ? commonPrice(e.iTbisConstruction) : 0, e?.iTbis ? commonPrice(e.iTbis) : 0, e?.total_ammount ? commonPrice(e?.total_ammount) : 0,]
+    return [e?.voucher_id, e?.Client?.name, e?.invoice_date ? format(e?.invoice_date, 'dd/MM/yyyy') : '', e.subtotal ? commonPrice(e.subtotal) : 0, e?.iTbisConstruction ? commonPrice(e.iTbisConstruction) : 0, e?.iTbis ? commonPrice(e.iTbis) : 0, e?.total_ammount ? commonPrice(e?.total_ammount) : 0,]
   })
   const doc = new jsPDF()
   doc.addImage(img, 'JPEG', 15, 15, 55, 13);
@@ -553,14 +553,14 @@ export function printTableinvoice({ head, body }: PrinTypeTable) {
       1: {
         cellWidth: 40
       },
-      4:{
-        cellWidth:24
+      4: {
+        cellWidth: 24
       },
-      5:{
-        cellWidth:24
+      5: {
+        cellWidth: 24
       },
-      6:{
-        cellWidth:24
+      6: {
+        cellWidth: 24
       },
 
     },
@@ -638,14 +638,14 @@ export function printReport({ head, body, project, total, name }: PrinType) {
 
 }
 
-export const generateInvoiceExcel = (data: any, date: string, fileName = 'data.xlsx') => {
+export const generateInvoiceExcel = (data: any, date: string, printInfo: any, fileName = 'data.xlsx') => {
   // Crear una hoja de trabajo (worksheet)
 
   let total = 0
   const worksheet = XLSX.utils.aoa_to_sheet([
-    ['MIKROG INGENIERIA S.R.L'],  // Fila para el título
+    ['MIKROG INGENIERIA S.R.L', '', '', '', '', `Cliente: ${printInfo?.name ? printInfo?.name : ""}`],  // Fila para el título
     [`FECHA: ${date}`],
-    ['RNC: 131389767'], // Fila para el subtítulo
+    ['RNC: 131389767', '', '', '', '', `RNC: ${printInfo?.rnc ? printInfo?.rnc : ""}`], // Fila para el subtítulo
     ['Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste'],
     ['E-Mail: mikrogingenieria@hotmail.com'],
     [],
@@ -699,28 +699,30 @@ export const generateInvoiceExcel = (data: any, date: string, fileName = 'data.x
   URL.revokeObjectURL(url);
 };
 
-export const generatePurcharseExcel = (data: any, date: string, fileName = 'data.xlsx') => {
+export const generatePurcharseExcel = (data: any, date: string, printInfo: any, fileName = 'data.xlsx') => {
   // Crear una hoja de trabajo (worksheet)
 
-  let  total_ammount = 0
+  let total_ammount = 0
   const worksheet = XLSX.utils.aoa_to_sheet([
-    ['MIKROG INGENIERIA S.R.L'],  // Fila para el título
+    ['MIKROG INGENIERIA S.R.L', '', '', '', '', `Supplidor: ${printInfo?.name ? printInfo?.name : ""}`],  // Fila para el título
     [`FECHA: ${date}`],
-    ['RNC: 131389767'], // Fila para el subtítulo
+    ['RNC: 131389767', '', '', '', '', `RNC: ${printInfo?.rnc ? printInfo?.rnc : ""}`], // Fila para el subtítulo
     ['Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste'],
     ['E-Mail: mikrogingenieria@hotmail.com'],
     [],
-    [t("NCF"), t("supli_name"), t("invoice_date"), t("create_time"), t("ITBIS"),  t("total_ammount"),], // Fila para los encabezados de columnas de datos
+    [t("NCF"), t("RNC"), t("invoice_date"), t("supli_name"), t("create_time"), t("ITBIS"), t("others"), t("total_ammount")], // Fila para los encabezados de columnas de datos
     ...data.map((e: TPucharshing) => {
       total_ammount = Number(e?.total) + total_ammount
       return (
         [
           e?.voucher,
+          e?.Supplier?.document ? e?.Supplier?.document : "",
+          e?.invoice_date ? format(addMinutes(new Date(e?.invoice_date), offsetHorario), 'dd/MM/yyyy') : '',
           e?.Supplier?.name, e?.invoice_date ? format(addMinutes(new Date(e?.invoice_date), offsetHorario), 'dd/MM/yyyy') : '',
           e?.create_time ? format(addMinutes(e?.create_time ? new Date(e?.create_time) : new Date(), offsetHorario), 'dd/MM/yyyy') : '',
-         // e.subTotal ? commonPrice(e.subTotal) : 0,
-          // e?.iTbisConstruction ? commonPrice(e.iTbis) : 0,
+
           e?.iTbis ? commonPrice(e.iTbis) : 0,
+          e?.others ? commonPrice(e.others) : 0,
           e?.total ? commonPrice(e?.total) : 0,
         ]
       )
@@ -771,13 +773,13 @@ export const generatePayrollExcel = (data: any, date: string, fileName = 'data.x
     ['Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste'],
     ['E-Mail: mikrogingenieria@hotmail.com'],
     [],
-    [ t("payroll_id"), t("Employee"), t("document"), t("total_payment"), t("create_time"),], // Fila para los encabezados de columnas de datos
+    [t("payroll_id"), t("Employee"), t("document"), t("total_payment"), t("create_time"),], // Fila para los encabezados de columnas de datos
     ...data.map((e: TPayrolls) => {
       total = Number(e?.total_payment_ammount) + total
       return (
         [
           e?.id,
-          e?.Employee?.first_name + " " + e?.Employee?.last_name, 
+          e?.Employee?.first_name + " " + e?.Employee?.last_name,
           e?.Employee?.document,
           e?.total_payment_ammount ? commonPrice(e?.total_payment_ammount) : 0,
           e?.create_time ? format(addMinutes(e?.create_time ? new Date(e?.create_time) : new Date(), offsetHorario), 'dd/MM/yyyy') : '',

@@ -373,5 +373,6 @@
      "select_payment": "Seleccione tipo de venta",
      "unit": "Unidad",
      "select_supplier": "Seleccione un suplidor",
-     "select_item": "Seleccione un articulo"
+     "select_item": "Seleccione un articulo",
+     "print_info": "Información de impresión"
 }
