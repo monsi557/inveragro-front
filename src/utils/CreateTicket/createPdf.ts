@@ -1,6 +1,7 @@
 import pdfMake from 'pdfmake/build/pdfmake';
 
-import pdfFonts from 'pdfmake-unicode/dist/pdfmake-unicode';
+import * as pdfFonts from 'pdfmake-unicode/dist/pdfmake-unicode';
+
 
 
 
