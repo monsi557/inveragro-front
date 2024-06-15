@@ -19,6 +19,9 @@ import {
   Tab,
   RangeValue,
   DateRangePicker,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
 } from "@nextui-org/react";
 
 import type { GTableHeader, TInvoice } from "@/types";
@@ -39,6 +42,11 @@ export default function ContextListPage(): ReactNode {
     start: parseDate("2024-04-01"),
     end: parseDate("2025-04-08"),
   });
+  const [printInfo, setPrintInfo] = useState({
+    rnc: "",
+    name: ""
+
+  });
 
 
   // Queryed Hooks
@@ -50,6 +58,7 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TInvoice> = [
+    { name: t("Id"), uid: "id", },
     { name: t("NCF"), uid: "voucher_id", },
     { name: t("client_name"), uid: "Client", },
     { name: t("billing_type"), uid: "Billing_type", },
@@ -73,8 +82,8 @@ export default function ContextListPage(): ReactNode {
   const handleDownload = () => {
 
     const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
-  
-    generateInvoiceExcel(flatData, date, `Facturas-${date}.xlsx`);
+
+    generateInvoiceExcel(flatData, date, printInfo, `Facturas-${date}.xlsx`);
   };
 
   function rowClickHandler(k: Key) {
@@ -163,7 +172,7 @@ export default function ContextListPage(): ReactNode {
         <div className="hidden md:flex md:gap-2">
           {/* <PopOverFilters t={t} /> */}
           <Button color="default" onPress={() => printTableinvoice({
-            head: [[t("NCF"), t("client_name"), t("invoice_date"), t("subtotal"), "ITB 10%" ,t("ITBIS"), t("total_ammount"),]],
+            head: [[t("NCF"), t("client_name"), t("invoice_date"), t("subtotal"), "ITB 10%", t("ITBIS"), t("total_ammount"),]],
             body: flatData,
 
           })}
@@ -171,11 +180,28 @@ export default function ContextListPage(): ReactNode {
             variant="ghost">
 
 
-           PDF
+            PDF
           </Button>
-          <Button color="default" onPress={handleDownload}
+          <Popover placement="bottom" showArrow offset={10}>
+            <PopoverTrigger>
+              <Button color="default" variant="ghost">XLSX</Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-full ">
+              <p className="my-3">{t("print_info")}</p>
+              <Input className="mb-2" label={t("client_name")} onChange={(e) => setPrintInfo({
+                ...printInfo,
+                name: e.target.value
+              })} />
+              <Input className="mb-2" label="RNC" onChange={(e) => setPrintInfo({
+                ...printInfo,
+                rnc: e.target.value
+              })} />
+              <Button color="default" className="w-full" onPress={handleDownload}
 
-            variant="ghost">XLSX</Button>
+                variant="ghost">Imprimir</Button>
+            </PopoverContent>
+          </Popover>
+
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
@@ -287,7 +313,7 @@ export default function ContextListPage(): ReactNode {
 
   return (
     <>
-      <p className="text-xl font-medium leading-tight">{t("invoicing")}</p>
+      <p className="text-3xl font-medium leading-tight">{t("invoicing")}</p>
       <br />
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("DOP")}>

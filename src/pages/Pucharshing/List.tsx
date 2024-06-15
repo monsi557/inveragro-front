@@ -16,6 +16,9 @@ import {
   TableColumn,
   TableHeader,
   RangeValue,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
 } from "@nextui-org/react";
 import { DateRangePicker } from "@nextui-org/date-picker";
 
@@ -38,6 +41,11 @@ export default function ContextListPage(): ReactNode {
   const [range, setRange] = useState<RangeValue<any>>({
     start: parseDate("2024-04-01"),
     end: parseDate("2025-04-08"),
+  });
+  const [printInfo, setPrintInfo] = useState({
+    rnc: "",
+    name: ""
+
   });
 
 
@@ -89,7 +97,7 @@ export default function ContextListPage(): ReactNode {
 
   const handleDownload = () => {
     const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
-    generatePurcharseExcel(flatData, date, `Compras-${date}.xlsx`);
+    generatePurcharseExcel(flatData, date, printInfo, `Compras-${date}.xlsx`);
   };
 
   function rowClickHandler(k: Key) {
@@ -154,7 +162,7 @@ export default function ContextListPage(): ReactNode {
             className="pt-1"
             variant="bordered"
             value={filterValue}
-            placeholder={t("sbname")}
+            placeholder={t("search")}
             labelPlacement="outside"
             onValueChange={onSearchChange}
             onClear={() => setFilterValue("")}
@@ -185,9 +193,25 @@ export default function ContextListPage(): ReactNode {
             variant="ghost">
             PDF
           </Button>
-          <Button color="default" onPress={handleDownload}
+          <Popover placement="bottom" showArrow offset={10}>
+            <PopoverTrigger>
+              <Button color="default" variant="ghost">XLSX</Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-full ">
+              <p className="my-3">{t("print_info")}</p>
+              <Input className="mb-2" label={t("supli_name")} onChange={(e) => setPrintInfo({
+                ...printInfo,
+                name: e.target.value
+              })} />
+              <Input className="mb-2" label="RNC" onChange={(e) => setPrintInfo({
+                ...printInfo,
+                rnc: e.target.value
+              })} />
+              <Button color="default" className="w-full" onPress={handleDownload}
 
-            variant="ghost">XLSX</Button>
+                variant="ghost">Imprimir</Button>
+            </PopoverContent>
+          </Popover>
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>

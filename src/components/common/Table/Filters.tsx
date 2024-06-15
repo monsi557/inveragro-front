@@ -6,7 +6,7 @@ import type { IPopOverFilterProps } from "@/types";
 
 export default function PoppableFilters({ isFetching, children, areApplied }: IPopOverFilterProps): ReactNode {
   return (
-    <Popover placement="bottom-start" backdrop="opaque" showArrow>
+    <Popover placement="bottom-start" backdrop="transparent" showArrow>
       <Badge placement="top-left" size="lg" color="primary" content={areApplied ? "" : undefined}>
         <PopoverTrigger>
           <Button isIconOnly isLoading={isFetching} color="primary" variant="ghost">
@@ -14,7 +14,7 @@ export default function PoppableFilters({ isFetching, children, areApplied }: IP
           </Button>
         </PopoverTrigger>
       </Badge>
-      <PopoverContent>{children}</PopoverContent>
+      <PopoverContent className="flex justify-start">{children}</PopoverContent>
     </Popover>
   );
 }

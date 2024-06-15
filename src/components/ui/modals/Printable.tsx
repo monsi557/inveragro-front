@@ -270,6 +270,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.text(`Tel: ${billData?.clientData?.phone_number}`, 105, 65);
 
     autoTable(doc, {
+      tableWidth: 182,
       headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
       bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, cellWidth: "wrap" },
       columnStyles: {
@@ -283,13 +284,14 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
           cellWidth: 15
         },
         3: {
-          cellWidth: 19
+          minCellWidth: 15
         },
         4: {
-          cellWidth: 29
+          minCellWidth: 29
+
         },
         5: {
-          cellWidth: 29
+          minCellWidth: 29
         },
 
 
@@ -302,6 +304,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     if (show) {
       autoTable(doc, {
+        
         headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
         bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.2 }, cellWidth: "wrap" },
         margin: { top: 0 },
@@ -312,7 +315,11 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       })
     }
     doc.setFontSize(8);
-    doc.text(billData?.comment ? billData?.comment : "", 35, 235)
+    doc.text("Datos Bancarios", 15, 215)
+    doc.text("Banco Popular Dominicano", 15, 220)
+    doc.text("Cuenta corriente en pesos  no. 796212702", 15, 225)
+    doc.text("Cuenta en dólares de ahorro no. 817649916", 15, 230)
+    doc.text(billData?.comment ? billData?.comment : "", 15, 2370)
 
     doc.setFontSize(10.5);
 

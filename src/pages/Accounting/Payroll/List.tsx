@@ -1,7 +1,7 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
 import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
-import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
-import { IconDropdown, PopTableFilter } from "@/components";
+import { DropdownIconClasses, generatePayrollExcel, offsetHorario, useLang, useTablePagination } from "@/utils";
+import { IconDropdown } from "@/components";
 import { getAllPayrolls } from "@/api/payrolls";
 import { useNavigate } from "react-router-dom";
 import {
@@ -15,9 +15,13 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
+  DateRangePicker,
+  RangeValue,
 } from "@nextui-org/react";
 
 import type { GTableHeader, TPayrolls } from "@/types";
+import { parseDate } from "@internationalized/date";
+import { addMinutes, format } from "date-fns";
 
 export default function ContextListPage(): ReactNode {
   // Hooks
@@ -30,11 +34,15 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
+  const [range, setRange] = useState<RangeValue<any>>({
+    start: parseDate("2024-04-01"),
+    end: parseDate("2025-04-08"),
+  });
 
   // Queryed Hooks
   const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TPayrolls>({
     queryKey: ["PayrollCommonList", queryValue],
-    queryCaller: (pageParam: number) => getAllPayrolls(pageParam, queryValue),
+    queryCaller: (pageParam: number) => getAllPayrolls(pageParam, queryValue, range),
   });
 
   // Constants
@@ -66,6 +74,13 @@ export default function ContextListPage(): ReactNode {
     refetch();
     setPage(1);
   }
+
+  const handleDownload = () => {
+
+    const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
+
+    generatePayrollExcel(flatData, date, `Nomina-${date}.xlsx`);
+  };
 
   function rowClickHandler(k: Key) {
     nav(`/Accounting/Payroll/${JSON.stringify({ val: k })}`, {
@@ -108,6 +123,7 @@ export default function ContextListPage(): ReactNode {
 
   function onSearchClick() {
     setQueryValue((_) => filterValue);
+    refetch();
   }
 
   // Memo Based Components
@@ -138,15 +154,26 @@ export default function ContextListPage(): ReactNode {
             startContent={<MagnifyingGlass size={20} />}
             onKeyDown={({ key }) => key === "Enter" && setQueryValue((_) => filterValue)}
           />
+          <DateRangePicker
+            className="pt-1"
+            labelPlacement="outside"
+            variant="bordered"
+            value={range}
+            onChange={setRange}
+          />
           <Button color="primary" onPress={onSearchClick} className="mt-1" variant="ghost">
             {t("search")}
           </Button>
         </div>
         <div className="hidden md:flex md:gap-2">
-          <PopTableFilter isFetching={isFetching} />
           <Button isIconOnly isLoading={isFetching} onPress={voidRefetch} color="primary" variant="ghost">
             {!isFetching && <ArrowsClockwise size={20} />}
           </Button>
+          <Button color="default" onPress={handleDownload}
+
+            variant="ghost">XLSX</Button>
+          {/* <PopTableFilter isFetching={isFetching} /> */}
+
           <Button onPress={goCreate} startContent={<Plus size={20} />} color="primary" variant="ghost">
             {t("n_prl")}
           </Button>

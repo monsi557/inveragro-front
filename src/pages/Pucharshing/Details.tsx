@@ -86,14 +86,15 @@ export default function ContextDetailsPage(): ReactNode {
   // Functions
   function handleManifest(data: PurchaseFormType) {
 
-    if (!supplier) toast.error(t('select_supplier'))
+    if (!supplier) return toast.error(t('select_supplier'))
+    if (purchase?.subtotal === 0) return toast.error(t('select_item'))
     let dt = {
       supplier_id: Number(supplier?.id),
       credit: data.credit,
       iTbis: purchase.ITbis ? Number(purchase.ITbis) : 0,
       subTotal: 0,
       total: purchase?.subtotal,
-      currency_type_id: Number(selectedCurrency),
+      currency_type_id: Number(selectedCurrency), 
       items: content,
       project_id: Number(selectedProject),
       payment_type_id: Number(selectedPay),

@@ -310,6 +310,9 @@
      "select_billing":"Select billing type",
      "select_rnc":"Select RNC",
      "select_payment": "Select sell type",
-     "unit":"Unit"
+     "unit":"Unit",
+     "select_supplier":"Select supplier",
+     "select_item":"Select item",
+     "print_info":"Print information"
      
 }

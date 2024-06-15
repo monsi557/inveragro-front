@@ -1,7 +1,7 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
-import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
+import { ArrowsClockwise, MagnifyingGlass, Plus, FunnelSimple } from "@phosphor-icons/react";
 import { DropdownIconClasses, commonPrice, generatePurcharseExcel, offsetHorario, printTable, useLang, useTablePagination } from "@/utils";
-import { IconDropdown } from "@/components";
+import { IconDropdown, PopTableFilter, } from "@/components";
 import { useNavigate } from "react-router-dom";
 import {
   Input,
@@ -18,6 +18,8 @@ import {
   DropdownTrigger,
   DropdownMenu,
   DropdownItem,
+  Select,
+  SelectItem,
 } from "@nextui-org/react";
 
 import type { GTableHeader, TPucharshing } from "@/types";
@@ -36,11 +38,12 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
+  const [order, setOrder] = useState("asc");
 
   // Queryed Hooks
   const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TPucharshing>({
     queryKey: ["PayrollCommonList", queryValue],
-    queryCaller: (pageParam: number) => getAllCreditPucharshing(pageParam, queryValue),
+    queryCaller: (pageParam: number) => getAllCreditPucharshing(pageParam, queryValue, order),
   });
 
   // Constants
@@ -59,6 +62,12 @@ export default function ContextListPage(): ReactNode {
   const pages: number = Math.ceil(flatData.length / showingItems);
 
   // Functions
+
+  const handleSelectionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+
+    setOrder(e.target.value);
+  };
+
 
   const updatePayable = (valor: any) => {
     // @ts-ignore
@@ -169,6 +178,28 @@ export default function ContextListPage(): ReactNode {
           </Button>
         </div>
         <div className="hidden md:flex md:gap-2">
+          <PopTableFilter isFetching={isFetching}>
+            <div className="flex gap-3 items-center">
+              <Select
+                label="Ordenar por"
+                placeholder="Ordenar por"
+                className="w-[250px] mb-1"
+                variant="bordered"
+                startContent={<FunnelSimple />}
+                onChange={handleSelectionChange}
+              >
+                <SelectItem value="date_asc" key={"date_asc"}>Fecha asc</SelectItem>
+                <SelectItem value="date_desc" key={"date_desc"}>Fecha desc</SelectItem>
+                <SelectItem value="voucher_asc" key={"voucher_asc"}>NCF asc</SelectItem>
+                <SelectItem value="voucher_desc" key={"voucher_desc"}>NCF desc</SelectItem>
+
+              </Select>
+              <Button variant="ghost" color="primary" className="w-[100px]  text-right" endContent={<ArrowsClockwise />} onPress={voidRefetch}>Buscar</Button>
+            </div>
+
+          </PopTableFilter>
+
+    
           <Button color="default" onPress={() => printTable({
             head: [[t("NCF"), t("supplier"), t("create_time"), t("purchase_date"), t("Total")]],
             body: items,

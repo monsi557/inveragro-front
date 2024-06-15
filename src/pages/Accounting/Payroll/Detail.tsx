@@ -34,7 +34,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [extraHour, setExtraHour] = useState(0)
   const [extraHour35, setExtraHour35] = useState(0)
   const [typecalc, setTypeCalc] = useState(false)
-  const [selectProjects, setSelectedProject] = useState(new Set([]));
+  const [selectProjects, setSelectedProject] = useState<Set<number>>(new Set([]));
   const [date, setDate] = useState<DateValue>(parseDate("2024-04-04"));
   const [employee, setEmployee] = useState<TEmployee>({
     id: 0,
@@ -210,9 +210,9 @@ export default function ContextDetailsPage(): ReactNode {
       payload.employee_id = Number(employee.id)
       payload.payment_type_id = employee?.Salary_type?.id !== undefined ? Number(employee.Salary_type.id) : 1
       payload.with_disconts = withDiscounts
-      
+
       //@ts-ignore
-      payload.project_id = selectProjects?.currentKey ? String(selectProjects?.currentKey): undefined
+      payload.project_id = selectProjects?.currentKey ? String(selectProjects?.currentKey) : undefined
       //@ts-ignore
       payload.date = date.toDate().toISOString()
       if (isNew) {
@@ -255,6 +255,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   useEffect(() => {
     if (data && !isFetching) {
+      console.log(data) // data is the unique payroll
       setPayload((old) => ({
         ...old,
         ammount: data.ammount,
@@ -274,6 +275,7 @@ export default function ContextDetailsPage(): ReactNode {
       setExtraHour35(data?.extra_hours_percentual ? data?.extra_hours_percentual : 0)
       setEmployee(data.Employee)
       setWithDiscounts(withDiscounts !== undefined ? data?.with_disconts : false)
+      setSelectedProject(new Set([data?.project_id]))
       setDate(data.date ? parseDate(data.date.slice(0, 10)) : parseDate("2024-04-04"))
 
     }
@@ -320,7 +322,7 @@ export default function ContextDetailsPage(): ReactNode {
             onSelectionChange={setSelectedProject}
             isRequired={editMode}
             isDisabled={!editMode}
-          
+
             labelPlacement="outside"
 
           >

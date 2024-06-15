@@ -1,9 +1,9 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
-import { ArrowsClockwise, MagnifyingGlass, Plus } from "@phosphor-icons/react";
+import { ArrowsClockwise, FunnelSimple, MagnifyingGlass, Plus } from "@phosphor-icons/react";
 import { DropdownIconClasses, commonPrice, generateInvoiceExcel, offsetHorario, printTableinvoice, useLang, useTablePagination } from "@/utils";
 import { getCreditInvoice, updateMethodPay } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
-import { IconDropdown } from "@/components";
+import { IconDropdown, PopTableFilter } from "@/components";
 import {
   Input,
   Table,
@@ -21,6 +21,8 @@ import {
   DropdownTrigger,
   DropdownMenu,
   DropdownItem,
+  Select,
+  SelectItem,
 } from "@nextui-org/react";
 import { addMinutes, format } from 'date-fns';
 
@@ -38,11 +40,12 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
+  const [order, setOrder] = useState("asc");
   // Queryed Hooks
 
   const { flatData, hasNextPage, fetchNextPage, isFetching, refetch } = useTablePagination<TInvoice>({
     queryKey: ["InvoicesCommonList", queryValue],
-    queryCaller: (pageParam: number) => getCreditInvoice(pageParam, queryValue),
+    queryCaller: (pageParam: number) => getCreditInvoice(pageParam, queryValue, order),
   });
 
   // Constants
@@ -87,6 +90,12 @@ export default function ContextListPage(): ReactNode {
     refetch();
     setPage(1);
   }
+
+
+  const handleSelectionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+
+    setOrder(e.target.value);
+  };
 
 
   const handleDownload = () => {
@@ -172,6 +181,26 @@ export default function ContextListPage(): ReactNode {
         </div>
         <div className="hidden md:flex md:gap-2">
           {/* <PopOverFilters t={t} /> */}
+          <PopTableFilter isFetching={isFetching}>
+            <div className="flex gap-3 items-center">
+              <Select
+                label="Ordenar por"
+                placeholder="Ordenar por"
+                className="w-[250px] mb-1"
+                variant="bordered"
+                startContent={<FunnelSimple />}
+                onChange={handleSelectionChange}
+              >
+                <SelectItem value="date_asc" key={"date_asc"}>Fecha asc</SelectItem>
+                <SelectItem value="date_desc" key={"date_desc"}>Fecha desc</SelectItem>
+                <SelectItem value="voucher_asc" key={"voucher_asc"}>NCF asc</SelectItem>
+                <SelectItem value="voucher_desc" key={"voucher_desc"}>NCF desc</SelectItem>
+
+              </Select>
+              <Button variant="ghost" color="primary" className="w-[100px]  text-right" endContent={<ArrowsClockwise />} onPress={voidRefetch}>Buscar</Button>
+            </div>
+
+          </PopTableFilter>
           <Button color="default" onPress={() => printTableinvoice({
             head: [[t("NCF"), t("client_name"), t("invoice_date"), t("create_time"), t("total_ammount"),]],
             body: items,

@@ -1,4 +1,4 @@
-import { appFetch, queryfy } from "@/utils";
+import { appFetch} from "@/utils";
 
 import type { ProjectFormType } from "@/configs";
 import type { IGPAP, TIncType, TProjects, TSMR } from "@/types";
@@ -6,7 +6,7 @@ import type { IGPAP, TIncType, TProjects, TSMR } from "@/types";
 export async function getAllProjects(csr?: number, query?: string): TIncType<IGPAP<TProjects>> {
   const [response, error] = await appFetch<IGPAP<TProjects>>({
     httpMethod: "GET",
-    uri: `Projects/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Projects/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;

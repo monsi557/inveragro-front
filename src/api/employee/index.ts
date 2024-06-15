@@ -1,4 +1,4 @@
-import { appFetch, queryfy } from "@/utils";
+import { appFetch} from "@/utils";
 
 import type { EmployeeFormType } from "@/configs";
 import type { IGPAP, TIncType, TEmployee, TSMR, TEquipment, TPayrolls, TProjects } from "@/types";
@@ -6,7 +6,7 @@ import type { IGPAP, TIncType, TEmployee, TSMR, TEquipment, TPayrolls, TProjects
 export async function getAllEmployee(csr?: number, query?: string): TIncType<IGPAP<TEmployee>> {
   const [response, error] = await appFetch<IGPAP<TEmployee>>({
     httpMethod: "GET",
-    uri: `Employee/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Employee/Get?currPage=${csr}&doc=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;
