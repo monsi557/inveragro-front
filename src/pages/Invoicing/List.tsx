@@ -142,7 +142,7 @@ export default function ContextListPage(): ReactNode {
   const topContent = useMemo(() => {
     return (
       <section className="flex justify-between gap-3">
-        <div className="flex justify-between gap-2">
+        <div className="flex justify-between gap-2 flex-wrap md:flex-nowrap">
           <div className="">
             <Input
               isClearable

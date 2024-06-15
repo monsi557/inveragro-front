@@ -410,12 +410,12 @@ export default function ContextDetailsPage(): ReactNode {
   }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis, isItbisConstruction]);
   return (<>
     <section className="text-foreground">
-      <section className="flex justify-between gap-4 mb-2">
+      <section className="flex justify-between gap-4 mb-2 flex-wrap md:flex-nowrap">
         <div className="flex gap-2 mt-2 font-bold">
           <p>{t("status")} :</p>
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
-        <div className="flex gap-2 ">
+        <div className="flex gap-2 flex-wrap md:flex-nowrap">
           {editMode ? <Button color="danger" variant="bordered"  onClick={() => onGenerateTicket('b64')}>
             {t("delete")}
           </Button> : ""}
