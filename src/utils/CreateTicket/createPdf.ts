@@ -83,7 +83,7 @@ const createPdf = async (props, output = 'print') => {
       if (output === 'b64') {
         //SI INDICAMOS QUE LA SALIDA SERA [b64] Base64
         const pdfMakeCreatePdf = pdfMake?.createPdf(docDefinition);
-        pdfMakeCreatePdf.getBase64((data) => {
+        pdfMakeCreatePdf.getBase64((data: any) => {
           resolve({
             success: true,
             content: data,
@@ -96,7 +96,7 @@ const createPdf = async (props, output = 'print') => {
       //ENVIAR A IMPRESIÓN DIRECTA
       if (output === 'print') {
         const pdfMakeCreatePdf = pdfMake?.createPdf(docDefinition);
-        pdfMakeCreatePdf.getBase64((data) => {
+        pdfMakeCreatePdf.getBase64((data: any) => {
           printjs({
             printable: data,
             type: 'pdf',
