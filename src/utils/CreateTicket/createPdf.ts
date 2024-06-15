@@ -1,12 +1,12 @@
 import pdfMake from 'pdfmake/build/pdfmake';
-import * as pdfFonts from 'pdfmake/build/vfs_fonts';
+//import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 // @ts-ignore
 import printjs from 'print-js';
 
 
  // @ts-ignore
 const createPdf = async (props, output = 'print') => {
-  pdfMake.vfs = pdfFonts?.pdfMake?.vfs;
+ // pdfMake.vfs = pdfFonts?.pdfMake?.vfs;
 
   return new Promise((resolve, reject) => {
     try {
@@ -80,7 +80,7 @@ const createPdf = async (props, output = 'print') => {
 
       if (output === 'b64') {
         //SI INDICAMOS QUE LA SALIDA SERA [b64] Base64
-        const pdfMakeCreatePdf = pdfMake.createPdf(docDefinition);
+        const pdfMakeCreatePdf = pdfMake?.createPdf(docDefinition);
         pdfMakeCreatePdf.getBase64((data) => {
           resolve({
             success: true,
@@ -93,7 +93,7 @@ const createPdf = async (props, output = 'print') => {
 
       //ENVIAR A IMPRESIÓN DIRECTA
       if (output === 'print') {
-        const pdfMakeCreatePdf = pdfMake.createPdf(docDefinition);
+        const pdfMakeCreatePdf = pdfMake?.createPdf(docDefinition);
         pdfMakeCreatePdf.getBase64((data) => {
           printjs({
             printable: data,
