@@ -1,15 +1,12 @@
 import pdfMake from 'pdfmake/build/pdfmake';
-
-
-
-
-
+import './vfs_fonts.js'; // Asegúrate de que la ruta sea correcta
 import printjs from 'print-js';
 // @ts-ignore
+
 const createPdf = async (props, output = 'print') => {
-  // pdfMake.vfs = pdfFonts.pdfMake.vfs;
+
   // console.log('pdfMake', pdfFonts.pdfMake.vfs);
-  
+
   return new Promise((resolve, reject) => {
     try {
       const {
