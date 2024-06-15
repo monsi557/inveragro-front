@@ -1,12 +1,15 @@
 import pdfMake from 'pdfmake/build/pdfmake';
-import * as pdfFonts from 'pdfmake/build/vfs_fonts';
-// @ts-ignore
+//@ts-ignore
+import pdfFonts from 'pdfmake-unicode/dist/pdfmake-unicode';
+
+
+
 import printjs from 'print-js';
-
-(pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
- // @ts-ignore
+// @ts-ignore
 const createPdf = async (props, output = 'print') => {
-
+  pdfMake.vfs = pdfFonts.pdfMake.vfs;
+  console.log('pdfMake', pdfMake);
+  
   return new Promise((resolve, reject) => {
     try {
       const {
@@ -67,7 +70,7 @@ const createPdf = async (props, output = 'print') => {
           },
           defaultStyle: {
             font: 'Roboto'
-         },
+          },
         },
         content,
       } = props;
@@ -120,7 +123,7 @@ const createPdf = async (props, output = 'print') => {
       reject({
         success: false,
         content: null,
-         // @ts-ignore
+        // @ts-ignore
         message: error?.message ?? 'No se pudo generar proceso.',
       });
     }
