@@ -1,15 +1,14 @@
-import * as pdfMake from "pdfmake/build/pdfmake";
+import pdfMake from 'pdfmake/build/pdfmake';
 
-import pdfFonts from 'pdfmake-unicode/dist/pdfmake-unicode';
+
 
 
 
 import printjs from 'print-js';
 // @ts-ignore
 const createPdf = async (props, output = 'print') => {
-  //@ts-ignore
-  pdfMake.vfs = pdfFonts.pdfMake.vfs;
-  console.log('pdfMake', pdfFonts.pdfMake.vfs);
+  // pdfMake.vfs = pdfFonts.pdfMake.vfs;
+  // console.log('pdfMake', pdfFonts.pdfMake.vfs);
   
   return new Promise((resolve, reject) => {
     try {
