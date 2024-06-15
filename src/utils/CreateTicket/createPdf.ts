@@ -5,8 +5,6 @@ import printjs from 'print-js';
 
 const createPdf = async (props, output = 'print') => {
 
-  // console.log('pdfMake', pdfFonts.pdfMake.vfs);
-
   return new Promise((resolve, reject) => {
     try {
       const {
