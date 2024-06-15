@@ -1,5 +1,5 @@
 import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
-import { commonPrice, defaultInvoiceData, setCommonPrice, useActualContextID, useLang } from "@/utils";
+import { commonPrice, defaultInvoiceData, setCommonPrice, useActualContextID, useLang, } from "@/utils";
 import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
@@ -10,13 +10,17 @@ import type { TActionCommonBillings, TClients, TPricingsTableItem } from "@/type
 import { toast } from "sonner";
 import { z } from "zod";
 import { getBillingTypeSelector, getCurrencyOptionsSelector, getPaymentTypeSelector, getProjecSelector, getvouchersSelector } from "@/api/selector";
-
+import generateTicket from "@/utils/CreateTicket/ticket";
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
   const { t } = useLang();
   const user = useAppStore((s) => s.user);
   const { isUS, id, isNew, nav } = useActualContextID();
+  //@ts-ignore
+  const [base64, setBase64] = useState('');
+  //@ts-ignore
+  const [message, setMessage] = useState('');
 
   // Queryed Hooks
   const { data, isFetching } = useQuery({
@@ -50,6 +54,7 @@ export default function ContextDetailsPage(): ReactNode {
   });
 
   // Internal State
+  //@ts-ignore
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [discount, setDiscount] = useState(0);
   const [editMode, setEditMode] = useState(isNew);
@@ -125,6 +130,30 @@ export default function ContextDetailsPage(): ReactNode {
   // const isFormal = invoiceData.billing_type_id === "1";
 
   // Functions
+  const onGenerateTicket = async (output: any) => {
+    setBase64('');
+    setMessage('');
+
+    const response = await generateTicket(output);
+    // @ts-ignore
+    if (!response?.success) {
+      // @ts-ignore
+      alert(response?.message);
+      return;
+    }
+
+    if (output === 'b64') {
+      // @ts-ignore
+      setBase64(response?.content ?? '');
+    }
+    // @ts-ignore
+    setMessage(response?.message);
+
+    setTimeout(() => {
+      setMessage('');
+    }, 2000);
+  };
+
 
 
   // Ref's
@@ -133,15 +162,15 @@ export default function ContextDetailsPage(): ReactNode {
   async function legalSave() {
 
     if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
-      if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
+    if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
     if (!methodpaySelector) return toast.error(t("select_method_pay"))
     if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
     if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
-    
-    if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")  ) return toast.error(t("select_rnc"))
-   
- 
+
+    if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
+
+
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -159,7 +188,7 @@ export default function ContextDetailsPage(): ReactNode {
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
       invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day),
-      project_id: Number.isNaN(Number(projectSelector))  ? null:  Number(projectSelector),
+      project_id: Number.isNaN(Number(projectSelector)) ? null : Number(projectSelector),
       voucher_id: Number(voucher),
       method_type_id: Number(methodpaySelector),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
@@ -340,8 +369,8 @@ export default function ContextDetailsPage(): ReactNode {
           social_security: { cant: data.indirect_costs[3]?.cant, price: data.indirect_costs[3]?.price, total: data.indirect_costs[3]?.total, id: data.indirect_costs[3]?.id },
           reimbursable_insurance: { cant: data.indirect_costs[4]?.cant, price: data.indirect_costs[4]?.price, total: data.indirect_costs[4]?.total, id: data.indirect_costs[4]?.id },
           tax: { cant: data.indirect_costs[5]?.cant, price: data.indirect_costs[5]?.price, total: data.indirect_costs[5]?.total, id: data.indirect_costs[5]?.id },
-          sureties:{ cant: data.indirect_costs[6]?.cant ? data.indirect_costs[6]?.cant : 0, price: data.indirect_costs[6]?.price? data.indirect_costs[6]?.price : 0, total: data.indirect_costs[6]?.total? data.indirect_costs[6]?.total : 0, id: data.indirect_costs[6]?.id ?  data.indirect_costs[6]?.id: null },
-          employment_benefits:{ cant: data.indirect_costs[7]?.cant ? data.indirect_costs[7]?.cant : 0, price: data.indirect_costs[7]?.price? data.indirect_costs[7]?.price : 0, total: data.indirect_costs[7]?.total? data.indirect_costs[7]?.total : 0, id: data.indirect_costs[7]?.id ?  data.indirect_costs[7]?.id: null },
+          sureties: { cant: data.indirect_costs[6]?.cant ? data.indirect_costs[6]?.cant : 0, price: data.indirect_costs[6]?.price ? data.indirect_costs[6]?.price : 0, total: data.indirect_costs[6]?.total ? data.indirect_costs[6]?.total : 0, id: data.indirect_costs[6]?.id ? data.indirect_costs[6]?.id : null },
+          employment_benefits: { cant: data.indirect_costs[7]?.cant ? data.indirect_costs[7]?.cant : 0, price: data.indirect_costs[7]?.price ? data.indirect_costs[7]?.price : 0, total: data.indirect_costs[7]?.total ? data.indirect_costs[7]?.total : 0, id: data.indirect_costs[7]?.id ? data.indirect_costs[7]?.id : null },
         }
 
         setIsFormal(data?.billing_type_id === 2 ? false : true)
@@ -357,7 +386,7 @@ export default function ContextDetailsPage(): ReactNode {
     if (data && !isFetching) {
       console.log(content)
       const subTotal = content.reduce(
-        (prev, curr) => (curr?.total + prev) ,
+        (prev, curr) => (curr?.total + prev),
         0.0
       );
       const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
@@ -368,7 +397,7 @@ export default function ContextDetailsPage(): ReactNode {
       let ITBISFORSERVICE = parseFloat((preSum * 0.18).toFixed(2));
       let ITBISCONSTRICTION = ITBISFORSERVICE * 0.1
       if (!isItbisConstruction) ITBISCONSTRICTION = 0
-     
+
       setInvoiceData((old) => ({
         ...old,
         indirectCosts: indirectCosts,
@@ -387,9 +416,16 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 ">
-          {editMode ? <Button color="danger" variant="bordered" onPress={onOpen}>
+          {editMode ? <Button color="danger" variant="bordered"  onClick={() => onGenerateTicket('b64')}>
             {t("delete")}
           </Button> : ""}
+          <Button color="primary" variant="bordered"  onClick={() => onGenerateTicket('print')}>
+            generar ticket
+
+          </Button>
+          <Button color="primary">
+            IMPRIMIR TICKET
+          </Button>
           <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} isItbisConstruction={isItbisConstruction} setShow={setShow} show={show} />
           <IsEditButton
             t={t}

@@ -5,6 +5,9 @@ export { default as useWindowSize } from "./hooks/useWindowSize.tsx";
 export { default as useDebounce } from "./hooks/useDebounce.ts";
 export { default as useLang } from "./hooks/useLang.tsx";
 
+
 export * from "./hooks/usePagination.tsx";
 export * from "./functions";
 export * from "./contants";
+export * from "./CreateTicket/createPdf.ts";
+export * from "./CreateTicket/ticket.ts"
