@@ -1,5 +1,5 @@
 import * as pdfMake from 'pdfmake/build/pdfmake';
-import './vfs_fonts.js'; // Asegúrate de que la ruta sea correcta
+import './vfs_fonts'; // Asegúrate de que la ruta sea correcta
 import printjs from 'print-js';
 // @ts-ignore
 
