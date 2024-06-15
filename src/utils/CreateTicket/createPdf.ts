@@ -1,5 +1,5 @@
 import pdfMake from 'pdfmake/build/pdfmake';
-//@ts-ignore
+
 import pdfFonts from 'pdfmake-unicode/dist/pdfmake-unicode';
 
 

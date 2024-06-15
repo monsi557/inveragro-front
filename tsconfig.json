@@ -28,7 +28,11 @@
       "@/*": [
         "./src/*"
       ]
-    }
+    },
+    "typeRoots": [
+      "node_modules/@types",
+      "./src/types" // Directorio personalizado para tipos de proyecto
+    ]
   },
   "include": [
     "src",
