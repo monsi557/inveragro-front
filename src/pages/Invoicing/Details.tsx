@@ -416,15 +416,18 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 flex-wrap md:flex-nowrap">
-          {editMode ? <Button color="danger" variant="bordered"  onClick={() => onGenerateTicket('b64')}>
+          {editMode ? <Button color="danger" variant="bordered"  >
             {t("delete")}
           </Button> : ""}
           <Button color="primary" variant="bordered"  onClick={() => onGenerateTicket('print')}>
             generar ticket
 
           </Button>
-          <Button color="primary">
+          <Button color="primary" onClick={() => onGenerateTicket('b64')}>
             IMPRIMIR TICKET
+          </Button>
+          <Button color="primary" onClick={() => onGenerateTicket('download')}>
+            Descargar
           </Button>
           <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} isItbisConstruction={isItbisConstruction} setShow={setShow} show={show} />
           <IsEditButton

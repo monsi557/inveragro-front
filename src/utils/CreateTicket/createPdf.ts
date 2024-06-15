@@ -90,6 +90,11 @@ const createPdf = async (props, output = 'print') => {
         });
         return;
       }
+      if (output === 'download') {
+        const pdfMakeCreatePdf = pdfMake?.createPdf(docDefinition);
+        // Descargar el PDF
+        pdfMakeCreatePdf.download('document.pdf');
+      }
 
       //ENVIAR A IMPRESIÓN DIRECTA
       if (output === 'print') {
