@@ -9,10 +9,10 @@ const createPdf = async (props, output = 'print') => {
     try {
       const {
         pageSize = {
-          width: 226.77,
+          width: 130.77,
           height: 841.88,
         },
-        pageMargins = [5.66, 2.66, 2.66, 5.66],
+        pageMargins = [0.66, 2.66, 2.66, 0.66],
         info = {
           title: 'F001-000001',
           author: 'maclode',
