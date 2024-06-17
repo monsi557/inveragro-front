@@ -319,7 +319,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.text("Banco Popular Dominicano", 15, 220)
     doc.text("Cuenta corriente en pesos  no. 796212702", 15, 225)
     doc.text("Cuenta en dólares de ahorro no. 817649916", 15, 230)
-    doc.text(billData?.comment ? billData?.comment : "", 15, 2370)
+    doc.text(billData?.comment ? billData?.comment : "", 15, 237)
 
     doc.setFontSize(10.5);
 
