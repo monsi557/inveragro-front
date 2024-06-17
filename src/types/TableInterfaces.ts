@@ -172,7 +172,7 @@ export type TInvoice = {
   Payment_type?: { name?: string, id?: number };
   Employee?: { id?: number | string };
   Invoice_Details?: Array<TInvoicingItem>;
-  Client?: { id?: number; company_name?: string; RNC?: string; name?: string };
+  Client?: TClients;
   Created_by?: { first_name?: string; last_name?: string; };
   currency_type_id?: number;
   invoice_date?: any;

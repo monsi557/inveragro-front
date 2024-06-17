@@ -654,7 +654,7 @@ export const generateInvoiceExcel = (data: any, date: string, printInfo: any, fi
       total = Number(e?.total_ammount) + total
       return (
         [
-          e?.Client?.RNC,
+          e?.Client?.document,
           e?.voucher_id,
           e?.Client?.name, e?.invoice_date ? format(addMinutes(new Date(e?.invoice_date), offsetHorario), 'dd/MM/yyyy') : '',
           e?.create_time ? format(addMinutes(e?.create_time ? new Date(e?.create_time) : new Date(), offsetHorario), 'dd/MM/yyyy') : '',
@@ -711,12 +711,11 @@ export const generatePurcharseExcel = (data: any, date: string, printInfo: any, 
     ['Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste'],
     ['E-Mail: mikrogingenieria@hotmail.com'],
     [],
-    ["RNC", t("NCF"), t("RNC"), t("invoice_date"), t("supli_name"), t("create_time"), t("ITBIS"), t("others"), t("total_ammount")], // Fila para los encabezados de columnas de datos
+    [t("NCF"), t("RNC"), t("invoice_date"), t("supli_name"), t("create_time"), t("ITBIS"), t("others"), t("total_ammount")], // Fila para los encabezados de columnas de datos
     ...data.map((e: TPucharshing) => {
       total_ammount = Number(e?.total) + total_ammount
       return (
         [
-          e?.Supplier?.document,
           e?.voucher,
           e?.Supplier?.document ? e?.Supplier?.document : "",
           e?.invoice_date ? format(addMinutes(new Date(e?.invoice_date), offsetHorario), 'dd/MM/yyyy') : '',
