@@ -239,7 +239,7 @@ export default function ContextDetailsPage(): ReactNode {
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
       invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day),
-      project_id: Number.isNaN(Number(projectSelector)) ? null : Number(projectSelector),
+      project_id:1,
       voucher_id: Number(voucher),
       method_type_id: Number(methodpaySelector),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
