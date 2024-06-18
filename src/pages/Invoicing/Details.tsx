@@ -533,7 +533,7 @@ export default function ContextDetailsPage(): ReactNode {
 
       />
 
-      <section className="grid grid-cols-2 mt-2" dir="rtl">
+      <section className="grid grid-cols-1 md:grid-cols-2 mt-2" dir="rtl">
         <Card className="md:col-span-2 md:col-end-2 md:w-[50%] xs:w-full" isBlurred>
           <CardHeader className="flex justify-between px-4">
 
