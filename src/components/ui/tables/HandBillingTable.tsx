@@ -1,10 +1,11 @@
-import { Button, Input,  Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
-import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo,  } from "react";
+import { Button, Input,  Select,  SelectItem,  Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
+import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useEffect, useState,  } from "react";
 import { Plus, XCircle } from "@phosphor-icons/react";
 import { commonPrice } from "@/utils";
 
 
 import type { GTableHeader, IBillingTableProps, TPricingsTableItem } from "@/types";
+import { getServicesandProduct } from "@/api/invoicing";
 //import { getServicesandProduct } from "@/api/invoicing";
 
 export default function HandBillingTable(props: IBillingTableProps): ReactNode {
@@ -13,20 +14,20 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const columns: GTableHeader<TPricingsTableItem> = [
     { name: t("delete"), uid: "Actions", className: "text-left" },
     { name: t("quantity"), uid: "quantity" },
-    { name: t("desc"), uid: "name", className: "w-full" },
-    { name: t("unit"), uid: "description",  },
+    { name: t("articulo"), uid: "name", className: "w-full" },
+    // { name: t("unit"), uid: "description",  },
     { name: t("price"), uid: "singlePrice", className: "text-end" },
     { name: t("import"), uid: "total", className: "text-end" },
   ];
 
-//   const [items, setItems] = useState([])
-// console.log(items)
-//   useEffect(() => {
-//     getServicesandProduct().then((res: any): any => {
-//       setItems(res)
-//       // console.log(res)
-//     })
-//   }, [])
+  const [items, setItems] = useState([])
+console.log(items)
+  useEffect(() => {
+    getServicesandProduct().then((res: any): any => {
+      setItems(res)
+      // console.log(res)
+    })
+  }, [])
   const renderCell = useCallback(
     function (item: TPricingsTableItem, columnKey: Key, id?: string | number) {
       switch (columnKey) {
@@ -50,57 +51,59 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
 
           return (
        
-              <Input
-                min={1}
-                size="sm"
-                className="w-full"
-                variant="bordered"
-                value={item?.name + ""}
-                onChange={({ target: { value } }) => updateItemQty(value, id, "name")}
-                // endContent={<><Select
-                //   size="sm"
-                //   placeholder="Selecione un articulo"
-                //   className="w-full p-0"
-                  
-                //   selectedKeys={item.itemId ? String(item.itemId) : ""}
-                //   onChange={(e) => {
-                //     if (e !== null) {
+              // <Input
+              //   min={1}
+              //   size="sm"
+              //   className="w-full"
+              //   variant="bordered"
+              //   value={item?.name + ""}
+              //  // onChange={({ target: { value } }) => updateItemQty(value, id, "name")}
+              //   endContent={<>
+                <Select
+                  size="sm"
+                  placeholder="Selecione un articulo"
+                  className="w-full p-0"
+                  variant="bordered"
+                  selectedKeys={item.itemId ? String(item.itemId) : ""}
+                  onChange={(e) => {
+                    if (e !== null) {
 
 
-                //       const res: any = items.filter((art: any) => art.id === Number(e.target.value))
+                      const res: any = items.filter((art: any) => art.id === Number(e.target.value))
 
-                //       // setItems(newItems)
-                //       updateItemQty(res[0], id, "item");
+                      // setItems(newItems)
+                      updateItemQty(res[0], id, "item");
 
-                //       // updateItemQty(res[0]?.description, id, "description");
-                //     }
-                //   }}
-                // >
-                //   {items.map((item: any) => (
-                //     <SelectItem key={item.id} value={item} >
-                //       {item.name}
-                //     </SelectItem>
-                //   ))}
-                // </Select>
-                // </>}
-              />
+                      // updateItemQty(res[0]?.description, id, "description");
+                    }
+                  }}
+                >
+                  {items.map((item: any) => (
+                    <SelectItem key={item.id} value={item} >
+                      {item.name}
+                    </SelectItem>
+                  ))}
+                </Select>
+             //   </>
+           //   }
+              ///>
 
               
 
           
           );
-        case "description":
-          return (
-            <Input
-              min={1}
-              size="sm"
-              type="text"
-              className="w-[100px]"
-              variant="bordered"
-              value={item?.description + ""}
-              onChange={({ target: { value } }) => updateItemQty(value, id, "description")}
-            />
-          );
+        // case "description":
+        //   return (
+        //     <Input
+        //       min={1}
+        //       size="sm"
+        //       type="text"
+        //       className="w-[100px]"
+        //       variant="bordered"
+        //       value={item?.description + ""}
+        //       onChange={({ target: { value } }) => updateItemQty(value, id, "description")}
+        //     />
+        //   );
         case "singlePrice":
           return (
             <div className="flex content-end justify-end w-full">

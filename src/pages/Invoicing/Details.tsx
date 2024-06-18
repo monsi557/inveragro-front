@@ -16,6 +16,7 @@ export default function ContextDetailsPage(): ReactNode {
   // Hooks
   const { t } = useLang();
   const user = useAppStore((s) => s.user);
+
   const { isUS, id, isNew, nav } = useActualContextID();
   //@ts-ignore
   const [base64, setBase64] = useState('');
@@ -63,7 +64,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [voucher, setVoucher] = useState(new Set([]));
   const [billingTypeSelector, setBillingTypeSelector] = useState(new Set([]));
   const [projectSelector, setProjectSelector] = useState(new Set([]));
-  const [show, setShow] = useState(true)
+  const [show, setShow] = useState(false)
   const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
   const [isFormal, setIsFormal] = useState(true)
   const [isItbis, setIsItbis] = useState(true)
@@ -133,8 +134,58 @@ export default function ContextDetailsPage(): ReactNode {
   const onGenerateTicket = async (output: any) => {
     setBase64('');
     setMessage('');
+    if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
+    const res = content.map((item: any) => {
+      return [
+        { text: String(item.quantity), style: 'tProductsBody', alignment: 'center' },
+        { text: item.name, style: 'tProductsBody', alignment: 'center' },
+        { text: String(item.singlePrice), style: 'tProductsBody', alignment: 'right' },
+        { text: String(item.total), style: 'tProductsBody', alignment: 'right' },
+      ]
+    })
 
-    const response = await generateTicket(output);
+
+    if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
+    if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
+    if (!invoiceData?.ClientId) return toast.error(t("select_client"))
+    if (!methodpaySelector) return toast.error(t("select_method_pay"))
+    if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
+    if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
+
+    if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
+
+    const response = await generateTicket(output, {
+      notes: "",
+      client_Id: Number(invoiceData.ClientId),
+      suppliers_Id: 1,
+      currency_rate: 0,
+      created_by_id: Number(invoiceData?.ClientId),
+      total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
+      total_discount: discount,
+      billing_type_id: Number(invoiceData?.billing_type_id),
+      payment_type_id: Number(invoiceData?.payment_type_id),
+      currency_type_id: Number(invoiceData?.currency_type_id),
+      detail_type_id: 0,
+      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc : "",
+      invoice_items: res,
+      indirect_costs: indirectCosts,
+      credit: invoiceData?.credit,
+      invoice_date: invoiceData?.invoice_date,
+      project_id: Number.isNaN(Number(projectSelector)) ? null : Number(projectSelector),
+      voucher_id: Number(voucher),
+      method_type_id: Number(methodpaySelector),
+      subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
+      iTbis: invoiceData.iTbis ? setCommonPrice(invoiceData.iTbis) : 0,
+      iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
+      isItbis: isItbis,
+      isItbisConstruction: isItbisConstruction,
+      comment: invoiceData?.comment
+    },
+      user,
+      invoiceData.clientData,
+    );
+
+    console.log(content)
     // @ts-ignore
     if (!response?.success) {
       // @ts-ignore
@@ -196,7 +247,7 @@ export default function ContextDetailsPage(): ReactNode {
       iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
       isItbis: isItbis,
       isItbisConstruction: isItbisConstruction,
-      comment: invoiceData?.comment
+      comment: invoiceData?.comment,
     }
 
     try {
@@ -416,16 +467,16 @@ export default function ContextDetailsPage(): ReactNode {
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 flex-wrap md:flex-nowrap">
-          {editMode ? <Button color="danger" variant="bordered"  >
+          {/* {editMode ? <Button color="danger" variant="bordered"  >
             {t("delete")}
-          </Button> : ""}
-          <Button color="primary" variant="bordered"  onClick={() => onGenerateTicket('print')}>
+          </Button> : ""} */}
+          {/* <Button color="primary" variant="bordered"  onClick={() => onGenerateTicket('print')}>
             generar ticket
 
-          </Button>
-          <Button color="primary" onClick={() => onGenerateTicket('b64')}>
+          </Button> */}
+          {/* <Button color="primary" onClick={() => onGenerateTicket('b64')}>
             IMPRIMIR TICKET
-          </Button>
+          </Button> */}
           <Button color="primary" onClick={() => onGenerateTicket('download')}>
             Descargar
           </Button>

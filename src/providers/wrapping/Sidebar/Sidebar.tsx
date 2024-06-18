@@ -57,7 +57,7 @@ export default function Sidebar({ isOpen, handle, options = [], onOpen }: ISideb
                 height={50}
                 loading="lazy"
                 alt="App Image"
-                src="/statics/logos/accounting.png"
+                src="/statics/logos/Inveragro.jpg"
                 className="overflow-hidden transition-all"
               />
             </NavLink>

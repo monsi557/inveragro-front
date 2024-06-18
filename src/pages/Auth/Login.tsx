@@ -31,7 +31,7 @@ export default function LoginPage(): ReactNode {
   const [selected, setSelected] = useState<any | null | undefined>("login");
 
   // Constants
-  const totalClass = `flex flex-col items-center flex-auto min-w-0 duration-1000 log-img-7 bg-background sm:flex-row md:items-start sm:justify-center md:justify-start`;
+  const totalClass = `flex flex-col items-center flex-auto min-w-0 duration-1000 log-img-8 bg-background sm:flex-row md:items-start sm:justify-center md:justify-start`;
 
   // Functions
   async function handleLog(data: LoginFormType): Promise<void> {
@@ -90,7 +90,7 @@ export default function LoginPage(): ReactNode {
       <div className={totalClass}>
         <div className="fixed inset-0 transition-opacity duration-200 bg-black bg-opacity-70" />
         {/* Left Side */}
-        <div className="flex-col w-full p-6 md:flex md:items-center md:justify-center sm:w-auto md:h-full xl:w-2/5 md:p-10 lg:p-10 sm:rounded-lg md:rounded-none">
+        <div className="flex-col w-full p-6 md:flex md:items-center md:justify-center sm:w-auto md:h-full xl:w-full md:p-10 lg:p-10 sm:rounded-lg md:rounded-none">
           <div className="w-full max-w-md space-y-8">
             <Card className="max-w-full  shadow-2xl border-medium flex items-center transition-all">
               {/* Headers */}
@@ -98,7 +98,7 @@ export default function LoginPage(): ReactNode {
                 <div className="flex flex-col justify-center gap-1">
                   <div className="flex justify-center">
                     <Image
-                      src="/statics/logos/accounting.png"
+                      src="/statics/logos/Inveragro.jpg"
                       alt="Company Logo Image"
                       loading="lazy"
                       height={280}
@@ -208,9 +208,9 @@ export default function LoginPage(): ReactNode {
 
         {/* Right Side  */}
 
-        <div className="relative items-center justify-center flex-auto hidden h-full p-10 overflow-hidden transition-all xl:w-3/5 md:flex">
+        {/* <div className="relative items-center justify-center flex-auto hidden h-full p-10 overflow-hidden transition-all xl:w-3/5 md:flex">
           <h1 className="font-sans text-6xl font-bold">{t("login_adv")}</h1>
-        </div>
+        </div> */}
       </div>
     </div>
   );

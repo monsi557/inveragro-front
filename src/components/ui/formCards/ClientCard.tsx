@@ -15,13 +15,13 @@ import {
   CardHeader,
   Select,
   SelectItem,
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableColumn,
-  TableCell,
-  getKeyValue,
+  // Table,
+  // TableHeader,
+  // TableBody,
+  // TableRow,
+  // TableColumn,
+  // TableCell,
+  // getKeyValue,
 } from "@nextui-org/react";
 
 
@@ -34,7 +34,7 @@ export default function ClientSideCard({ t,
   invoiceData,
   errors,
   indirectCosts,
-  setIndirectCosts,
+  // setIndirectCosts,
   currencyOptions,
   currencyOptionsLoading,
   billingType,
@@ -67,20 +67,20 @@ export default function ClientSideCard({ t,
   const [filterVouchers, setFilterVouchers] = useState(vouchers)
 
   console.log(clientType)
-  const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
-   console.log(propiedad, cantidad, precio)
-    // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
-    const total = cantidad * precio;
-    console.log(total)
-    const nuevosCostosIndirectos = {
-      ...indirectCosts,
-      [propiedad]: { cant: cantidad, price: precio, total: total, id: indirectCosts[propiedad].id }
-    };
+  // const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
+  //  console.log(propiedad, cantidad, precio)
+  //   // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
+  //   const total = cantidad * precio;
+  //   console.log(total)
+  //   const nuevosCostosIndirectos = {
+  //     ...indirectCosts,
+  //     [propiedad]: { cant: cantidad, price: precio, total: total, id: indirectCosts[propiedad].id }
+  //   };
 
-    // Actualizar el estado de los costos indirectos con el nuevo objeto creado
-    setIndirectCosts(nuevosCostosIndirectos);
+  //   // Actualizar el estado de los costos indirectos con el nuevo objeto creado
+  //   setIndirectCosts(nuevosCostosIndirectos);
 
-  };
+  // };
   // Functions
   function rowHandleClick(incData?: TClients) {
 
@@ -95,6 +95,7 @@ export default function ClientSideCard({ t,
       setVoucher(new Set([]))
     }
     onOpenChange();
+    setInvoiceData((old: any) => ({ ...old, clientData: incData }));
     dataCollectorFn && dataCollectorFn(incData);
   }
 
@@ -111,90 +112,90 @@ export default function ClientSideCard({ t,
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
 
-  const rows = [
-    {
-      key: "technical_direction",
-      name: "Dirección Técnica",
-      cant: 0,
-      price: 0,
-      unit: "P.A",
+  // const rows = [
+  //   {
+  //     key: "technical_direction",
+  //     name: "Dirección Técnica",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A",
 
-    },
-    {
-      key: "administrative_expenses",
-      name: "Gastos Administrativos",
-      cant: 0,
-      price: 0,
-      unit: "P.A"
+  //   },
+  //   {
+  //     key: "administrative_expenses",
+  //     name: "Gastos Administrativos",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A"
 
-    },
-    {
-      key: "transport",
-      name: "Transporte",
-      cant: 0,
-      price: 0,
-      unit: "P.A"
+  //   },
+  //   {
+  //     key: "transport",
+  //     name: "Transporte",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A"
 
-    },
-    {
-      key: "social_security",
-      name: "Seguro Social",
-      cant: 0,
-      price: 0,
-      unit: "P.A"
-    },
-    {
-      key: "reimbursable_insurance",
-      name: "Seguros Reembolsable",
-      cant: 0,
-      price: 0,
-      unit: "P.A"
-    },
-    {
-      key: "tax",
-      name: "Impuesto de ley 686",
-      cant: 0,
-      price: 0,
-      unit: "P.A"
-    },
-    {
-      key: "sureties",
-      name: "Fianzas",
-      cant: 0,
-      price: 0,
-      unit: "P.A"
-    },
-    {
-      key: "employment_benefits",
-      name: "Liquidacion personal y Prestaciones laborales",
-      cant: 0,
-      price: 0,
-      unit: "P.A"
-    },
-  ];
+  //   },
+  //   {
+  //     key: "social_security",
+  //     name: "Seguro Social",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A"
+  //   },
+  //   {
+  //     key: "reimbursable_insurance",
+  //     name: "Seguros Reembolsable",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A"
+  //   },
+  //   {
+  //     key: "tax",
+  //     name: "Impuesto de ley 686",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A"
+  //   },
+  //   {
+  //     key: "sureties",
+  //     name: "Fianzas",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A"
+  //   },
+  //   {
+  //     key: "employment_benefits",
+  //     name: "Liquidacion personal y Prestaciones laborales",
+  //     cant: 0,
+  //     price: 0,
+  //     unit: "P.A"
+  //   },
+  // ];
 
-  const columns = [
-    {
-      key: "name",
-      label: t("Costos Indirectos"),
-    },
-    {
-      key: "cant",
-      label: "Cant.",
-    },
-    {
-      key: "unit",
-      label: "Unidad",
-    },
-    {
-      key: "price",
-      label: "Costo",
-    },
-    {
-      key: "total",
-      label: "Total",
-    },
-  ];
+  // const columns = [
+  //   {
+  //     key: "name",
+  //     label: t("Costos Indirectos"),
+  //   },
+  //   {
+  //     key: "cant",
+  //     label: "Cant.",
+  //   },
+  //   {
+  //     key: "unit",
+  //     label: "Unidad",
+  //   },
+  //   {
+  //     key: "price",
+  //     label: "Costo",
+  //   },
+  //   {
+  //     key: "total",
+  //     label: "Total",
+  //   },
+  // ];
 
   return (
     <>
@@ -449,7 +450,7 @@ export default function ClientSideCard({ t,
         </Card>
       </div>
 
-      <Card >
+      {/* <Card >
         <Table aria-label="Example table with dynamic content">
           <TableHeader columns={columns}>
             {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
@@ -509,7 +510,7 @@ export default function ClientSideCard({ t,
             )}
           </TableBody>
         </Table>
-      </Card>
+      </Card> */}
 
       <Modal
         size="2xl"

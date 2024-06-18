@@ -31,7 +31,7 @@ import { ReactNode, useState } from "react";
 import { format, addMinutes } from 'date-fns';
 
 
-export default function PritnerModal({ t, billData, voucher, show, setShow, date, isItbisConstruction }: IBillingModalProps): ReactNode {
+export default function PritnerModal({ t, billData, voucher, show,  date, isItbisConstruction }: IBillingModalProps): ReactNode {
   // Hooks
   const { isOpen, onOpenChange } = useDisclosure();
   const [showtaxes, setShowtaxes] = useState(true)
@@ -436,9 +436,9 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
                   <Checkbox isSelected={showtaxes} onValueChange={setShowtaxes} className="mr-2">
                     Mostrar Impuestos
                   </Checkbox>
-                  <Checkbox isSelected={show} onValueChange={setShow}>
+                  {/* <Checkbox isSelected={show} onValueChange={setShow}>
                     Costos indirectos
-                  </Checkbox>
+                  </Checkbox> */}
                 </div>
 
                 {show ? <Table aria-label="Example table with dynamic content">
