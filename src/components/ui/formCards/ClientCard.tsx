@@ -68,10 +68,13 @@ export default function ClientSideCard({ t,
 
   console.log(clientType)
   const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
+   console.log(propiedad, cantidad, precio)
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
+    const total = cantidad * precio;
+    console.log(total)
     const nuevosCostosIndirectos = {
       ...indirectCosts,
-      [propiedad]: { cant: cantidad, price: precio, total: precio * cantidad, id: indirectCosts[propiedad].id }
+      [propiedad]: { cant: cantidad, price: precio, total: total, id: indirectCosts[propiedad].id }
     };
 
     // Actualizar el estado de los costos indirectos con el nuevo objeto creado
@@ -471,7 +474,7 @@ export default function ClientSideCard({ t,
                           value={indirectCosts[item.key]?.cant ? indirectCosts[item.key]?.cant.toString() : 0} // Mostrar la cantidad actual de technical_direction
                           onChange={({ target: { value } }) => {
                             const nuevaCantidad = value; // Convertir el valor a un número entero
-                            actualizarCostosIndirectos(item.key, Number(nuevaCantidad), indirectCosts[item.key].price);
+                            actualizarCostosIndirectos(item.key, nuevaCantidad, indirectCosts[item.key].price);
                           }}
                         /></TableCell>
                     )
@@ -487,8 +490,10 @@ export default function ClientSideCard({ t,
                           value={indirectCosts[item.key]?.price ? indirectCosts[item.key].price.toString(): 0} // Mostrar el precio actual de technical_direction
                           onChange={({ target: { value } }) => {
 
+
                             const nuevoPrecio = value; // Convertir el valor a un número entero
-                            actualizarCostosIndirectos(item.key, indirectCosts[item.key].cant, Number(nuevoPrecio));
+                         console.log(nuevoPrecio, value)
+                            actualizarCostosIndirectos(item.key, indirectCosts[item.key].cant, nuevoPrecio);
                           }}
                         /></TableCell>
                     )

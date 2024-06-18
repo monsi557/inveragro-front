@@ -191,6 +191,23 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
   addNewlines(billData?.clientData?.name ? billData?.clientData?.name : "", 36)
 
+  function wrapText(text: string, maxLength: number) {
+    let lines = [];
+    let words = text.split(" ");
+    let currentLine = words[0];
+
+    for (let i = 1; i < words.length; i++) {
+      if (currentLine.length + words[i].length + 1 <= maxLength) {
+        currentLine += " " + words[i];
+      } else {
+        lines.push(currentLine);
+        currentLine = words[i];
+      }
+    }
+    lines.push(currentLine);
+    return lines;
+  }
+
 
 
   async function doPress() {
@@ -240,7 +257,9 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
       Voucher = reemplazarPrimerosCaracteres(numVoucher, "B15")
     }
 
-   // doc.addImage(img, 'JPEG', 15, 15, 55, 13);
+
+
+    doc.addImage(img, 'JPEG', 15, 15, 55, 13);
     doc.setFontSize(10);
 
     // doc.text(`Comprobante: ${"B" + String(voucher)}`, 155, 10)
@@ -304,7 +323,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
 
     if (show) {
       autoTable(doc, {
-        
+
         headStyles: { fillColor: "#8B0000", textColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.3 }, lineColor: "#a1491d", fontSize: 7 },
         bodyStyles: { fillColor: "#fff", lineWidth: { left: 0.3, right: 0.3, bottom: 0.2 }, cellWidth: "wrap" },
         margin: { top: 0 },
@@ -319,7 +338,7 @@ export default function PritnerModal({ t, billData, voucher, show, setShow, date
     doc.text("Banco Popular Dominicano", 15, 220)
     doc.text("Cuenta corriente en pesos  no. 796212702", 15, 225)
     doc.text("Cuenta en dólares de ahorro no. 817649916", 15, 230)
-    doc.text(billData?.comment ? billData?.comment : "", 15, 237)
+    doc.text(billData?.comment ? wrapText(billData?.comment, 87) : "", 15, 237)
 
     doc.setFontSize(10.5);
 
