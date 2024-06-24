@@ -374,5 +374,6 @@
      "unit": "Unidad",
      "select_supplier": "Seleccione un suplidor",
      "select_item": "Seleccione un articulo",
-     "print_info": "Información de impresión"
+     "print_info": "Información de impresión",
+     "date_payment": "Fecha de pago"
 }

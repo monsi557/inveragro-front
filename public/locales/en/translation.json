@@ -313,6 +313,7 @@
      "unit":"Unit",
      "select_supplier":"Select supplier",
      "select_item":"Select item",
-     "print_info":"Print information"
+     "print_info":"Print information",
+     "date_payment":"Date payment"
      
 }

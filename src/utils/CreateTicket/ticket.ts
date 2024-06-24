@@ -205,7 +205,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
         body: [
           //TOTALES
           [
-            { text: 'SUBTOTAL: S/', style: 'tTotals', colSpan: 2 },
+            { text: 'SUBTOTAL:', style: 'tTotals', colSpan: 2 },
             {},
             { text: `${data?.subtotal}`, style: 'tTotals', colSpan: 2 },
             {},
@@ -217,7 +217,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           //   {},
           // ],
           [
-            { text: 'TOTAL: S/', style: 'tTotals', colSpan: 2 },
+            { text: 'TOTAL:', style: 'tTotals', colSpan: 2 },
             {},
             { text: `${data.total_ammount}`, style: 'tTotals', colSpan: 2 },
             {},

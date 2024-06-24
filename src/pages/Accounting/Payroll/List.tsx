@@ -61,8 +61,8 @@ export default function ContextListPage(): ReactNode {
       uid: "total_payment_ammount"
     },
     {
-      name: t("create_time"),
-      uid: "create_time"
+      name: t("date_payment"),
+      uid: "date"
     }
   ];
 
@@ -204,6 +204,11 @@ export default function ContextListPage(): ReactNode {
         return <p>{item[columnKey]?.first_name + " " + item[columnKey]?.first_name}</p>;
       case "Document":
         return <p>{item["Employee"]?.document}</p>;
+      case "date":
+        const fechaConOffset = addMinutes(item.date ? new Date(item?.date) : new Date(), offsetHorario)
+        // @ts-ignore
+        return <p> {item[columnKey] ? format(fechaConOffset, 'dd/MM/yyyy') : ""}</p>;
+
       default:
         return <p >{item[columnKey as keyof typeof item] as ReactNode}</p>;
     }

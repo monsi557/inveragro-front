@@ -41,10 +41,10 @@ export default function ClientSideCard({ t,
   billingTypeLoading,
   paymentType,
   paymentTypeLoading,
-  projects,
-  projectsLoading,
-  projectSelector,
-  setProjectSelector,
+  // projects,
+  // projectsLoading,
+  // projectSelector,
+  // setProjectSelector,
   vouchers,
   vouchersLoading,
   voucher,
@@ -352,7 +352,7 @@ export default function ClientSideCard({ t,
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
-            <Select
+            {/* <Select
               variant="bordered"
               label={t("projects")}
               onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -367,7 +367,7 @@ export default function ClientSideCard({ t,
               isLoading={projectsLoading}
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select>
+            </Select> */}
             {
               name !== "" ?
                 <div>
