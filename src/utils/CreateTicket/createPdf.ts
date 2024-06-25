@@ -41,7 +41,7 @@ const createPdf = async (props, output = 'print') => {
             fontSize: 8,
           },
           tTotals: {
-            fontSize: 9,
+            fontSize: 7,
             bold: true,
             alignment: 'right',
           },

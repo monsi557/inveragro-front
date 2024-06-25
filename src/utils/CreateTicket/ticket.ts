@@ -239,6 +239,9 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
       margin: [0, 10, 0, 0],
       table: {
         widths: ['25%', '35%', '15%', '25%'],
+        style: {
+          border:1
+        },
         body: [
           //TOTALES
           [
@@ -323,10 +326,15 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     },
     //NOTA DE PIE
     {
-      text: 'Recibido por:.',
-      style: 'text',
-      alignment: 'justify',
+      text: 'Recibido por',
+      alignment: 'center',
+      style:{
+        borderTop: 1,
+        marginTop: 30,
+        fontSize: 8,
+      },
       margin: [0, 5],
+      border: [true, true, true, false],
     },
     //QR FACTURA
     // {
