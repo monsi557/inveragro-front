@@ -94,7 +94,7 @@ export default function HomePage(): ReactNode {
           isLoading={isLoading}
           ammount={commonPrice(data?.totalspensesUS?._sum.total ?? "")}
         />
-          <StatsCard
+          {/* <StatsCard
           onClick={() => nav(`/Settings/Employee`, {
             unstable_viewTransition: true,
             preventScrollReset: true,
@@ -115,7 +115,7 @@ export default function HomePage(): ReactNode {
           note={t("ttprodesc")}
           isLoading={isLoading}
           ammount={data?.totalProjects ?? ""}
-        />
+        /> */}
       </section>
 
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
