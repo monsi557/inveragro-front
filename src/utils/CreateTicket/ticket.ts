@@ -4,6 +4,7 @@ import { format } from 'date-fns';
 import { TClients } from '@/types';
 
 const generateTicket = async (output: any, data: InvoiceFormType, user?: any, client?: TClients) => {
+  console.log(client?.name)
   const now = format(new Date(), 'HH:mm:ss');
   let items = data.invoice_items
   let header = [
@@ -67,13 +68,13 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           ],
           [
             {
-              text: 'CLIENTE: ',
+              text: `CLIENTE:  ${client?.name} `,
               style: 'tTotals',
               alignment: 'left',
-              colSpan: 4,
+              colSpan: 3,
               margin: [0, 6, 0, 0],
             },
-            { text: `${client?.name}`, style: 'tClientValue', colSpan: 3 },
+            { },
             {},
             {},
           ],
