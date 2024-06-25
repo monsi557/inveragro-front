@@ -5,8 +5,8 @@ import { commonPrice } from "@/utils";
 
 
 import type { GTableHeader, IBillingTableProps, TPricingsTableItem } from "@/types";
-import { getServicesandProduct } from "@/api/invoicing";
-//import { getServicesandProduct } from "@/api/invoicing";
+import { getClientServicesandProduct,  } from "@/api/invoicing";
+
 
 export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const { t, content, updateItemQty, handleDelete, handleAdd } = props;
@@ -23,7 +23,12 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   const [items, setItems] = useState([])
 console.log(items)
   useEffect(() => {
-    getServicesandProduct().then((res: any): any => {
+    // getServicesandProduct().then((res: any): any => {
+    //   console.log(res)
+    //   setItems(res)
+    //   // console.log(res)
+    // })
+    getClientServicesandProduct().then((res: any): any => {
       setItems(res)
       // console.log(res)
     })
