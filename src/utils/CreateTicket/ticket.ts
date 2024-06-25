@@ -9,9 +9,10 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
   let header = [
     [
       {
-        text: 'CÓDIGO - DESCRIPCIÓN',
+        text: 'DESCRIPCIÓN',
         colSpan: 4,
         style: 'tProductsHeader',
+        fontSize: 7
       },
       {},
       {},
@@ -47,6 +48,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
 
     //DATOS CEBECERA FACTURAR
     {
+      border: [true, true, true, false],
       margin: [0, 10, 0, 0],
       table: {
         widths: ['25%', '35%', '15%', '25%'],
@@ -54,7 +56,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           [
             { text: 'FECHA:', style: 'tHeaderLabel' },
             { text: `${data.invoice_date.year + "/" + data.invoice_date.month + "/" + data.invoice_date.day}`, style: 'tHeaderValue' },
-            { text: 'HORA:', style: 'tHeaderLabel' },
+            { text: 'HORA', style: 'tHeaderLabel' },
             { text: `${now}`, style: 'tHeaderValue' }
           ],
           [
@@ -71,22 +73,32 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
               colSpan: 4,
               margin: [0, 6, 0, 0],
             },
-            {},
-            {},
-            {},
-          ],
-          [
-            { text: 'NOMBRES: ', style: 'tClientLabel' },
             { text: `${client?.name}`, style: 'tClientValue', colSpan: 3 },
             {},
             {},
           ],
           [
-            { text: 'comentario:', style: 'tClientLabel' },
-            { text: `${data?.comment}`, style: 'tClientValue', colSpan: 3 },
+            { text: 'DOC/RNC: ', style: 'tClientLabel' },
+            { text: `${client?.document}`, style: 'tClientValue', colSpan: 3 },
             {},
-            {}
-          ]
+            {},
+          ],
+          [
+            { text: 'DIRECC.: ', style: 'tClientLabel' },
+            {
+              text: `${client?.address}`,
+              style: 'tClientValue',
+              colSpan: 3,
+            },
+            {},
+            {},
+          ],
+          // [
+          //   { text: 'comentar:', style: 'tClientLabel' },
+          //   { text: `${data?.comment}`, style: 'tClientValue', colSpan: 3 },
+          //   {},
+          //   {}
+          // ]
         ],
       },
       layout: 'noBorders',
@@ -292,59 +304,44 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           //DATOS CLIENTE
          
           [
-            { text: 'VENDEDOR:', style: 'tHeaderLabel' },
+            { text: 'Vendedor:', style: 'tHeaderLabel' },
             { text: `${user.firstname} ${user.lastname}`, style: 'tHeaderValue', colSpan: 3 },
             {},
             {}
           ],
-          [
-            { text: 'DOC/RNC: ', style: 'tClientLabel' },
-            { text: `${client?.document}`, style: 'tClientValue', colSpan: 3 },
-            {},
-            {},
-          ],
-          [
-            { text: 'DIRECC.: ', style: 'tClientLabel' },
-            {
-              text: `${client?.address}`,
-              style: 'tClientValue',
-              colSpan: 3,
-            },
-            {},
-            {},
-          ],
+         
         ],
       },
       layout: 'noBorders',
     },
     //NOTA DE PIE
     {
-      text: 'RECIBIDO POR.',
+      text: 'Recibido por:.',
       style: 'text',
       alignment: 'justify',
       margin: [0, 5],
     },
     //QR FACTURA
-    {
-      stack: [
-        {
-          qr: '20603831404|03|B002|000131|724.94|4,752.30|30/09/2023|1|70477554|v2Ez4sKStje4NiqcXiuTcmTtPwgbrqgnXpWPltJKEhk=|',
-          fit: 115,
-          alignment: 'center',
-          eccLevel: 'Q',
-          margin: [0, 10, 0, 3],
-        },
-        {
-          text: ':',
-          style: 'text',
-        },
-        {
-          text: '',
-          link: '',
-          style: 'link',
-        },
-      ],
-    },
+    // {
+    //   stack: [
+    //     {
+    //       qr: '20603831404|03|B002|000131|724.94|4,752.30|30/09/2023|1|70477554|v2Ez4sKStje4NiqcXiuTcmTtPwgbrqgnXpWPltJKEhk=|',
+    //       fit: 115,
+    //       alignment: 'center',
+    //       eccLevel: 'Q',
+    //       margin: [0, 10, 0, 3],
+    //     },
+    //     {
+    //       text: ':',
+    //       style: 'text',
+    //     },
+    //     {
+    //       text: '',
+    //       link: '',
+    //       style: 'link',
+    //     },
+    //   ],
+    // },
     //QR PROYECTO
     // {
     //   stack: [
