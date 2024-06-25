@@ -405,7 +405,7 @@ export default function ContextDetailsPage(): ReactNode {
         </CardBody>
       </Card>
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
-
+      {!isNew ? 
         <Tab key={t("inventory")} title={t("inventory")} >
           <div className="flex gap-4">
 
@@ -413,6 +413,7 @@ export default function ContextDetailsPage(): ReactNode {
               <CardHeader>
                 <p className="mb-2 text-xl">{t("clie_inve_data")}</p>
               </CardHeader>
+
               <DetailsClientInventoryTable nav={nav} t={t} data={ clinetInventory?.data} loading={clientInventoryLoading} isFetching={isFetching}/>
             </Card>
             <Card isBlurred className="p-2 basis-1/4 max-h-[330px]">
@@ -456,7 +457,7 @@ export default function ContextDetailsPage(): ReactNode {
               </Button>
             </Card>
           </div>
-        </Tab>
+        </Tab>: ""}
         <Tab key={t("invoices")} title={t("invoices")}>
 
           <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">

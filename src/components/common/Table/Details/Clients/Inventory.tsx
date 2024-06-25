@@ -63,7 +63,7 @@ export default function App(props: IClientInventory) {
                     <TableBody items={data} isLoading={loading} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
                         {(item) => {
                             return (
-                                <TableRow key={item.id}>
+                                <TableRow key={item?.id}>
                                     {(columnKey) => {
                                         if (columnKey === "Inventory_Services") {
                                             return <TableCell>{getKeyValue(item, columnKey).name}</TableCell>
