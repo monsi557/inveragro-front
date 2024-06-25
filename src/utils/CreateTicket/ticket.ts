@@ -18,13 +18,13 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
       {},
     ],
     [
-      { text: 'CODE', style: 'tProductsHeader', alignment: 'left', colSpan: 1 },
-      { text: 'CANT', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7 },
-      { text: 'PRECIO', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7 },
-      { text: 'TOTAL', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7 },
+      { text: 'CODE', style: 'tProductsHeader', alignment: 'left', colSpan: 1, fontSize: 7 },
+      { text: 'CANT', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
+      { text: 'PRECIO', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7, fontSize: 7  },
+      { text: 'TOTAL', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7, fontSize:7  },
     ],
   ]
-  console.log(client)
+
   let combinedArray = header.concat(items);
 
 
@@ -81,12 +81,12 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
             {},
             {},
           ],
-          // [
-          //   { text: 'VENDEDOR:', style: 'tHeaderLabel' },
-          //   { text: `${user.firstname} ${user.lastname}`, style: 'tHeaderValue', colSpan: 3 },
-          //   {},
-          //   {}
-          // ]
+          [
+            { text: 'comentario:', style: 'tHeaderLabel' },
+            { text: `${data?.comment}`, style: 'tHeaderValue', colSpan: 4 },
+            {},
+            {}
+          ]
         ],
       },
       layout: 'noBorders',
@@ -95,7 +95,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     {
       margin: [0, 10, 0, 0],
       table: {
-        widths: ['20%', '20%', '30%', '30%'],
+        widths: ['40%', '20%', '20%', '20%'],
         headerRows: 2,
         body: combinedArray
 
@@ -241,18 +241,18 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
             {},
           ],
           //TOTAL IMPORTE EN LETRAS
-          [
-            {
-              text: 'IMPORTE EN LETRAS:',
-              style: 'tTotals',
-              alignment: 'left',
-              colSpan: 4,
-              margin: [0, 4, 0, 0],
-            },
-            {},
-            {},
-            {},
-          ],
+          // [
+          //   {
+          //     text: 'IMPORTE EN LETRAS:',
+          //     style: 'tTotals',
+          //     alignment: 'left',
+          //     colSpan: 4,
+          //     margin: [0, 4, 0, 0],
+          //   },
+          //   {},
+          //   {},
+          //   {},
+          // ],
           // [
           //   {
           //     text: 'SON: SEISCIENTOS TREINTA MIL QUINIENTOS CINCO Y CINCO CON 00/100 SOLES',
@@ -319,7 +319,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     },
     //NOTA DE PIE
     {
-      text: 'ESTIMADO CLIENTE, GRACIAS.',
+      text: 'RECIBIDO POR.',
       style: 'text',
       alignment: 'justify',
       margin: [0, 5],
