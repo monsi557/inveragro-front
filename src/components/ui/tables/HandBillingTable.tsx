@@ -1,11 +1,11 @@
-import { Button, Input,  Select,  SelectItem,  Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
-import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useEffect, useState,  } from "react";
+import { Button, Input, Select, SelectItem, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
+import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useEffect, useState, } from "react";
 import { Plus, XCircle } from "@phosphor-icons/react";
 import { commonPrice } from "@/utils";
 
 
 import type { GTableHeader, IBillingTableProps, TPricingsTableItem } from "@/types";
-import { getClientServicesandProduct,  } from "@/api/invoicing";
+import { getClientServicesandProduct, } from "@/api/invoicing";
 
 
 export default function HandBillingTable(props: IBillingTableProps): ReactNode {
@@ -21,18 +21,22 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   ];
 
   const [items, setItems] = useState([])
-console.log(items)
+
   useEffect(() => {
     // getServicesandProduct().then((res: any): any => {
     //   console.log(res)
     //   setItems(res)
     //   // console.log(res)
     // })
-    getClientServicesandProduct().then((res: any): any => {
-      setItems(res)
-      // console.log(res)
-    })
-  }, [])
+  
+    if (props.clientId !== undefined && props.clientId !== 0) {
+      getClientServicesandProduct(props.clientId).then((res: any): any => {
+       
+        setItems(res)
+        // console.log(res)
+      })
+    }
+  }, [props.clientId])
   const renderCell = useCallback(
     function (item: TPricingsTableItem, columnKey: Key, id?: string | number) {
       switch (columnKey) {
@@ -55,47 +59,47 @@ console.log(items)
         case "name":
 
           return (
-       
-              // <Input
-              //   min={1}
-              //   size="sm"
-              //   className="w-full"
-              //   variant="bordered"
-              //   value={item?.name + ""}
-              //  // onChange={({ target: { value } }) => updateItemQty(value, id, "name")}
-              //   endContent={<>
-                <Select
-                  size="sm"
-                  placeholder="Selecione un articulo"
-                  className="w-full p-0"
-                  variant="bordered"
-                  selectedKeys={item.itemId ? String(item.itemId) : ""}
-                  onChange={(e) => {
-                    if (e !== null) {
+
+            // <Input
+            //   min={1}
+            //   size="sm"
+            //   className="w-full"
+            //   variant="bordered"
+            //   value={item?.name + ""}
+            //  // onChange={({ target: { value } }) => updateItemQty(value, id, "name")}
+            //   endContent={<>
+            <Select
+              size="sm"
+              placeholder="Selecione un articulo"
+              className="w-full p-0"
+              variant="bordered"
+              selectedKeys={item.itemId ? String(item.itemId) : ""}
+              onChange={(e) => {
+                if (e !== null) {
 
 
-                      const res: any = items.filter((art: any) => art.id === Number(e.target.value))
+                  const res: any = items.filter((art: any) => art.id === Number(e.target.value))
 
-                      // setItems(newItems)
-                      updateItemQty(res[0], id, "item");
+                  // setItems(newItems)
+                  updateItemQty(res[0], id, "item");
 
-                      // updateItemQty(res[0]?.description, id, "description");
-                    }
-                  }}
-                >
-                  {items.map((item: any) => (
-                    <SelectItem key={item.id} value={item} >
-                      {item.name}
-                    </SelectItem>
-                  ))}
-                </Select>
-             //   </>
-           //   }
-              ///>
+                  // updateItemQty(res[0]?.description, id, "description");
+                }
+              }}
+            >
+              {items.map((item: any) => (
+                <SelectItem key={item.id} value={item} >
+                  {item.name}
+                </SelectItem>
+              ))}
+            </Select>
+            //   </>
+            //   }
+            ///>
 
-              
 
-          
+
+
           );
         // case "description":
         //   return (

@@ -44,7 +44,7 @@ export async function getServicesandProduct() {
   return response;
 }
 
-export async function getClientServicesandProduct(id?: string) {
+export async function getClientServicesandProduct(id?: number) {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",
     uri: `Selectors/ClientInventorySelector?id=${id}`,
