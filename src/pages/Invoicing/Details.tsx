@@ -145,7 +145,7 @@ export default function ContextDetailsPage(): ReactNode {
       ]
     })
 
-
+    console.log(invoiceData)
     if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
     if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
@@ -154,7 +154,7 @@ export default function ContextDetailsPage(): ReactNode {
     if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
 
     if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
-
+    console.log(invoiceData?.invoice_date)
     const response = await generateTicket(output, {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -372,9 +372,11 @@ export default function ContextDetailsPage(): ReactNode {
   function clientDataCollector({ id }: TClients): void {
     setInvoiceData((old) => ({ ...old, ClientId: id ? parseInt(id + "") : 0 }));
   }
+
   // Effect
   useEffect(() => {
     if (data && !isFetching) {
+
       setDiscount(data?.total_discount ? data?.total_discount : 0)
       if (data.Details) {
         const items = data.Details.map((e: any, index: number) => {
@@ -394,6 +396,7 @@ export default function ContextDetailsPage(): ReactNode {
       }
       if (!isNew) {
         console.log(data?.invoice_date)
+
         setInvoiceData({
           ...invoiceData,
           clientData: data.Client,

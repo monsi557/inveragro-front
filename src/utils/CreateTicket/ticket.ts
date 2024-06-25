@@ -21,8 +21,8 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     [
       { text: 'CODE', style: 'tProductsHeader', alignment: 'left', colSpan: 1, fontSize: 7 },
       { text: 'CANT', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
-      { text: 'PRECIO', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7, fontSize: 7  },
-      { text: 'TOTAL', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7, fontSize:7  },
+      { text: 'PRECIO', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
+      { text: 'TOTAL', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
     ],
   ]
 
@@ -55,7 +55,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
         body: [
           [
             { text: 'FECHA:', style: 'tHeaderLabel' },
-            { text: `${data.invoice_date.year + "/" + data.invoice_date.month + "/" + data.invoice_date.day}`, style: 'tHeaderValue' },
+            { text: ` ${data?.invoice_date?.year ? data.invoice_date.year + "-" + data.invoice_date.month + "-" + data.invoice_date.day : data.invoice_date}`, style: 'tHeaderValue' },
             { text: 'HORA', style: 'tHeaderLabel' },
             { text: `${now}`, style: 'tHeaderValue' }
           ],
@@ -302,14 +302,14 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           //   {},
           // ],
           //DATOS CLIENTE
-         
+
           [
             { text: 'Vendedor:', style: 'tHeaderLabel' },
             { text: `${user.firstname} ${user.lastname}`, style: 'tHeaderValue', colSpan: 3 },
             {},
             {}
           ],
-         
+
         ],
       },
       layout: 'noBorders',

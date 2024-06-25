@@ -21,21 +21,20 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
   ];
 
   const [items, setItems] = useState([])
-
+  
   useEffect(() => {
     // getServicesandProduct().then((res: any): any => {
     //   console.log(res)
     //   setItems(res)
     //   // console.log(res)
     // })
-  
-    if (props.clientId !== undefined && props.clientId !== 0) {
+
+  //  if (props.clientId !== undefined && props.clientId !== 0) {
       getClientServicesandProduct(props.clientId).then((res: any): any => {
-       
         setItems(res)
         // console.log(res)
       })
-    }
+   // }
   }, [props.clientId])
   const renderCell = useCallback(
     function (item: TPricingsTableItem, columnKey: Key, id?: string | number) {
@@ -57,7 +56,7 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
             </div>
           );
         case "name":
-
+          console.log(item)
           return (
 
             // <Input
@@ -70,16 +69,17 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
             //   endContent={<>
             <Select
               size="sm"
-              placeholder="Selecione un articulo"
+              placeholder={item?.name ?  item?.name:"Selecione un articulo"}
               className="w-full p-0"
               variant="bordered"
-              selectedKeys={item.itemId ? String(item.itemId) : ""}
+            
+          ///  defaultSelectedKeys={item.itemId ? String(item.itemId) : ""}
+               selectedKeys={item.itemId ? String(item.itemId) : ""}
               onChange={(e) => {
                 if (e !== null) {
 
 
                   const res: any = items.filter((art: any) => art.id === Number(e.target.value))
-
                   // setItems(newItems)
                   updateItemQty(res[0], id, "item");
 
@@ -87,11 +87,14 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
                 }
               }}
             >
-              {items.map((item: any) => (
-                <SelectItem key={item.id} value={item} >
-                  {item.name}
-                </SelectItem>
-              ))}
+              {items.map((e: any) => {
+                return (
+                  <SelectItem key={e.id} value={e} >
+                    {e.name}
+                  </SelectItem>
+                )
+              })
+              }
             </Select>
             //   </>
             //   }
