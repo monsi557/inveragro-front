@@ -24,8 +24,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
       { text: 'TOTAL', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7, fontSize:7  },
     ],
   ]
-  console.log(data?.comment)
-  console.log(client)
+
   let combinedArray = header.concat(items);
 
 
@@ -83,8 +82,8 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
             {},
           ],
           [
-            { text: 'commentario:', style: 'tHeaderLabel' },
-            { text: ``, style: 'tHeaderValue', colSpan: 3 },
+            { text: 'comentario:', style: 'tClientLabel' },
+            { text: `${data?.comment}`, style: 'tClientValue', colSpan: 3 },
             {},
             {}
           ]
