@@ -66,15 +66,21 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
             {},
             {}
           ],
+          // [
+          //   {
+          //     text: `CLIENTE:  ${client?.name} `,
+          //     style: 'tClientLabel',
+          //     alignment: 'left',
+          //     colSpan: 3,
+          //     margin: [0, 6, 0, 0],
+          //   },
+          //   { },
+          //   {},
+          //   {},
+          // ],
           [
-            {
-              text: `CLIENTE:  ${client?.name} `,
-              style: 'tTotals',
-              alignment: 'left',
-              colSpan: 3,
-              margin: [0, 6, 0, 0],
-            },
-            { },
+            { text: 'CLIENTE: ', style: 'tClientLabel' },
+            { text: `${client?.name}`, style: 'tClientValue', colSpan: 3 },
             {},
             {},
           ],
