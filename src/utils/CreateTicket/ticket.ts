@@ -18,10 +18,10 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
       {},
     ],
     [
-      { text: 'CANT.', style: 'tProductsHeader' },
-      { text: 'UM', style: 'tProductsHeader', alignment: 'center' },
-      { text: 'PRECIO', style: 'tProductsHeader', alignment: 'right' },
-      { text: 'TOTAL', style: 'tProductsHeader', alignment: 'right' },
+      { text: 'CODE', style: 'tProductsHeader', alignment: 'left', colSpan: 1 },
+      { text: 'CANT', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7 },
+      { text: 'PRECIO', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7 },
+      { text: 'TOTAL', style: 'tProductsHeader',  alignment: 'right', colSpan: 0.7 },
     ],
   ]
   console.log(client)
@@ -64,11 +64,29 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
             {}
           ],
           [
-            { text: 'VENDEDOR:', style: 'tHeaderLabel' },
-            { text: `${user.firstname} ${user.lastname}`, style: 'tHeaderValue', colSpan: 3 },
+            {
+              text: 'CLIENTE: ',
+              style: 'tTotals',
+              alignment: 'left',
+              colSpan: 4,
+              margin: [0, 6, 0, 0],
+            },
             {},
-            {}
-          ]
+            {},
+            {},
+          ],
+          [
+            { text: 'NOMBRES: ', style: 'tClientLabel' },
+            { text: `${client?.name}`, style: 'tClientValue', colSpan: 3 },
+            {},
+            {},
+          ],
+          // [
+          //   { text: 'VENDEDOR:', style: 'tHeaderLabel' },
+          //   { text: `${user.firstname} ${user.lastname}`, style: 'tHeaderValue', colSpan: 3 },
+          //   {},
+          //   {}
+          // ]
         ],
       },
       layout: 'noBorders',
@@ -272,23 +290,12 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           //   {},
           // ],
           //DATOS CLIENTE
+         
           [
-            {
-              text: 'CLIENTE: ',
-              style: 'tTotals',
-              alignment: 'left',
-              colSpan: 4,
-              margin: [0, 6, 0, 0],
-            },
+            { text: 'VENDEDOR:', style: 'tHeaderLabel' },
+            { text: `${user.firstname} ${user.lastname}`, style: 'tHeaderValue', colSpan: 3 },
             {},
-            {},
-            {},
-          ],
-          [
-            { text: 'NOMBRES: ', style: 'tClientLabel' },
-            { text: `${client?.name}`, style: 'tClientValue', colSpan: 3 },
-            {},
-            {},
+            {}
           ],
           [
             { text: 'DOC/RNC: ', style: 'tClientLabel' },

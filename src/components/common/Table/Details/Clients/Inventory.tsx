@@ -23,9 +23,7 @@ export default function App(props: IClientInventory) {
     // const { t, changeLang, nav, id, isDisabled } = props;
     const { t, data, loading, isFetching } = props;
 
-    if (loading) {
-        return <div>Loading...</div>;
-    }
+   
 
 
 

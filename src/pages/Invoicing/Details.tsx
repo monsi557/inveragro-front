@@ -1,4 +1,4 @@
-import { BillingTable, ClientCard, IsEditButton} from "@/components";
+import { BillingTable, ClientCard, IsEditButton } from "@/components";
 import { commonPrice, defaultInvoiceData, setCommonPrice, useActualContextID, useLang, } from "@/utils";
 import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
@@ -136,11 +136,12 @@ export default function ContextDetailsPage(): ReactNode {
     setMessage('');
     if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
     const res = content.map((item: any) => {
+      const name = item.name.toLowerCase()
       return [
-        { text: String(item.quantity), style: 'tProductsBody', alignment: 'center' },
-        { text: item.name, style: 'tProductsBody', alignment: 'center' },
-        { text: String(item.singlePrice), style: 'tProductsBody', alignment: 'right' },
-        { text: String(item.total), style: 'tProductsBody', alignment: 'right' },
+        { text: name, style: 'tProductsBody', alignment: 'left', colSpan: 1, fontSize: 7 },
+        { text: String(item.quantity), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
+        { text: String(item.singlePrice), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
+        { text: String(item.total), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
       ]
     })
 
@@ -239,7 +240,7 @@ export default function ContextDetailsPage(): ReactNode {
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
       invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day),
-      project_id:1,
+      project_id: 1,
       voucher_id: Number(voucher),
       method_type_id: Number(methodpaySelector),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
@@ -478,7 +479,7 @@ export default function ContextDetailsPage(): ReactNode {
             IMPRIMIR TICKET
           </Button> */}
           <Button color="primary" onClick={() => onGenerateTicket('download')}>
-           Imprimir
+            Imprimir
           </Button>
           {/* <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} isItbisConstruction={isItbisConstruction} setShow={setShow} show={show} /> */}
           <IsEditButton
