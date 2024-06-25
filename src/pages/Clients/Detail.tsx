@@ -32,7 +32,7 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getInventory(),
   })
 
-  const { data: clinetInventory, isLoading: clientInventoryLoading } = useQuery({
+  const { data: clinetInventory, isLoading: clientInventoryLoading, isFetching } = useQuery({
     queryKey: [`Client-Inventory-${id}`],
     queryFn: () => getClientInventory(id),
   })
@@ -413,7 +413,7 @@ export default function ContextDetailsPage(): ReactNode {
               <CardHeader>
                 <p className="mb-2 text-xl">{t("clie_inve_data")}</p>
               </CardHeader>
-              <DetailsClientInventoryTable nav={nav} t={t} data={clinetInventory?.data} loading={clientInventoryLoading}/>
+              <DetailsClientInventoryTable nav={nav} t={t} data={ clinetInventory?.data} loading={clientInventoryLoading} isFetching={isFetching}/>
             </Card>
             <Card isBlurred className="p-2 basis-1/4 max-h-[330px]">
               <CardHeader>

@@ -1,6 +1,6 @@
 import { ICommonDetailTableProps } from "@/types";
 import { commonPrice } from "@/utils";
-import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue } from "@nextui-org/react";
+import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue, Spinner } from "@nextui-org/react";
 
 
 export interface IClientInventory extends ICommonDetailTableProps {
@@ -16,15 +16,17 @@ export interface IClientInventory extends ICommonDetailTableProps {
         }
     }[];
     loading: boolean;
+    isFetching: boolean;
 }
 
 export default function App(props: IClientInventory) {
     // const { t, changeLang, nav, id, isDisabled } = props;
-    const { t, data, loading } = props;
+    const { t, data, loading, isFetching } = props;
 
     if (loading) {
         return <div>Loading...</div>;
     }
+
 
 
 
@@ -51,30 +53,34 @@ export default function App(props: IClientInventory) {
             label: `${t("update_time")}`
         }
     ];
-    return (
-        <Table aria-label="Example table with dynamic content">
-            <TableHeader columns={columns}>
-                {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
-            </TableHeader>
-            <TableBody items={data}>
-                {(item) => {
-                    return (
-                        <TableRow key={item.id}>
-                            {(columnKey) => {
-                                if (columnKey === "Inventory_Services") {
-                                    return <TableCell>{getKeyValue(item, columnKey).name}</TableCell>
-                                }
-                                if (columnKey === "custom_price") {
-                                    return <TableCell className="font-[500]">{commonPrice(getKeyValue(item, columnKey))}</TableCell>
-                                }
-                                return <TableCell>{getKeyValue(item, columnKey)}</TableCell>
-                            }
-                            }
-                        </TableRow>
-                    )
-                }
-                }
-            </TableBody>
-        </Table>
-    );
+    {
+        if (data.length !== 0) {
+            return (
+                <Table aria-label="Example table with dynamic content">
+                    <TableHeader columns={columns}>
+                        {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
+                    </TableHeader>
+                    <TableBody items={data} isLoading={loading} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+                        {(item) => {
+                            return (
+                                <TableRow key={item.id}>
+                                    {(columnKey) => {
+                                        if (columnKey === "Inventory_Services") {
+                                            return <TableCell>{getKeyValue(item, columnKey).name}</TableCell>
+                                        }
+                                        if (columnKey === "custom_price") {
+                                            return <TableCell className="font-[500]">{commonPrice(getKeyValue(item, columnKey))}</TableCell>
+                                        }
+                                        return <TableCell>{getKeyValue(item, columnKey)}</TableCell>
+                                    }
+                                    }
+                                </TableRow>
+                            )
+                        }
+                        }
+                    </TableBody>
+                </Table>
+            )
+        };
+    }
 }
