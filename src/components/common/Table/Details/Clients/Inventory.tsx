@@ -54,7 +54,7 @@ export default function App(props: IClientInventory) {
         }
     ];
     {
-        if (data.length !== 0) {
+        if (data) {
             return (
                 <Table aria-label="Example table with dynamic content">
                     <TableHeader columns={columns}>
