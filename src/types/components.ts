@@ -148,6 +148,7 @@ export interface IBillingTableProps extends ITranslatableComponent {
   updateItemQty: Function;
   handleDelete?: Function;
   content?: Array<TPricingsTableItem>;
+  clientId?: number;
 }
 
 export interface IBillingModalProps extends ITranslatableComponent {

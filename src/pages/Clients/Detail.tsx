@@ -1,9 +1,9 @@
-import { IsEditButton, Input, DetailsDOPClientsTable, DetailsUSDClientsTable } from "@/components";
-import { Button, Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
-import { createClient, getClient, updateClient } from "@/api/clients";
+import { IsEditButton, Input, DetailsDOPClientsTable, DetailsUSDClientsTable, DetailsClientInventoryTable } from "@/components";
+import { Input as NextuiInput, Autocomplete, AutocompleteItem, Button, Card, CardBody, CardHeader, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
+import { addInventory, createClient, getClient, getClientInventory, updateClient } from "@/api/clients";
 import { ClientFormSchema, type ClientFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
-import { getClientOptionsSelector, getSelectorClientStatus, } from "@/api/selector";
+import { getClientOptionsSelector, getInventory, getSelectorClientStatus, } from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -27,10 +27,22 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: getClientOptionsSelector,
   });
 
+  const { data: inventory, isLoading: inventoryLoading } = useQuery({
+    queryKey: [`Client-Inventory`],
+    queryFn: () => getInventory(),
+  })
+
+  const { data: clinetInventory, isLoading: clientInventoryLoading } = useQuery({
+    queryKey: [`Client-Inventory-${id}`],
+    queryFn: () => getClientInventory(id),
+  })
+
   const { data, isLoading } = useQuery({
     queryKey: [`Client-Profile-${id}`],
     queryFn: () => getClient(id),
   });
+
+  console.log(clinetInventory, clientInventoryLoading)
 
   // Form Hook
   const { register, formState, handleSubmit, control, reset, setValue } = useForm<ClientFormType>({
@@ -58,6 +70,8 @@ export default function ContextDetailsPage(): ReactNode {
   const [editMode, setEditMode] = useState(isNew);
   const [selectedValue, setSelectedValue] = useState("1");
   const [clientTypeId, setClientTypeId] = useState("1")
+  const [productValue, setProductValue] = useState(null);
+  const [producPrice, setProductPrice] = useState("");
 
   // Functions
   function handleManifest(data: ClientFormType) {
@@ -102,10 +116,26 @@ export default function ContextDetailsPage(): ReactNode {
     setSelectedValue("");
   }
 
+  function addNewProduct() {
+    if (!productValue || !producPrice) {
+      toast.error(t("complete_the_form"));
+      return
+    }
+    toast.promise(addInventory({ client: id, product: productValue, price: producPrice }), {
+      loading: t("loading"),
+      success: (response) => {
+        setProductValue(null);
+        setProductPrice("");
+        return response ? response.message : "Ok";
+      },
+      error: t("error_adding_product"),
+    });
+  }
+
   useEffect(() => {
     if (data && !isLoading) {
       const selectedStatus = data.Status ? data.Status.id + "" : "1";
-      
+
       setValue("id", id);
       setValue("name", data.name ?? "");
       setValue("email", data.email ?? "");
@@ -117,7 +147,7 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("contact_phone", data.contact_phone ?? "");
       setValue("contact_email", data.contact_email ?? "");
       setValue("document_type_id", data.Document_Type ? data.Document_Type.id + "" : "1");
-      
+
       setClientTypeId(data.client_type_id)
       setSelectedValue(() => selectedStatus);
     }
@@ -184,7 +214,7 @@ export default function ContextDetailsPage(): ReactNode {
               label={t("client_email")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-           //   errorMessage={formState.errors.email?.message}
+            //   errorMessage={formState.errors.email?.message}
             />
 
             <Input
@@ -238,13 +268,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="phone_number"
               disabled={!editMode}
-            //  isRequired={editMode}
+              //  isRequired={editMode}
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("phone_number")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-             // pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
+            // pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
             //  errorMessage={formState.errors.phone_number?.message}
             />
 
@@ -256,13 +286,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_name"
               disabled={!editMode}
-            //  isRequired={editMode}
+              //  isRequired={editMode}
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_name")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-             // errorMessage={formState.errors.contact_name?.message}
+            // errorMessage={formState.errors.contact_name?.message}
             />
 
             <Input
@@ -273,13 +303,13 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_email"
               disabled={!editMode}
-           //   isRequired={editMode}
+              //   isRequired={editMode}
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_email")}
               aria-label="firstname_user_form"
               defaultValue={editMode ? "" : " "}
-           //   errorMessage={formState.errors.contact_email?.message}
+            //   errorMessage={formState.errors.contact_email?.message}
             />
 
             <Input
@@ -374,25 +404,81 @@ export default function ContextDetailsPage(): ReactNode {
           </form>
         </CardBody>
       </Card>
-
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
-        <Tab key="DOP" title={t("DOP")}>
-          <DetailsDOPClientsTable
-            t={t}
-            id={id}
-            nav={nav}
-            changeLang={changeLang}
-            isDisabled={editMode || isLoading || isNew}
-          />
+
+        <Tab key={t("inventory")} title={t("inventory")} >
+          <div className="flex gap-4">
+
+            <Card isBlurred className="p-2 basis-3/4">
+              <CardHeader>
+                <p className="mb-2 text-xl">{t("clie_inve_data")}</p>
+              </CardHeader>
+              <DetailsClientInventoryTable nav={nav} t={t} data={clinetInventory?.data} loading={clientInventoryLoading}/>
+            </Card>
+            <Card isBlurred className="p-2 basis-1/4 max-h-[330px]">
+              <CardHeader>
+                <p className="mb-2 text-xl">{t("add_products")}</p>
+              </CardHeader>
+              <div className="flex w-full mt-2">
+                <Autocomplete
+                  label={t("select_product")}
+                  labelPlacement="outside"
+                  variant="bordered"
+                  defaultItems={inventory ?? []}
+                  placeholder={t("search")}
+                  className="max-w-xs"
+                  isLoading={inventoryLoading}
+                  selectedKey={productValue}
+                  onSelectionChange={(key: any) => {
+                    if (key !== null) {
+                      setProductValue(key);
+                    }
+                  }}
+                >
+                  {// @ts-ignore
+                    (item) => <AutocompleteItem key={item?.id}>{item?.name}</AutocompleteItem>}
+                </Autocomplete>
+                {/* <p className="text-default-500 text-small">Selected: {productValue}</p> */}
+              </div>
+              <br />
+              <NextuiInput
+                label={t("sell_price")}
+                variant="bordered"
+                className="mt-2"
+                type="number"
+                labelPlacement="outside"
+                placeholder="Enter the price of the product"
+                value={producPrice}
+                onValueChange={setProductPrice}
+              /><br />
+              <Button className="mt-3 w-full" color="primary" onClick={addNewProduct}>
+                {t("add_product")}
+              </Button>
+            </Card>
+          </div>
         </Tab>
-        <Tab key="USD" title={t("USD")}>
-          <DetailsUSDClientsTable
-            t={t}
-            id={id}
-            nav={nav}
-            changeLang={changeLang}
-            isDisabled={editMode || isLoading || isNew}
-          />
+        <Tab key={t("invoices")} title={t("invoices")}>
+
+          <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
+            <Tab key="DOP" title={t("DOP")}>
+              <DetailsDOPClientsTable
+                t={t}
+                id={id}
+                nav={nav}
+                changeLang={changeLang}
+                isDisabled={editMode || isLoading || isNew}
+              />
+            </Tab>
+            <Tab key="USD" title={t("USD")}>
+              <DetailsUSDClientsTable
+                t={t}
+                id={id}
+                nav={nav}
+                changeLang={changeLang}
+                isDisabled={editMode || isLoading || isNew}
+              />
+            </Tab>
+          </Tabs>
         </Tab>
       </Tabs>
     </section>

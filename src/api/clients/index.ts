@@ -78,3 +78,24 @@ export async function getAllSearchableClients(csr = 1, qparam?: string, qval?: s
   if (error) throw new Error(error.message);
   return data;
 }
+
+export async function getClientInventory(id: string): TIncType<any> {
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Clients/GetInventory?client=${id}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+export async function addInventory(data: any): TIncType<TSMR> {
+  const [response, error] = await appFetch<TSMR>({
+    hasAuth: true,
+    httpMethod: "POST",
+    uri: "Clients/AddInventory",
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}

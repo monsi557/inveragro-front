@@ -1,4 +1,4 @@
-import { BillingTable, ClientCard, IsEditButton, PrintableInvoiceButton } from "@/components";
+import { BillingTable, ClientCard, IsEditButton} from "@/components";
 import { commonPrice, defaultInvoiceData, setCommonPrice, useActualContextID, useLang, } from "@/utils";
 import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
@@ -64,7 +64,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [voucher, setVoucher] = useState(new Set([]));
   const [billingTypeSelector, setBillingTypeSelector] = useState(new Set([]));
   const [projectSelector, setProjectSelector] = useState(new Set([]));
-  const [show, setShow] = useState(false)
+  //const [show, setShow] = useState(false)
   const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
   const [isFormal, setIsFormal] = useState(true)
   const [isItbis, setIsItbis] = useState(true)
@@ -478,9 +478,9 @@ export default function ContextDetailsPage(): ReactNode {
             IMPRIMIR TICKET
           </Button> */}
           <Button color="primary" onClick={() => onGenerateTicket('download')}>
-            Descargar
+           Imprimir
           </Button>
-          <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} isItbisConstruction={isItbisConstruction} setShow={setShow} show={show} />
+          {/* <PrintableInvoiceButton t={t} billData={{ ...invoiceData, content }} voucher={voucher} date={invoiceData.invoice_date} isItbis={isItbis} isItbisConstruction={isItbisConstruction} setShow={setShow} show={show} /> */}
           <IsEditButton
             t={t}
             is={editMode}
@@ -530,6 +530,7 @@ export default function ContextDetailsPage(): ReactNode {
         handleAdd={handleAdd}
         handleDelete={deleteItem}
         updateItemQty={updateItemQty}
+        clientId={invoiceData.ClientId}
 
       />
 

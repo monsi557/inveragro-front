@@ -139,6 +139,7 @@
      "serv_data": "Service Data",
      "pro_data": "Project Data",
      "clie_data": "Client Data",
+     "clie_inve_data": "Client Inventory Data",
      "supl_data": "Supplier Data",
      "inve_data": "Item Data",
      "equip_data": "Equipment Data",
@@ -314,6 +315,13 @@
      "select_supplier":"Select supplier",
      "select_item":"Select item",
      "print_info":"Print information",
-     "date_payment":"Date payment"
+     "date_payment":"Date payment",
+     "add_products":"Add products",
+     "add_product":"Add product",
+     "products":"Products",
+     "sell_price":"Sell price",
+     "select_product":"Select product",
+     "complete_the_form":"Complete the form",
+     "error_adding_product":"Error adding product"
      
 }

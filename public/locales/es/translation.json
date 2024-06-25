@@ -140,6 +140,7 @@
      "emp_data": "Datos del Empleado",
      "pro_data": "Datos del Proyecto",
      "clie_data": "Datos del Cliente",
+     "clie_inve_data": "Productos del Cliente",
      "supl_data": "Datos del Suplidor",
      "inve_data": "Datos del Artículo",
      "equip_data": "Datos del Equipo",
@@ -375,5 +376,12 @@
      "select_supplier": "Seleccione un suplidor",
      "select_item": "Seleccione un articulo",
      "print_info": "Información de impresión",
-     "date_payment": "Fecha de pago"
+     "date_payment": "Fecha de pago",
+     "add_products": "Agregar productos",
+     "add_product": "Agregar producto",
+     "products": "Productos",
+     "sell_price": "Precio de venta",
+     "select_product": "Seleccione un producto",
+     "complete_the_form": "Complete el formulario",
+     "error_adding_product": "Error al agregar el producto"
 }

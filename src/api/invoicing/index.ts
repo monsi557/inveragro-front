@@ -44,6 +44,15 @@ export async function getServicesandProduct() {
   return response;
 }
 
+export async function getClientServicesandProduct(id?: string) {
+  const [response, error] = await appFetch<IGPAP<TInvoice>>({
+    httpMethod: "GET",
+    uri: `Selectors/ClientInventorySelector?id=${id}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 export async function getUniqueInvoice(id?: string): TIncType<any> {
   if (id === "new") return {};
   const [response, error] = await appFetch<any>({

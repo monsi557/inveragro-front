@@ -12,6 +12,7 @@ export { default as DetailsUSDSuppliersTable } from "./common/Table/Details/Supp
 export { default as DetailsDOPSuppliersTable } from "./common/Table/Details/Suppliers/DOP.tsx";
 export { default as DetailsDOPClientsTable } from "./common/Table/Details/Clients/DOP.tsx";
 export { default as DetailsUSDClientsTable } from "./common/Table/Details/Clients/USD.tsx";
+export { default as DetailsClientInventoryTable } from "./common/Table/Details/Clients/Inventory.tsx";
 
 export { default as DetailsDOPServicesTable } from "./common/Table/Details/Services/DOP.tsx";
 export { default as DetailsUSDServicesTable } from "./common/Table/Details/Services/USD.tsx";

@@ -1,6 +1,6 @@
 import { appFetch } from "@/utils";
 
-import type { TAppRoute, TGIdNamePair, TIncType } from "@/types";
+import type {  TAppRoute, TGIdNamePair, TIncType,  } from "@/types";
 
 export async function GetSelectorUserType(): TIncType<Array<TGIdNamePair>> {
   const [response, err] = await appFetch<Array<TGIdNamePair>>({
@@ -192,6 +192,16 @@ export async function getvouchersSelector(): TIncType<Array<any>> {
   if (err) throw new Error(err.message);
   return response;
 }
+
+export async function getInventory() {
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Selectors/Inventory`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 
 
 
