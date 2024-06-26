@@ -120,6 +120,7 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
           return (
             <div className="flex content-end justify-end w-full">
               <Input
+              readOnly={true}
                 type="number"
                 size="sm"
                 className="w-24"

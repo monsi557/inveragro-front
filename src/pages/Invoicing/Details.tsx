@@ -67,7 +67,7 @@ export default function ContextDetailsPage(): ReactNode {
   //const [show, setShow] = useState(false)
   const [methodpaySelector, setMethodpaySelector] = useState(new Set([]))
   const [isFormal, setIsFormal] = useState(true)
-  const [isItbis, setIsItbis] = useState(true)
+  const [isItbis, setIsItbis] = useState(false)
   const [isItbisConstruction, setIsItbisConstruction] = useState(false)
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
@@ -559,12 +559,12 @@ export default function ContextDetailsPage(): ReactNode {
               </Checkbox>
               </div>
             </div> */}
-            <div className="grid grid-cols-2" dir="ltr">
+            {/* <div className="grid grid-cols-2" dir="ltr">
               <label>{t("Con Impuestos")}</label>
               <Checkbox isSelected={isItbis} onValueChange={setIsItbis}>
 
               </Checkbox>
-            </div>
+            </div> */}
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("sub_total")}</label>
@@ -588,15 +588,15 @@ export default function ContextDetailsPage(): ReactNode {
               <label>{t("taxes")}</label>
               <Input readOnly value={invoiceData.iTbis} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
-            <div className="flex" dir="ltr">
+            {/* <div className="flex" dir="ltr">
               <label>{t("Calcular el 10% del 18%")}</label>
               <Checkbox isSelected={isItbisConstruction} onValueChange={setIsItbisConstruction}>
 
               </Checkbox>
-            </div>
-            <div className="grid grid-cols-1" dir="ltr">
+            </div> */}
+            {/* <div className="grid grid-cols-1" dir="ltr">
               <Input readOnly value={invoiceData.iTbisConstruction} dir="rtl" labelPlacement="outside" variant="bordered" />
-            </div>
+            </div> */}
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("total_to_pay")}</label>
