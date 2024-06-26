@@ -22,7 +22,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     // ],
     [
       { text: 'DESCRIPCIÓN', style: 'tProductsHeader', alignment: 'left', colSpan: 1, fontSize: 7 },
-      { text: 'CANT', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
+      { text: 'CANT', style: 'tProductsHeader', alignment: 'center', colSpan: 0.7, fontSize: 7 },
       { text: 'PRECIO', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
       { text: 'TOTAL', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
     ],
@@ -41,8 +41,9 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     },
     { text: 'INVERAGRO', style: 'header', margin: [0, 10, 0, 0] },
 
-    { text: 'SANTO DOMINGO KM17 AUTOPISTA DUARTE', style: 'header' },
-    { text: 'RNC 000100100101', style: 'header' },
+    { text: 'C/Manuel Garcia Costa 150 KM. 22', style: 'header' },
+    { text: 'Contacto: (809) 537-3039', style: 'header' },
+    { text: 'RNC 130739692', style: 'header' },
 
     //TIPO Y NUMERO DOCUMENTO
     { text: 'FACTURA ELECTRÓNICA', style: 'header', margin: [0, 10, 0, 2.25] },
@@ -115,7 +116,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     {
       margin: [0, 10, 0, 0],
       table: {
-        widths: ['40%', '20%', '20%', '20%'],
+        widths: ['40%', '10%', '25%', '25%'],
         headerRows: 2,
         body: combinedArray
 

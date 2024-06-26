@@ -139,7 +139,7 @@ export default function ContextDetailsPage(): ReactNode {
       const name = item?.name ? item?.name : item?.name
       return [
         { text: name, style: 'tProductsBody', alignment: 'left', colSpan: 1, },
-        { text: String(item.quantity), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
+        { text: String(item.quantity), style: 'tProductsBody', alignment: 'center', colSpan: 0.7 },
         { text: String(commonPrice(Number(item.singlePrice))), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
         { text: String(commonPrice(Number(item.total))), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
       ]
