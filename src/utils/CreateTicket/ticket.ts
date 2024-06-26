@@ -41,7 +41,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     },
     { text: 'INVERAGRO', style: 'header', margin: [0, 10, 0, 0] },
 
-    { text: 'C/Manuel Garcia Costa 150 KM. 22', style: 'header' },
+    { text: 'C/Manuel Garcia Costa 150, Hato Nuevo, Factoria KM. 22', style: 'header' },
     { text: 'Contacto: (809) 537-3039', style: 'header' },
     { text: 'RNC 130739692', style: 'header' },
 
@@ -116,7 +116,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     {
       margin: [0, 10, 0, 0],
       table: {
-        widths: ['40%', '10%', '25%', '25%'],
+        widths: ['35%', '15%', '25%', '25%'],
         headerRows: 2,
         body: combinedArray
 
