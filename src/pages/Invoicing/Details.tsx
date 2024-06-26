@@ -1,6 +1,6 @@
 import { BillingTable, ClientCard, IsEditButton } from "@/components";
 import { commonPrice, defaultInvoiceData, setCommonPrice, useActualContextID, useLang, } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
@@ -154,7 +154,7 @@ export default function ContextDetailsPage(): ReactNode {
     if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
 
     if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
-    console.log(invoiceData?.invoice_date)
+   
     const response = await generateTicket(output, {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -180,7 +180,7 @@ export default function ContextDetailsPage(): ReactNode {
       iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
       isItbis: isItbis,
       isItbisConstruction: isItbisConstruction,
-      comment: invoiceData?.comment
+      comment: invoiceData?.comment,
     },
       user,
       invoiceData.clientData,

@@ -250,6 +250,12 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
             { text: `${data?.subtotal}`, style: 'tTotals', colSpan: 2 },
             {},
           ],
+          [
+            { text: 'DESCUENTOS:', style: 'tTotals', colSpan: 2 },
+            {},
+            { text: `${data?.total_discount}`, style: 'tTotals', colSpan: 2 },
+            {},
+          ],
           // [
           //   { text: 'I.G.V: S/', style: 'tTotals', colSpan: 2 },
           //   {},
