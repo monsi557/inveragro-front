@@ -22,7 +22,7 @@ const createPdf = async (props, output = 'print', title) => {
         },
         styles = {
           header: {
-            fontSize: 9,
+            fontSize: 8,
             bold: true,
             alignment: 'center',
           },
