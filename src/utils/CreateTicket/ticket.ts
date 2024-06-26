@@ -116,7 +116,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     {
       margin: [0, 10, 0, 0],
       table: {
-        widths: ['35%', '15%', '25%', '25%'],
+        widths: ['33%', '19%', '24%', '24%'],
         headerRows: 2,
         body: combinedArray
 
