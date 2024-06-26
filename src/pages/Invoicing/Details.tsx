@@ -584,10 +584,10 @@ export default function ContextDetailsPage(): ReactNode {
                 onChange={({ target: { value } }) => setDiscount(value === "" ? 0 : parseFloat(value))}
               />
             </div>
-            <div className="grid grid-cols-2" dir="ltr">
+            {/* <div className="grid grid-cols-2" dir="ltr">
               <label>{t("taxes")}</label>
               <Input readOnly value={invoiceData.iTbis} dir="rtl" labelPlacement="outside" variant="bordered" />
-            </div>
+            </div> */}
             {/* <div className="flex" dir="ltr">
               <label>{t("Calcular el 10% del 18%")}</label>
               <Checkbox isSelected={isItbisConstruction} onValueChange={setIsItbisConstruction}>
