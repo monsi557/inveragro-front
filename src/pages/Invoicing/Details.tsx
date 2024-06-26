@@ -136,16 +136,15 @@ export default function ContextDetailsPage(): ReactNode {
     setMessage('');
     if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
     const res = content.map((item: any) => {
-      const name = item?.name ? item?.name?.toLowerCase() : item?.name
+      const name = item?.name ? item?.name : item?.name
       return [
         { text: name, style: 'tProductsBody', alignment: 'left', colSpan: 1, },
         { text: String(item.quantity), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
-        { text: String(item.singlePrice), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
-        { text: String(item.total), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
+        { text: String(commonPrice(Number(item.singlePrice))), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
+        { text: String(commonPrice(Number(item.total))), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
       ]
     })
 
-    console.log(invoiceData)
     if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
     if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))

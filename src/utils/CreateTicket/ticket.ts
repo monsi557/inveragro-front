@@ -2,25 +2,26 @@ import { InvoiceFormType } from '@/configs';
 import createPdf from './createPdf';
 import { format } from 'date-fns';
 import { TClients } from '@/types';
+import { commonPrice } from '../functions';
 
 const generateTicket = async (output: any, data: InvoiceFormType, user?: any, client?: TClients) => {
   console.log(client?.name)
   const now = format(new Date(), 'HH:mm:ss');
   let items = data.invoice_items
   let header = [
+    // [
+    //   {
+    //     text: 'DESCRIPCIÓN',
+    //     colSpan: 4,
+    //     style: 'tProductsHeader',
+    //     fontSize: 7
+    //   },
+    //   {},
+    //   {},
+    //   {},
+    // ],
     [
-      {
-        text: 'DESCRIPCIÓN',
-        colSpan: 4,
-        style: 'tProductsHeader',
-        fontSize: 7
-      },
-      {},
-      {},
-      {},
-    ],
-    [
-      { text: 'CODE', style: 'tProductsHeader', alignment: 'left', colSpan: 1, fontSize: 7 },
+      { text: 'DESCRIPCIÓN', style: 'tProductsHeader', alignment: 'left', colSpan: 1, fontSize: 7 },
       { text: 'CANT', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
       { text: 'PRECIO', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
       { text: 'TOTAL', style: 'tProductsHeader', alignment: 'right', colSpan: 0.7, fontSize: 7 },
@@ -247,13 +248,13 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           [
             { text: 'SUBTOTAL:', style: 'tTotals', colSpan: 2 },
             {},
-            { text: `${data?.subtotal}`, style: 'tTotals', colSpan: 2 },
+            { text: `${commonPrice(data?.subtotal)}`, style: 'tTotals', colSpan: 2 },
             {},
           ],
           [
             { text: 'DESCUENTOS:', style: 'tTotals', colSpan: 2 },
             {},
-            { text: `${data?.total_discount}`, style: 'tTotals', colSpan: 2 },
+            { text: `${data?.total_discount}%`, style: 'tTotals', colSpan: 2 },
             {},
           ],
           // [
@@ -265,7 +266,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           [
             { text: 'TOTAL:', style: 'tTotals', colSpan: 2 },
             {},
-            { text: `${data.total_ammount}`, style: 'tTotals', colSpan: 2 },
+            { text: `${commonPrice(data.total_ammount)}`, style: 'tTotals', colSpan: 2 },
             {},
           ],
           //TOTAL IMPORTE EN LETRAS
@@ -386,7 +387,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     // },
   ];
 
-  const response = await createPdf({ content }, output);
+  const response = await createPdf({ content }, output, `${client?.name}_${data?.invoice_date?.year ? data.invoice_date.year + "-" + data.invoice_date.month + "-" + data.invoice_date.day : data.invoice_date}_${now}.pdf`);
   return response;
 };
 

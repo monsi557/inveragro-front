@@ -1,9 +1,10 @@
 import * as pdfMake from 'pdfmake/build/pdfmake';
 import './vfs_fonts'; // Asegúrate de que la ruta sea correcta
 import printjs from 'print-js';
+
 // @ts-ignore
 
-const createPdf = async (props, output = 'print') => {
+const createPdf = async (props, output = 'print', title) => {
 
   return new Promise((resolve, reject) => {
     try {
@@ -93,7 +94,7 @@ const createPdf = async (props, output = 'print') => {
       if (output === 'download') {
         const pdfMakeCreatePdf = pdfMake?.createPdf(docDefinition);
         // Descargar el PDF
-        pdfMakeCreatePdf.download('document.pdf');
+        pdfMakeCreatePdf.download(title ? title : 'document.pdf');
       }
 
       //ENVIAR A IMPRESIÓN DIRECTA
