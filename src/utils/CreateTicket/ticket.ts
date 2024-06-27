@@ -7,7 +7,7 @@ import { commonPrice } from '../functions';
 const generateTicket = async (output: any, data: InvoiceFormType, user?: any, client?: TClients) => {
 
   function reemplazarUltimosNumeros(nuevoValor: any) {
-    const vlength = nuevoValor.length
+    const vlength = nuevoValor?.length
     const cadena = "B0100000000"
     if (vlength == 1) {
       return cadena.replace(/\d{1}$/, nuevoValor);
@@ -32,12 +32,12 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
   }
 
   function reemplazarPrimerosCaracteres(cadena: any, nuevoValor: any) {
-    console.log(cadena)
-    return nuevoValor + cadena.slice(3);
+    return nuevoValor + cadena?.slice(3);
   }
+
+  
   let numVoucher = reemplazarUltimosNumeros(data.voucher_id)
-
-
+  console.log(numVoucher)
   let Voucher =  reemplazarPrimerosCaracteres(numVoucher, "B01")
   
 
