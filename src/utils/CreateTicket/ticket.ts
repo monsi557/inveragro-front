@@ -36,8 +36,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
   }
 
   
-  let numVoucher = reemplazarUltimosNumeros(data.voucher_id)
-  console.log(numVoucher)
+  let numVoucher = reemplazarUltimosNumeros(String(data?.voucher_id))
   let Voucher =  reemplazarPrimerosCaracteres(numVoucher, "B01")
   
 
