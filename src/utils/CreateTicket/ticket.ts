@@ -41,7 +41,8 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     },
     { text: 'INVERAGRO', style: 'header', margin: [0, 10, 0, 0] },
 
-    { text: 'C/Manuel Garcia Costa 150 Hato Nuevo Factoria KM. 22', style: 'header' },
+    { text: 'C/Manuel Garcia Costa 150 Hato Nuevo', style: 'header' },
+    { text: 'Factoria KM. 22', style: 'header' },
     { text: 'Contacto: (809) 537-3039', style: 'header' },
     { text: 'RNC 130739692', style: 'header' },
 
