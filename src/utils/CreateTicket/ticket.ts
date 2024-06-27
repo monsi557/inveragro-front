@@ -31,8 +31,15 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
 
   }
 
-
+  function reemplazarPrimerosCaracteres(cadena: any, nuevoValor: any) {
+    console.log(cadena)
+    return nuevoValor + cadena.slice(3);
+  }
   let numVoucher = reemplazarUltimosNumeros(data.voucher_id)
+
+
+  let Voucher =  reemplazarPrimerosCaracteres(numVoucher, "B01")
+  
 
   const now = format(new Date(), 'HH:mm:ss');
   let items = data.invoice_items
@@ -76,7 +83,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
 
     //TIPO Y NUMERO DOCUMENTO
     { text: 'FACTURA ELECTRÓNICA', style: 'header', margin: [0, 10, 0, 2.25] },
-    { text:  `${String(numVoucher)}`, style: 'header', margin: [0, 10, 0, 2.25] },
+
    
 
 
@@ -95,7 +102,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
           ],
           [
             { text: 'NCF:', style: 'tHeaderLabel' },
-            { text: `${data.voucher_id}`, style: 'tHeaderValue', colSpan: 3 },
+            { text: `${Voucher}`, style: 'tHeaderValue', colSpan: 3 },
             {},
             {}
           ],
@@ -151,104 +158,6 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
         headerRows: 2,
         body: combinedArray
 
-        // [
-        //   [
-        //     {
-        //       text: 'CÓDIGO - DESCRIPCIÓN',
-        //       colSpan: 4,
-        //       style: 'tProductsHeader',
-        //     },
-        //     {},
-        //     {},
-        //     {},
-        //   ],
-        //   [
-        //     { text: 'CANT.', style: 'tProductsHeader' },
-        //     { text: 'UM', style: 'tProductsHeader', alignment: 'center' },
-        //     { text: 'PRECIO', style: 'tProductsHeader', alignment: 'right' },
-        //     { text: 'TOTAL', style: 'tProductsHeader', alignment: 'right' },
-        //   ],
-        //   [
-        //     {
-        //       text: 'PLK180024 - Pelikano Mel Bellota 18mm (2150x2440)',
-        //       style: 'tProductsBody',
-        //       colSpan: 4,
-        //     },
-        //     {},
-        //     {},
-        //     {},
-        //   ],
-        //   [
-        //     { text: '0.50', style: 'tProductsBody', alignment: 'center' },
-        //     { text: 'UND', style: 'tProductsBody', alignment: 'center' },
-        //     { text: '295.00', style: 'tProductsBody', alignment: 'right' },
-        //     { text: '147.50', style: 'tProductsBody', alignment: 'right' },
-        //   ],
-        //   [
-        //     {
-        //       text: 'CANTOBELLOT01 - Canto Bellota 0.45x22mm',
-        //       style: 'tProductsBody',
-        //       colSpan: 4,
-        //     },
-        //     {},
-        //     {},
-        //     {},
-        //   ],
-        //   [
-        //     { text: '40', style: 'tProductsBody', alignment: 'center' },
-        //     { text: 'UND', style: 'tProductsBody', alignment: 'center' },
-        //     { text: '0.90', style: 'tProductsBody', alignment: 'right' },
-        //     { text: '36.00', style: 'tProductsBody', alignment: 'right' },
-        //   ],
-        //   [
-        //     {
-        //       text: 'CANTOBELLOT01 - Canto Bellota 0.45x22mm',
-        //       style: 'tProductsBody',
-        //       colSpan: 4,
-        //     },
-        //     {},
-        //     {},
-        //     {},
-        //   ],
-        //   [
-        //     { text: '40', style: 'tProductsBody', alignment: 'center' },
-        //     { text: 'UND', style: 'tProductsBody', alignment: 'center' },
-        //     { text: '0.90', style: 'tProductsBody', alignment: 'right' },
-        //     { text: '36.00', style: 'tProductsBody', alignment: 'right' },
-        //   ],
-        //   [
-        //     {
-        //       text: 'CANTOBELLOT01 - Canto Bellota 0.45x22mm',
-        //       style: 'tProductsBody',
-        //       colSpan: 4,
-        //     },
-        //     {},
-        //     {},
-        //     {},
-        //   ],
-        //   [
-        //     { text: '40', style: 'tProductsBody', alignment: 'center' },
-        //     { text: 'UND', style: 'tProductsBody', alignment: 'center' },
-        //     { text: '0.90', style: 'tProductsBody', alignment: 'right' },
-        //     { text: '36.00', style: 'tProductsBody', alignment: 'right' },
-        //   ],
-        //   [
-        //     {
-        //       text: 'CANTOBELLOT01 - Canto Bellota 0.45x22mm',
-        //       style: 'tProductsBody',
-        //       colSpan: 4,
-        //     },
-        //     {},
-        //     {},
-        //     {},
-        //   ],
-        //   [
-        //     { text: '40', style: 'tProductsBody', alignment: 'center' },
-        //     { text: 'UND', style: 'tProductsBody', alignment: 'center' },
-        //     { text: '0.90', style: 'tProductsBody', alignment: 'right' },
-        //     { text: '36.00', style: 'tProductsBody', alignment: 'right' },
-        //   ],
-        // ],
       },
       layout: {
         // @ts-ignore
