@@ -5,7 +5,35 @@ import { TClients } from '@/types';
 import { commonPrice } from '../functions';
 
 const generateTicket = async (output: any, data: InvoiceFormType, user?: any, client?: TClients) => {
-  console.log(client?.name)
+
+  function reemplazarUltimosNumeros(nuevoValor: any) {
+    const vlength = nuevoValor.length
+    const cadena = "B0100000000"
+    if (vlength == 1) {
+      return cadena.replace(/\d{1}$/, nuevoValor);
+    }
+    if (vlength == 2) {
+      return cadena.replace(/\d{2}$/, nuevoValor);
+    }
+    if (vlength == 3) {
+      return cadena.replace(/\d{3}$/, nuevoValor);
+    }
+    if (vlength == 4) {
+      return cadena.replace(/\d{4}$/, nuevoValor);
+    }
+    if (vlength == 5) {
+      return cadena.replace(/\d{5}$/, nuevoValor);
+    }
+    if (vlength == 6) {
+      return cadena.replace(/\d{6}$/, nuevoValor);
+    }
+
+
+  }
+
+
+  let numVoucher = reemplazarUltimosNumeros(data.voucher_id)
+
   const now = format(new Date(), 'HH:mm:ss');
   let items = data.invoice_items
   let header = [
@@ -48,7 +76,9 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
 
     //TIPO Y NUMERO DOCUMENTO
     { text: 'FACTURA ELECTRÓNICA', style: 'header', margin: [0, 10, 0, 2.25] },
-  
+    { text:  `${String(numVoucher)}`, style: 'header', margin: [0, 10, 0, 2.25] },
+   
+
 
     //DATOS CEBECERA FACTURAR
     {
@@ -243,7 +273,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
       table: {
         widths: ['25%', '35%', '15%', '25%'],
         style: {
-          border:1
+          border: 1
         },
         body: [
           //TOTALES
@@ -337,7 +367,7 @@ const generateTicket = async (output: any, data: InvoiceFormType, user?: any, cl
     {
       text: 'Recibido por',
       alignment: 'center',
-      style:{
+      style: {
         borderTop: 1,
         marginTop: 30,
         fontSize: 8,
