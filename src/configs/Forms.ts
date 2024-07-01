@@ -231,7 +231,8 @@ export const InvoiceFormSchema = Z.object({
   subtotal: Z.any(),
   iTbisConstruction: Z.any(),
   isItbis: Z.boolean(),
-  isItbisConstruction: Z.boolean()
+  isItbisConstruction: Z.boolean(),
+  discountByPorcent: Z.boolean(),
 })
 
 export type InvoiceFormType = Z.infer<typeof InvoiceFormSchema>;

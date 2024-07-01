@@ -245,6 +245,8 @@ export default function ContextDetailsPage(): ReactNode {
       isItbis: isItbis,
       isItbisConstruction: isItbisConstruction,
       comment: invoiceData?.comment,
+      discountByPorcent: discountWithPorcent
+      
     }
 
     try {
@@ -407,8 +409,9 @@ export default function ContextDetailsPage(): ReactNode {
           ClientId: !isNew ? data?.Client.id : 1,
           credit: data.credit,
           invoice_date: data?.invoice_date.slice(0, 10),
-          comment: data?.comment
+          comment: data?.comment,
         })
+        setDiscountWithPorcent(data?.discountByPorcent ? data?.discountByPorcent : true)
         setProjectSelector(data.project_id)
         setMethodpaySelector(data.method_type_id)
         // @ts-ignore
