@@ -7,7 +7,6 @@ import { useState, type ReactNode } from "react";
 import { commonPrice, useLang } from "@/utils";
 import { AppWrapper } from "@/providers";
 import AdminDOPSTable from "@/components/common/Table/AdminDOPSTable";
-import AdminUSDSTable from "@/components/common/Table/AdminUSDSTable";
 import { useNavigate } from "react-router-dom";
 
 export default function HomePage(): ReactNode {
@@ -49,7 +48,7 @@ export default function HomePage(): ReactNode {
         </div>
       </section>
       <section className="grid grid-cols-1 gap-4 py-4 md:grid-cols-4">
-        <StatsCard
+        {/* <StatsCard
           onClick={() => nav(`/Invoicing/List`, {
             unstable_viewTransition: true,
             preventScrollReset: true,
@@ -59,7 +58,7 @@ export default function HomePage(): ReactNode {
           isLoading={isLoading}
           note={t("ttrevUSDdesc")}
           ammount={commonPrice(data?.totalUSDAmmount?._sum.total_ammount ?? "")}
-        />
+        /> */}
         <StatsCard
           onClick={() => nav(`/Invoicing/List`, {
             unstable_viewTransition: true,
@@ -122,9 +121,9 @@ export default function HomePage(): ReactNode {
         <Tab key="DOP" title={t("dop")}>
           <AdminDOPSTable t={t} nav={nav} />
         </Tab>
-        <Tab key="USD" title={t("usd")}>
+        {/* <Tab key="USD" title={t("usd")}>
           <AdminUSDSTable t={t} nav={nav} />
-        </Tab>
+        </Tab> */}
       </Tabs>
     </AppWrapper>
   );
