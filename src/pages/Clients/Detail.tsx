@@ -173,6 +173,8 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("contact_phone", data.contact_phone ?? "");
       setValue("contact_email", data.contact_email ?? "");
       setValue("document_type_id", data.Document_Type ? data.Document_Type.id + "" : "1");
+      setValue("method_type_id", data.method_type_id + "")
+      setValue("billing_type_id", data.billing_type_id + "")
 
       setClientTypeId(data.client_type_id)
       setSelectedValue(() => selectedStatus);
