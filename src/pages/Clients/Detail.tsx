@@ -1,9 +1,18 @@
-import { IsEditButton, Input, DetailsDOPClientsTable, DetailsUSDClientsTable, DetailsClientInventoryTable } from "@/components";
+import {
+  IsEditButton, Input, DetailsDOPClientsTable,
+  //DetailsUSDClientsTable, 
+  DetailsClientInventoryTable
+} from "@/components";
 import { Input as NextuiInput, Autocomplete, AutocompleteItem, Button, Card, CardBody, CardHeader, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
 import { addInventory, createClient, getClient, getClientInventory, updateClient } from "@/api/clients";
 import { ClientFormSchema, type ClientFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
-import { getClientOptionsSelector, getInventory, getSelectorClientStatus, } from "@/api/selector";
+import {
+  getBillingTypeSelector,
+  getClientOptionsSelector, getInventory,
+  //getPaymentTypeSelector, 
+  getSelectorClientStatus,
+} from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -37,10 +46,22 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getClientInventory(id),
   })
 
+  // const { data: paymentType, isLoading: paymentTypeLoading } = useQuery({
+  //   queryKey: ["select-paymentType"],
+  //   queryFn: getPaymentTypeSelector,
+  // });
+
+  const { data: billingType, isLoading: billingTypeLoading } = useQuery({
+    queryKey: ["select-billingType"],
+    queryFn: getBillingTypeSelector,
+  });
+
   const { data, isLoading } = useQuery({
     queryKey: [`Client-Profile-${id}`],
     queryFn: () => getClient(id),
   });
+
+
 
   console.log(clinetInventory, clientInventoryLoading)
 
@@ -59,7 +80,12 @@ export default function ContextDetailsPage(): ReactNode {
       contact_phone: "",
       status_type_id: "1",
       document_type_id: "1",
-      client_type_id: "1"
+      client_type_id: "1",
+      payment_type_id: "1",
+      method_type_id: "1",
+      billing_type_id: "1"
+
+
     },
   });
 
@@ -381,7 +407,113 @@ export default function ContextDetailsPage(): ReactNode {
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
+            <Select
+              size="lg"
+              radius="md"
+              variant="bordered"
+              label={t("method_pay")}
+              //    disabled={!editMode}
+              //   isRequired={editMode}
+              // isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              //  items={clientStatus ?? []}
+              isLoading={clientStatusLoading}
+              // errorMessage={formState.errors.method_type_id?.message}
+              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              {...register("method_type_id", {
+                onChange: ({ target: { value } }) => {
+                  setSelectedValue(value);
+                  return value;
+                },
+              })}
+            >
+              <SelectItem key={1} value={1}>
+                Efectivo
+              </SelectItem>
+              <SelectItem key={2} value={2}>
+                Transferencia
+              </SelectItem>
+              <SelectItem key={3} value={3}>
+                Ck
+              </SelectItem>
+              <SelectItem key={4} value={4}>
+                Tarjeta de credito
+              </SelectItem>
+            </Select>
+            {/* <Select
+              size="lg"
+              radius="md"
+              variant="bordered"
+              label={t("sell_type")}
+              disabled={!editMode}
+              //  isRequired={editMode}
+              //   isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              items={paymentType ?? []}
+              isLoading={paymentTypeLoading}
+              // errorMessage={formState.errors.payment_type_id?.message}
+              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              {...register("payment_type_id", {
+                onChange: ({ target: { value } }) => {
+                  setSelectedValue(value);
+                  return value;
+                },
+              })}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select> */}
 
+            <Select
+              size="lg"
+              radius="md"
+              variant="bordered"
+              label={t("sell_type")}
+              disabled={!editMode}
+              //  isRequired={editMode}
+              //   isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              items={billingType ?? []}
+              isLoading={billingTypeLoading}
+              // errorMessage={formState.errors.payment_type_id?.message}
+              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              {...register("billing_type_id", {
+                onChange: ({ target: { value } }) => {
+                  setSelectedValue(value);
+                  return value;
+                },
+              })}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select>
+
+
+
+            {/* <Select
+              isRequired
+              variant="bordered"
+              label={t("method_pay")}
+              onChange={({ target: { value } }) => { setMethodpaySelector(value) }}
+              labelPlacement="outside"
+              errorMessage={errors?.method_type_id}
+              selectedKeys={methodpaySelector ? String(methodpaySelector) : ""}
+            >
+              <SelectItem key={1} value={1}>
+                Efectivo
+              </SelectItem>
+              <SelectItem key={2} value={2}>
+                Transferencia
+              </SelectItem>
+              <SelectItem key={3} value={3}>
+                Ck
+              </SelectItem>
+              <SelectItem key={4} value={4}>
+                Tarjeta de credito
+              </SelectItem>
+
+            </Select> */}
 
 
             <Input
@@ -405,59 +537,59 @@ export default function ContextDetailsPage(): ReactNode {
         </CardBody>
       </Card>
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
-      {!isNew ? 
-        <Tab key={t("inventory")} title={t("inventory")} >
-          <div className="flex gap-4">
+        {!isNew ?
+          <Tab key={t("inventory")} title={t("inventory")} >
+            <div className="flex gap-4">
 
-            <Card isBlurred className="p-2 basis-3/4">
-              <CardHeader>
-                <p className="mb-2 text-xl">{t("clie_inve_data")}</p>
-              </CardHeader>
+              <Card isBlurred className="p-2 basis-3/4">
+                <CardHeader>
+                  <p className="mb-2 text-xl">{t("clie_inve_data")}</p>
+                </CardHeader>
 
-              <DetailsClientInventoryTable nav={nav} t={t} data={ clinetInventory?.data} loading={clientInventoryLoading} isFetching={isFetching}/>
-            </Card>
-            <Card isBlurred className="p-2 basis-1/4 max-h-[330px]">
-              <CardHeader>
-                <p className="mb-2 text-xl">{t("add_products")}</p>
-              </CardHeader>
-              <div className="flex w-full mt-2">
-                <Autocomplete
-                  label={t("select_product")}
-                  labelPlacement="outside"
+                <DetailsClientInventoryTable nav={nav} t={t} data={clinetInventory?.data} loading={clientInventoryLoading} isFetching={isFetching} />
+              </Card>
+              <Card isBlurred className="p-2 basis-1/4 max-h-[330px]">
+                <CardHeader>
+                  <p className="mb-2 text-xl">{t("add_products")}</p>
+                </CardHeader>
+                <div className="flex w-full mt-2">
+                  <Autocomplete
+                    label={t("select_product")}
+                    labelPlacement="outside"
+                    variant="bordered"
+                    defaultItems={inventory ?? []}
+                    placeholder={t("search")}
+                    className="max-w-xs"
+                    isLoading={inventoryLoading}
+                    selectedKey={productValue}
+                    onSelectionChange={(key: any) => {
+                      if (key !== null) {
+                        setProductValue(key);
+                      }
+                    }}
+                  >
+                    {// @ts-ignore
+                      (item) => <AutocompleteItem key={item?.id}>{item?.name}</AutocompleteItem>}
+                  </Autocomplete>
+                  {/* <p className="text-default-500 text-small">Selected: {productValue}</p> */}
+                </div>
+                <br />
+                <NextuiInput
+                  label={t("sell_price")}
                   variant="bordered"
-                  defaultItems={inventory ?? []}
-                  placeholder={t("search")}
-                  className="max-w-xs"
-                  isLoading={inventoryLoading}
-                  selectedKey={productValue}
-                  onSelectionChange={(key: any) => {
-                    if (key !== null) {
-                      setProductValue(key);
-                    }
-                  }}
-                >
-                  {// @ts-ignore
-                    (item) => <AutocompleteItem key={item?.id}>{item?.name}</AutocompleteItem>}
-                </Autocomplete>
-                {/* <p className="text-default-500 text-small">Selected: {productValue}</p> */}
-              </div>
-              <br />
-              <NextuiInput
-                label={t("sell_price")}
-                variant="bordered"
-                className="mt-2"
-                type="number"
-                labelPlacement="outside"
-                placeholder="Enter the price of the product"
-                value={producPrice}
-                onValueChange={setProductPrice}
-              /><br />
-              <Button className="mt-3 w-full" color="primary" onClick={addNewProduct}>
-                {t("add_product")}
-              </Button>
-            </Card>
-          </div>
-        </Tab>: ""}
+                  className="mt-2"
+                  type="number"
+                  labelPlacement="outside"
+                  placeholder="Enter the price of the product"
+                  value={producPrice}
+                  onValueChange={setProductPrice}
+                /><br />
+                <Button className="mt-3 w-full" color="primary" onClick={addNewProduct}>
+                  {t("add_product")}
+                </Button>
+              </Card>
+            </div>
+          </Tab> : ""}
         <Tab key={t("invoices")} title={t("invoices")}>
 
           <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
@@ -470,7 +602,7 @@ export default function ContextDetailsPage(): ReactNode {
                 isDisabled={editMode || isLoading || isNew}
               />
             </Tab>
-            <Tab key="USD" title={t("USD")}>
+            {/* <Tab key="USD" title={t("USD")}>
               <DetailsUSDClientsTable
                 t={t}
                 id={id}
@@ -478,7 +610,7 @@ export default function ContextDetailsPage(): ReactNode {
                 changeLang={changeLang}
                 isDisabled={editMode || isLoading || isNew}
               />
-            </Tab>
+            </Tab> */}
           </Tabs>
         </Tab>
       </Tabs>

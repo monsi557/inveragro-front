@@ -1,6 +1,5 @@
 import ClientSearchTable from "../tables/ClientSearchDataTable";
 import { useState, useEffect, type ReactElement } from "react";
-import { parseDate, } from "@internationalized/date";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 import {
   Card,
@@ -35,10 +34,10 @@ export default function ClientSideCard({ t,
   errors,
   indirectCosts,
   // setIndirectCosts,
-  currencyOptions,
-  currencyOptionsLoading,
-  billingType,
-  billingTypeLoading,
+  //currencyOptions,
+  //currencyOptionsLoading,
+  // billingType,
+  // billingTypeLoading,
   paymentType,
   paymentTypeLoading,
   // projects,
@@ -50,8 +49,8 @@ export default function ClientSideCard({ t,
   voucher,
   setVoucher,
   isNew,
-  methodpaySelector,
-  setMethodpaySelector
+  //methodpaySelector,
+  //setMethodpaySelector
 
 }: CommonSideCardProps<TClients>): ReactElement {
   // Hooks
@@ -94,6 +93,7 @@ export default function ClientSideCard({ t,
       setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
       setVoucher(new Set([]))
     }
+    console.log(incData  )
     onOpenChange();
     setInvoiceData((old: any) => ({ ...old, clientData: incData }));
     dataCollectorFn && dataCollectorFn(incData);
@@ -281,8 +281,8 @@ export default function ClientSideCard({ t,
           <CardHeader className="flex justify-between px-4">
             <h4 className="text-xl font-medium leading-tight">{t("bill")}</h4>
           </CardHeader>
-          <CardBody className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Select
+          <CardBody className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* <Select
               isRequired
               isDisabled={!isNew}
               variant="bordered"
@@ -298,8 +298,8 @@ export default function ClientSideCard({ t,
             >
 
               {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select>
-            <Select
+            </Select> */}
+            {/* <Select
               isRequired
               variant="bordered"
               label={t("method_pay")}
@@ -321,7 +321,7 @@ export default function ClientSideCard({ t,
                 Tarjeta de credito
               </SelectItem>
 
-            </Select>
+            </Select> */}
             <Select
               isRequired
               variant="bordered"
@@ -336,7 +336,7 @@ export default function ClientSideCard({ t,
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
-            <Select
+            {/* <Select
               isRequired
               variant="bordered"
               label={t("bill_type")}
@@ -351,7 +351,7 @@ export default function ClientSideCard({ t,
               isLoading={billingTypeLoading}
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select>
+            </Select> */}
             {/* <Select
               variant="bordered"
               label={t("projects")}
@@ -368,56 +368,19 @@ export default function ClientSideCard({ t,
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select> */}
-            {
-              name !== "" ?
-                <div>
-                  {isNew ? <>
-                    <Select
-                      variant="bordered"
-                      labelPlacement="outside"
-                      isDisabled={!isNew}
-                      label={t("vouchers")}
-                      onChange={({ target: { value } }) => {
-                        setVoucher(value)
-                      }}
 
-                      errorMessage={errors?.voucher_id}
-                      selectedKeys={voucher}
-                      items={filterVouchers ?? []}
-
-                      isLoading={vouchersLoading}
-                    >
-                      {(item) => <SelectItem key={item.voucher_number} >{(item.voucher_number)}</SelectItem>}
-
-                    </Select>
-                    <p className="ml-3 text-xs">comprobante: B{voucher}</p>
-                  </> :
-                    <Input readOnly
-                      isDisabled={true}
-                      value={voucher}
-                      variant="bordered"
-                      labelPlacement="outside"
-                      label={t("vouchers")}
-                    />
-
-                  }
-
-                </div> : ""
-            }
-
-
-            <div className="grid grid-cols-1" dir="ltr">
+            {/* <div className="grid grid-cols-1" dir="ltr">
               <Input value={invoiceData?.rnc} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, rnc: e.target.value })
               }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
-            </div>
-            {Number(invoiceData?.currency_type_id) === 2 ?
+            </div> */}
+            {/* {Number(invoiceData?.currency_type_id) === 2 ?
               <Input type="number" value={invoiceData?.currency_rate} onChange={(e) => {
                 setInvoiceData({ ...invoiceData, currency_rate: e.target.value })
               }} label={t("currency_rate")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.currency_rate} />
               : ""
-            }
-            <Input
+            } */}
+            {/* <Input
               type="date"
               label={t("invoice_date")}
               errorMessage={errors?.invoice_date}
@@ -427,7 +390,7 @@ export default function ClientSideCard({ t,
               }}
               labelPlacement="outside"
               value={invoiceData?.invoice_date}
-            />
+            /> */}
             {/* <DatePicker className="max-w-[284px]"
                variant="bordered" 
                labelPlacement="outside"
@@ -445,6 +408,44 @@ export default function ClientSideCard({ t,
               }}
               label={t("comentario")} dir="rtl" labelPlacement="outside" variant="bordered"
             />
+
+{
+              name !== "" ?
+                <div>
+                  {isNew ? <>
+                    <Select
+                      variant="bordered"
+                      labelPlacement="outside"
+                      isDisabled={!isNew}
+                      label={t("vouchers")}
+                      onChange={({ target: { value } }) => {
+                        setVoucher(value)
+                      }}
+                      multiple={false}
+                      errorMessage={errors?.voucher_id}
+                      selectedKeys={[voucher]}
+                      items={filterVouchers ?? []}
+
+                      isLoading={vouchersLoading}
+                    >
+                      {(item) => <SelectItem key={item.voucher_number} >{"B010-" + (item.voucher_number).toString()}</SelectItem>}
+
+                    </Select>
+                    {/* <p className="ml-3 text-xs">comprobante: B{voucher}</p> */}
+                  </> :
+                    <Input readOnly
+                      isDisabled={true}
+                      value={voucher}
+                      variant="bordered"
+                      labelPlacement="outside"
+                      label={t("vouchers")}
+                    />
+
+                  }
+
+                </div> : ""
+            }
+
           </CardBody>
 
         </Card>

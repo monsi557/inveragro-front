@@ -1,6 +1,6 @@
 import { BillingTable, ClientCard, IsEditButton } from "@/components";
-import { commonPrice, defaultInvoiceData, setCommonPrice, useActualContextID, useLang, } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
+import { commonPrice, defaultInvoiceData, offsetHorario, setCommonPrice, useActualContextID, useLang, } from "@/utils";
+import { Button, Card, CardBody, CardHeader, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure, Checkbox } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { getBillingTypeSelector, getCurrencyOptionsSelector, getPaymentTypeSelector, getProjecSelector, getvouchersSelector } from "@/api/selector";
 import generateTicket from "@/utils/CreateTicket/ticket";
+import { addMinutes, format } from "date-fns";
 
 export default function ContextDetailsPage(): ReactNode {
   // Hooks
@@ -69,6 +70,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [isFormal, setIsFormal] = useState(true)
   const [isItbis, setIsItbis] = useState(false)
   const [isItbisConstruction, setIsItbisConstruction] = useState(false)
+  const [discountWithPorcent, setDiscountWithPorcent] = useState(true)
   const [invoiceData, setInvoiceData] = useState<TActionCommonBillings>({
     ...defaultInvoiceData,
     currency_type_id: 1,
@@ -79,7 +81,7 @@ export default function ContextDetailsPage(): ReactNode {
 
     // Billing_data: content
   });
-
+  const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
     {
@@ -144,16 +146,11 @@ export default function ContextDetailsPage(): ReactNode {
         { text: String(commonPrice(Number(item.total))), style: 'tProductsBody', alignment: 'right', colSpan: 0.7 },
       ]
     })
-
-    if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
-    if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
-    if (!methodpaySelector) return toast.error(t("select_method_pay"))
     if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
-    if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
 
-    if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
-   
+
+
     const response = await generateTicket(output, {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -161,19 +158,20 @@ export default function ContextDetailsPage(): ReactNode {
       currency_rate: 0,
       created_by_id: Number(invoiceData?.ClientId),
       total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
-      total_discount: discount,
-      billing_type_id: Number(invoiceData?.billing_type_id),
-      payment_type_id: Number(invoiceData?.payment_type_id),
-      currency_type_id: Number(invoiceData?.currency_type_id),
+      // @ts-ignore
+      total_discount: discountWithPorcent  ? discount + "%" : commonPrice(discount),
+      billing_type_id: Number(invoiceData?.clientData?.billing_type_id),
+      payment_type_id: Number(invoiceData?.clientData?.payment_type_id),
+      method_type_id: Number(invoiceData?.clientData?.method_type_id),
+      currency_type_id: 1,
       detail_type_id: 0,
-      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc : "",
+      rnc: "",
       invoice_items: res,
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
-      invoice_date: invoiceData?.invoice_date,
+      invoice_date: date,
       project_id: Number.isNaN(Number(projectSelector)) ? null : Number(projectSelector),
       voucher_id: Number(voucher),
-      method_type_id: Number(methodpaySelector),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
       iTbis: invoiceData.iTbis ? setCommonPrice(invoiceData.iTbis) : 0,
       iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
@@ -185,7 +183,7 @@ export default function ContextDetailsPage(): ReactNode {
       invoiceData.clientData,
     );
 
-    console.log(content)
+
     // @ts-ignore
     if (!response?.success) {
       // @ts-ignore
@@ -211,15 +209,14 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Form Hook
   async function legalSave() {
-
-    if (Number(invoiceData?.billing_type_id) === 0) return toast.error(t("select_billing"))
-    if (Number(invoiceData?.payment_type_id) === 0) return toast.error(t("select_payment"))
+    console.log(invoiceData)
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
-    if (!methodpaySelector) return toast.error(t("select_method_pay"))
+    if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
     if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
-    if (!invoiceData?.invoice_date) return toast.error(t("select_date"))
 
-    if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
+
+
+    // if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
 
 
     let updatedata: InvoiceFormType = {
@@ -230,18 +227,18 @@ export default function ContextDetailsPage(): ReactNode {
       created_by_id: Number(invoiceData?.ClientId),
       total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
       total_discount: discount,
-      billing_type_id: Number(invoiceData?.billing_type_id),
-      payment_type_id: Number(invoiceData?.payment_type_id),
-      currency_type_id: Number(invoiceData?.currency_type_id),
+      billing_type_id: Number(invoiceData?.clientData?.billing_type_id),
+      payment_type_id: Number(invoiceData?.clientData?.payment_type_id),
+      method_type_id: Number(invoiceData?.clientData?.method_type_id),
+      currency_type_id: 1,
       detail_type_id: 0,
-      rnc: invoiceData.rnc !== undefined && Number(invoiceData?.billing_type_id) === 1 ? invoiceData?.rnc : "",
+      rnc: "",
       invoice_items: content,
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
-      invoice_date: new Date(invoiceData?.invoice_date.year, invoiceData?.invoice_date.month - 1, invoiceData?.invoice_date.day),
+      invoice_date: new Date(),
       project_id: 1,
       voucher_id: Number(voucher),
-      method_type_id: Number(methodpaySelector),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
       iTbis: invoiceData.iTbis ? setCommonPrice(invoiceData.iTbis) : 0,
       iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
@@ -353,6 +350,7 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   function handleAdd() {
+
     setContent((old) => [
       ...old,
       {
@@ -438,12 +436,24 @@ export default function ContextDetailsPage(): ReactNode {
 
   useEffect(() => {
     if (data && !isFetching) {
-      console.log(content)
+
       const subTotal = content.reduce(
         (prev, curr) => (curr?.total + prev),
         0.0
       );
-      const discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
+      let discountable = 0
+      if (discountWithPorcent) {
+        discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
+      } else {
+        if (content?.length > 0) {
+          const discountByBox = content.length * 5
+          setDiscount(discountByBox)
+          discountable =  parseFloat(discount - discountByBox + "");
+        } else {
+          discountable = parseFloat(discount + "");
+        }
+      }
+
       const preSum = parseFloat(subTotal - discountable + "");
       let ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
 
@@ -461,7 +471,7 @@ export default function ContextDetailsPage(): ReactNode {
         total: commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + indirectCosts.sureties.total + indirectCosts.employment_benefits.total + preSum + ITBIS + ITBISCONSTRICTION + "")),
       }));
     }
-  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis, isItbisConstruction]);
+  }, [content, discount, invoiceData.billing_type_id, invoiceData.payment_type_id, invoiceData.currency_type_id, indirectCosts, isItbis, isItbisConstruction, discountWithPorcent, invoiceData.ClientId]);
   return (<>
     <section className="text-foreground">
       <section className="flex justify-between gap-4 mb-2 flex-wrap md:flex-nowrap">
@@ -570,6 +580,12 @@ export default function ContextDetailsPage(): ReactNode {
               <Input readOnly value={invoiceData.subTotal} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
 
+            <div className="flex" dir="ltr">
+              <label>{t("Descuento por porcentage ?")}</label>
+              <Checkbox isSelected={discountWithPorcent} onValueChange={setDiscountWithPorcent}>
+
+              </Checkbox>
+            </div>
             <div className="grid grid-cols-2" dir="ltr">
               <label className="col-span-1">{t("total_discount")}</label>
               <Input
@@ -577,6 +593,7 @@ export default function ContextDetailsPage(): ReactNode {
                 max={100}
                 type="number"
                 defaultValue={""}
+                disabled={!discountWithPorcent}
                 variant="bordered"
                 value={discount + ""}
                 labelPlacement="outside"
@@ -596,6 +613,10 @@ export default function ContextDetailsPage(): ReactNode {
             {/* <div className="grid grid-cols-1" dir="ltr">
               <Input readOnly value={invoiceData.iTbisConstruction} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div> */}
+            {/* <div className="grid grid-cols-1" dir="ltr">
+              <Input readOnly value={invoiceData.iTbisConstruction} dir="rtl" labelPlacement="outside" variant="bordered" />
+            </div> */}
+
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("total_to_pay")}</label>

@@ -82,6 +82,9 @@ export const ClientFormSchema = Z.object({
   contact_phone: Z.string().min(1),
   contact_email: Z.any(),
   client_type_id: Z.string(),
+  payment_type_id: Z.any(),
+  method_type_id: Z.any(),
+  billing_type_id: Z.any()
   
  
 });
@@ -229,11 +232,7 @@ export const InvoiceFormSchema = Z.object({
   iTbisConstruction: Z.any(),
   isItbis: Z.boolean(),
   isItbisConstruction: Z.boolean()
-}).refine(data => data.billing_type_id !== 1 || (data.billing_type_id === 1 && !!data.rnc), {
-  message: 'El campo RNC es requerido cuando el tipo de facturación es proforma',
-  path: ['rnc']
- 
-});
+})
 
 export type InvoiceFormType = Z.infer<typeof InvoiceFormSchema>;
 

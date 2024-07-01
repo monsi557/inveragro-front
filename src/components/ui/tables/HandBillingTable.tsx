@@ -56,7 +56,7 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
             </div>
           );
         case "name":
-          console.log(item)
+         
           return (
 
             // <Input

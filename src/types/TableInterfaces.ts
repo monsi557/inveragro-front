@@ -42,6 +42,8 @@ export type TProjects = {
 
 export type TClients = {
   client_type_id: any;
+  billing_type_id?: any;
+  method_type_id?: any;
   Billing_type?: {
     id: number
   };
