@@ -9,7 +9,7 @@ import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 import type { TActionCommonBillings, TClients, TPricingsTableItem } from "@/types";
 import { toast } from "sonner";
 import { z } from "zod";
-import { getBillingTypeSelector, getCurrencyOptionsSelector, getPaymentTypeSelector, getProjecSelector, getvouchersSelector } from "@/api/selector";
+import { getBillingTypeSelector, getCurrencyOptionsSelector, getProjecSelector, getvouchersSelector } from "@/api/selector";
 import generateTicket from "@/utils/CreateTicket/ticket";
 import { addMinutes, format } from "date-fns";
 
@@ -40,10 +40,10 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: getBillingTypeSelector,
   });
 
-  const { data: paymentType, isLoading: paymentTypeLoading } = useQuery({
-    queryKey: ["select-paymentType"],
-    queryFn: getPaymentTypeSelector,
-  });
+  // const { data: paymentType, isLoading: paymentTypeLoading } = useQuery({
+  //   queryKey: ["select-paymentType"],
+  //   queryFn: getPaymentTypeSelector,
+  // });
 
   const { data: projects, isLoading: projectsLoading } = useQuery({
     queryKey: ["select-projectSelector"],
@@ -392,7 +392,6 @@ export default function ContextDetailsPage(): ReactNode {
         setContent(items)
       }
       if (!isNew) {
-        console.log(data?.invoice_date)
 
         setInvoiceData({
           ...invoiceData,
@@ -519,8 +518,8 @@ export default function ContextDetailsPage(): ReactNode {
           billingTypeLoading={billingTypeLoading}
           billingTypeSelector={billingTypeSelector}
           setBillingTypeSelector={setBillingTypeSelector}
-          paymentType={paymentType}
-          paymentTypeLoading={paymentTypeLoading}
+          // paymentType={paymentType}
+          // paymentTypeLoading={paymentTypeLoading}
           projects={projects}
           projectsLoading={projectsLoading}
           projectSelector={projectSelector}

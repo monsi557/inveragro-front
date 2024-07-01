@@ -10,7 +10,7 @@ import { type ReactNode, useState, useRef, useEffect } from "react";
 import {
   getBillingTypeSelector,
   getClientOptionsSelector, getInventory,
-  //getPaymentTypeSelector, 
+  getPaymentTypeSelector, 
   getSelectorClientStatus,
 } from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -46,10 +46,10 @@ export default function ContextDetailsPage(): ReactNode {
     queryFn: () => getClientInventory(id),
   })
 
-  // const { data: paymentType, isLoading: paymentTypeLoading } = useQuery({
-  //   queryKey: ["select-paymentType"],
-  //   queryFn: getPaymentTypeSelector,
-  // });
+  const { data: paymentType, isLoading: paymentTypeLoading } = useQuery({
+    queryKey: ["select-paymentType"],
+    queryFn: getPaymentTypeSelector,
+  });
 
   const { data: billingType, isLoading: billingTypeLoading } = useQuery({
     queryKey: ["select-billingType"],
@@ -96,10 +96,18 @@ export default function ContextDetailsPage(): ReactNode {
   const [editMode, setEditMode] = useState(isNew);
   const [selectedValue, setSelectedValue] = useState("1");
   const [clientTypeId, setClientTypeId] = useState("1")
-  const [productValue, setProductValue] = useState(null);
+  const [productValue, setProductValue] = useState<number | null>(null);
   const [producPrice, setProductPrice] = useState("");
+  const [edit, setEdit] = useState(false);
 
   // Functions
+
+  function onRowAction(id: number) {
+    setEdit(true)
+    setProductValue(id)
+  }
+
+
   function handleManifest(data: ClientFormType) {
     if (isNew) {
       toast.promise(createClient(data), {
@@ -175,6 +183,7 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("document_type_id", data.Document_Type ? data.Document_Type.id + "" : "1");
       setValue("method_type_id", data.method_type_id + "")
       setValue("billing_type_id", data.billing_type_id + "")
+      setValue("payment_type_id", data.payment_type_id + "")
 
       setClientTypeId(data.client_type_id)
       setSelectedValue(() => selectedStatus);
@@ -443,7 +452,32 @@ export default function ContextDetailsPage(): ReactNode {
                 Tarjeta de credito
               </SelectItem>
             </Select>
-            {/* <Select
+
+
+            <Select
+              size="lg"
+              radius="md"
+              variant="bordered"
+              label={t("billing_type")}
+              disabled={!editMode}
+              //  isRequired={editMode}
+              //  isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              items={billingType ?? []}
+              isLoading={billingTypeLoading}
+              // errorMessage={formState.errors.payment_type_id?.message}
+              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              {...register("billing_type_id", {
+                onChange: ({ target: { value } }) => {
+                  setSelectedValue(value);
+                  return value;
+                },
+              })}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select>
+            <Select
               size="lg"
               radius="md"
               variant="bordered"
@@ -465,31 +499,8 @@ export default function ContextDetailsPage(): ReactNode {
               })}
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select> */}
-
-            <Select
-              size="lg"
-              radius="md"
-              variant="bordered"
-              label={t("sell_type")}
-              disabled={!editMode}
-              //  isRequired={editMode}
-              //   isDisabled={!editMode}
-              disallowEmptySelection
-              labelPlacement="outside"
-              items={billingType ?? []}
-              isLoading={billingTypeLoading}
-              // errorMessage={formState.errors.payment_type_id?.message}
-              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
-              {...register("billing_type_id", {
-                onChange: ({ target: { value } }) => {
-                  setSelectedValue(value);
-                  return value;
-                },
-              })}
-            >
-              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
+
 
 
 
@@ -548,11 +559,11 @@ export default function ContextDetailsPage(): ReactNode {
                   <p className="mb-2 text-xl">{t("clie_inve_data")}</p>
                 </CardHeader>
 
-                <DetailsClientInventoryTable nav={nav} t={t} data={clinetInventory?.data} loading={clientInventoryLoading} isFetching={isFetching} />
+                <DetailsClientInventoryTable nav={nav} t={t} data={clinetInventory?.data} loading={clientInventoryLoading} isFetching={isFetching} onRowAction={onRowAction} />
               </Card>
               <Card isBlurred className="p-2 basis-1/4 max-h-[330px]">
                 <CardHeader>
-                  <p className="mb-2 text-xl">{t("add_products")}</p>
+                  <p className="mb-2 text-xl">{edit ? t("edit_product") : t("add_products")}</p>
                 </CardHeader>
                 <div className="flex w-full mt-2">
                   <Autocomplete
@@ -565,6 +576,9 @@ export default function ContextDetailsPage(): ReactNode {
                     isLoading={inventoryLoading}
                     selectedKey={productValue}
                     onSelectionChange={(key: any) => {
+                      if(edit){
+                        setEdit(false)
+                      }
                       if (key !== null) {
                         setProductValue(key);
                       }
@@ -586,8 +600,8 @@ export default function ContextDetailsPage(): ReactNode {
                   value={producPrice}
                   onValueChange={setProductPrice}
                 /><br />
-                <Button className="mt-3 w-full" color="primary" onClick={addNewProduct}>
-                  {t("add_product")}
+                <Button className="mt-3 w-full" color={edit ? "warning" : "primary"} onClick={addNewProduct}>
+                  {edit ? t("edit_product") : t("add_product")}
                 </Button>
               </Card>
             </div>

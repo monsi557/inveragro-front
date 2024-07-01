@@ -17,16 +17,12 @@ export interface IClientInventory extends ICommonDetailTableProps {
     }[];
     loading: boolean;
     isFetching: boolean;
+    onRowAction: (id: number) => void;
 }
 
 export default function App(props: IClientInventory) {
     // const { t, changeLang, nav, id, isDisabled } = props;
-    const { t, data, loading, isFetching } = props;
-
-   
-
-
-
+    const { t, data, loading, isFetching, onRowAction } = props;
 
     const columns = [
         {
@@ -40,7 +36,6 @@ export default function App(props: IClientInventory) {
         {
             key: "custom_price",
             label: `${t("sell_price")}`,
-
         },
         {
             key: "create_time",
@@ -54,7 +49,7 @@ export default function App(props: IClientInventory) {
     {
         if (data) {
             return (
-                <Table aria-label="Example table with dynamic content">
+                <Table onRowAction={(k: any) => onRowAction(k)} aria-label="Example table with dynamic content">
                     <TableHeader columns={columns}>
                         {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
                     </TableHeader>

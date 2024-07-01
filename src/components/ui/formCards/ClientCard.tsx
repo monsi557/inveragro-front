@@ -1,6 +1,7 @@
 import ClientSearchTable from "../tables/ClientSearchDataTable";
 import { useState, useEffect, type ReactElement } from "react";
 import { MagnifyingGlass } from "@phosphor-icons/react";
+import { parseDate, } from "@internationalized/date";
 import {
   Card,
   Input,
@@ -38,8 +39,8 @@ export default function ClientSideCard({ t,
   //currencyOptionsLoading,
   // billingType,
   // billingTypeLoading,
-  paymentType,
-  paymentTypeLoading,
+  // paymentType,
+  // paymentTypeLoading,
   // projects,
   // projectsLoading,
   // projectSelector,
@@ -93,7 +94,7 @@ export default function ClientSideCard({ t,
       setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
       setVoucher(new Set([]))
     }
-    console.log(incData  )
+    console.log(incData)
     onOpenChange();
     setInvoiceData((old: any) => ({ ...old, clientData: incData }));
     dataCollectorFn && dataCollectorFn(incData);
@@ -112,90 +113,6 @@ export default function ClientSideCard({ t,
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
 
-  // const rows = [
-  //   {
-  //     key: "technical_direction",
-  //     name: "Dirección Técnica",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A",
-
-  //   },
-  //   {
-  //     key: "administrative_expenses",
-  //     name: "Gastos Administrativos",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A"
-
-  //   },
-  //   {
-  //     key: "transport",
-  //     name: "Transporte",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A"
-
-  //   },
-  //   {
-  //     key: "social_security",
-  //     name: "Seguro Social",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A"
-  //   },
-  //   {
-  //     key: "reimbursable_insurance",
-  //     name: "Seguros Reembolsable",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A"
-  //   },
-  //   {
-  //     key: "tax",
-  //     name: "Impuesto de ley 686",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A"
-  //   },
-  //   {
-  //     key: "sureties",
-  //     name: "Fianzas",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A"
-  //   },
-  //   {
-  //     key: "employment_benefits",
-  //     name: "Liquidacion personal y Prestaciones laborales",
-  //     cant: 0,
-  //     price: 0,
-  //     unit: "P.A"
-  //   },
-  // ];
-
-  // const columns = [
-  //   {
-  //     key: "name",
-  //     label: t("Costos Indirectos"),
-  //   },
-  //   {
-  //     key: "cant",
-  //     label: "Cant.",
-  //   },
-  //   {
-  //     key: "unit",
-  //     label: "Unidad",
-  //   },
-  //   {
-  //     key: "price",
-  //     label: "Costo",
-  //   },
-  //   {
-  //     key: "total",
-  //     label: "Total",
-  //   },
-  // ];
 
   return (
     <>
@@ -322,7 +239,7 @@ export default function ClientSideCard({ t,
               </SelectItem>
 
             </Select> */}
-            <Select
+            {/* <Select
               isRequired
               variant="bordered"
               label={t("sell_type")}
@@ -335,7 +252,7 @@ export default function ClientSideCard({ t,
 
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select>
+            </Select> */}
             {/* <Select
               isRequired
               variant="bordered"
@@ -380,7 +297,8 @@ export default function ClientSideCard({ t,
               }} label={t("currency_rate")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.currency_rate} />
               : ""
             } */}
-            {/* <Input
+            {!isNew ? <Input
+
               type="date"
               label={t("invoice_date")}
               errorMessage={errors?.invoice_date}
@@ -390,7 +308,7 @@ export default function ClientSideCard({ t,
               }}
               labelPlacement="outside"
               value={invoiceData?.invoice_date}
-            /> */}
+            /> : ""}
             {/* <DatePicker className="max-w-[284px]"
                variant="bordered" 
                labelPlacement="outside"
@@ -401,15 +319,7 @@ export default function ClientSideCard({ t,
                 // setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
               }} /> */}
 
-            <Input
-              value={invoiceData?.comment}
-              onChange={(e) => {
-                setInvoiceData({ ...invoiceData, comment: e.target.value })
-              }}
-              label={t("comentario")} dir="rtl" labelPlacement="outside" variant="bordered"
-            />
-
-{
+            {
               name !== "" ?
                 <div>
                   {isNew ? <>
@@ -445,6 +355,14 @@ export default function ClientSideCard({ t,
 
                 </div> : ""
             }
+
+            <Input
+              value={invoiceData?.comment}
+              onChange={(e) => {
+                setInvoiceData({ ...invoiceData, comment: e.target.value })
+              }}
+              label={t("comentario")} dir="rtl" labelPlacement="outside" variant="bordered"
+            />
 
           </CardBody>
 
