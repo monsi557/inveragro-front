@@ -15,6 +15,7 @@ import {
   AddressBook,
   ShoppingCart,
   ClipboardText,
+  Article
 } from "@phosphor-icons/react";
 
 import type { IIconSetterProps } from "@/types";
@@ -56,6 +57,8 @@ export default function CommonIconSetter({ icon = "", className = "", size }: II
       return <ClipboardText className={className} size={size} />;
     case "equipment":
       return <Truck className={className} size={size} />;
+      case "preinvoice":
+        return <Article className={className} size={size} />;
     default:
       return <></>;
   }

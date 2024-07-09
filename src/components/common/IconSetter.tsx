@@ -18,6 +18,7 @@ import {
   Key,
   TreeStructure,
   MapTrifold,
+  Article
 } from "@phosphor-icons/react";
 
 import type { ReactElement } from "react";
@@ -67,6 +68,8 @@ export default function CommonIconSetter({ iN = "", className, size }: IconsProp
       return <Notebook className={className} size={size} />;
     case "proyects":
       return <MapTrifold className={className} size={size} />;
+    case "preinvoice":
+      return <Article className={className} size={size} />;
     default:
       return <></>;
   }

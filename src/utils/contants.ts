@@ -78,6 +78,11 @@ export const TOTAL_MENU_OPTIONS: Array<IMenuOption> = [
     route: "/Invoicing/List",
   },
   {
+    icon: "preinvoice",
+    title: "PreInvoicing",
+    route: "/PreInvoicing/List",
+  },
+  {
     icon: "accounting",
     title: "Accounting",
     route: "/Accounting",

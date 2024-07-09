@@ -43,6 +43,11 @@ const InvoicingRootElement = loadable(() => import("./Invoicing/index.tsx"));
 const InvoicingDetailsPage = loadable(() => import("./Invoicing/Details.tsx"));
 const InvoicingListPage = loadable(() => import("./Invoicing/List.tsx"));
 
+const PreInvoicingRootElement = loadable(() => import("./PreInvoicing/index.tsx"));
+const PreInvoicingDetailsPage = loadable(() => import("./PreInvoicing/Details.tsx"));
+const PreInvoicingListPage = loadable(() => import("./PreInvoicing/List.tsx"));
+
+
 const AccountingRootElement = loadable(() => import("./Accounting/index.tsx"));
 
 const AccountingPayrollListPage = loadable(() => import("./Accounting/Payroll/List.tsx"));
@@ -254,6 +259,25 @@ export const TOTAL_APP_ROUTES: Array<RouteObject> = [
       },
     ],
   },
+
+    // PreInvoicing
+    {
+      path: "/PreInvoicing",
+      caseSensitive: true,
+      errorElement: <Error500 />,
+      element: <PreInvoicingRootElement />,
+      children: [
+        {
+          path: ":id",
+          element: <PreInvoicingDetailsPage />,
+        },
+        {
+          path: "List",
+          caseSensitive: true,
+          element: <PreInvoicingListPage />,
+        },
+      ],
+    },
 
   // Reporting
   {

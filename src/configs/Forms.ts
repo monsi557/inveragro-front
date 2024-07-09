@@ -237,6 +237,36 @@ export const InvoiceFormSchema = Z.object({
 
 export type InvoiceFormType = Z.infer<typeof InvoiceFormSchema>;
 
+export const PreInvoiceFormSchema = Z.object({
+  comment: Z.any(),
+  notes:Z.string(),
+  client_Id: Z.number(),
+  suppliers_Id: Z.number(),
+  currency_rate:Z.number(),
+  created_by_id: Z.number(),
+  total_ammount: Z.number(),
+  total_discount: Z.number(),
+  billing_type_id: Z.number(),
+  payment_type_id: Z.number(),
+  currency_type_id: Z.number(),
+  detail_type_id: Z.number(),
+  rnc:  Z.any(),
+  invoice_items: Z.any(),
+  indirect_costs: Z.any(),
+  credit: Z.any(),
+  invoice_date: Z.any(),
+  project_id: Z.number().nullable(),
+  method_type_id: Z.any(),
+  iTbis: Z.any(),
+  subtotal: Z.any(),
+  iTbisConstruction: Z.any(),
+  isItbis: Z.boolean(),
+  isItbisConstruction: Z.boolean(),
+  discountByPorcent: Z.boolean(),
+})
+
+export type PreInvoiceFormType = Z.infer<typeof PreInvoiceFormSchema>;
+
 
 export const SalesReportFormSchema = Z.object({
  start_day:Z.number(),

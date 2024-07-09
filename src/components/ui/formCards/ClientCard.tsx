@@ -13,8 +13,7 @@ import {
   ModalContent,
   useDisclosure,
   CardHeader,
-  Select,
-  SelectItem,
+
   // Table,
   // TableHeader,
   // TableBody,
@@ -45,10 +44,6 @@ export default function ClientSideCard({ t,
   // projectsLoading,
   // projectSelector,
   // setProjectSelector,
-  vouchers,
-  vouchersLoading,
-  voucher,
-  setVoucher,
   isNew,
   //methodpaySelector,
   //setMethodpaySelector
@@ -64,7 +59,7 @@ export default function ClientSideCard({ t,
   const [direction, setDirection] = useState<string>("");
   const [document_type_id, setDocument_type_id] = useState<string>("");
   const [clientType, setClientType] = useState<number>(1)
-  const [filterVouchers, setFilterVouchers] = useState(vouchers)
+
 
   console.log(clientType)
   // const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
@@ -90,10 +85,7 @@ export default function ClientSideCard({ t,
     setPhone(() => (incData && incData.phone_number ? incData.phone_number : ""));
     setClientType(() => (incData && incData.client_type_id ? incData.client_type_id : ""))
     setDocument_type_id(() => (incData && incData.Document_Type ? incData.Document_Type.id + "" : ""));
-    if (incData?.client_type_id && isNew) {
-      setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
-      setVoucher(new Set([]))
-    }
+
     console.log(incData)
     onOpenChange();
     setInvoiceData((old: any) => ({ ...old, clientData: incData }));
@@ -108,7 +100,7 @@ export default function ClientSideCard({ t,
       setPhone(() => data.phone_number ?? "");
       setClientType(() => data && data.client_type_id ? data.client_type_id : 1)
       setDocument_type_id(() => (data && data.Document_Type ? data.Document_Type.id + "" : ""));
-      setFilterVouchers(vouchers)
+  
     }
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
   }, [data, setInvoiceData]);
@@ -196,7 +188,7 @@ export default function ClientSideCard({ t,
         </Card>
         <Card isBlurred>
           <CardHeader className="flex justify-between px-4">
-            <h4 className="text-xl font-medium leading-tight">{t("bill")}</h4>
+            <h4 className="text-xl font-medium leading-tight">{t("pre_bill")}</h4>
           </CardHeader>
           <CardBody className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* <Select
@@ -300,7 +292,7 @@ export default function ClientSideCard({ t,
             {!isNew ? <Input
 
               type="date"
-              label={t("invoice_date")}
+              label={t("pre_invoice_date")}
               errorMessage={errors?.invoice_date}
               variant="bordered"
               onChange={(e) => {
@@ -318,43 +310,6 @@ export default function ClientSideCard({ t,
                 // console.log(new Date(e.target.value).toDateString())
                 // setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
               }} /> */}
-
-            {
-              name !== "" ?
-                <div>
-                  {isNew ? <>
-                    <Select
-                      variant="bordered"
-                      labelPlacement="outside"
-                      isDisabled={!isNew}
-                      label={t("vouchers")}
-                      onChange={({ target: { value } }) => {
-                        setVoucher(value)
-                      }}
-                      multiple={false}
-                      errorMessage={errors?.voucher_id}
-                      selectedKeys={[voucher]}
-                      items={filterVouchers ?? []}
-
-                      isLoading={vouchersLoading}
-                    >
-                      {(item) => <SelectItem key={item.voucher_number} >{"B010-" + (item.voucher_number).toString()}</SelectItem>}
-
-                    </Select>
-                    {/* <p className="ml-3 text-xs">comprobante: B{voucher}</p> */}
-                  </> :
-                    <Input readOnly
-                      isDisabled={true}
-                      value={voucher}
-                      variant="bordered"
-                      labelPlacement="outside"
-                      label={t("vouchers")}
-                    />
-
-                  }
-
-                </div> : ""
-            }
 
             <Input
               value={invoiceData?.comment}

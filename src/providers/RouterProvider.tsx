@@ -13,6 +13,7 @@ export default function AppRouter(): ReactNode {
 
   // Filtered Routes
   const filteredRoutes = filterAppRoutes(user);
+  console.log(filteredRoutes);
 
   // Router
   const router = createHashRouter(filteredRoutes);
