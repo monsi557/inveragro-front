@@ -55,7 +55,8 @@ export default function ContextDetailsPage(): ReactNode {
       status_id: "1",
       description: "",
       quantity_alert: "",
-      currency_type_id: "1"
+      currency_type_id: "1",
+      quantity_box: ""
     },
   });
 
@@ -112,6 +113,7 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("price", data.price ? data.price + "" : "0");
       setValue("quantity_alert", data.quantity_alert + "" ?? "");
       setValue("status_id", data.status_id ? data.status_id + "" : "1");
+      setValue("quantity_box", data.quantity_box + "" ?? "");
       setValue("currency_type_id", data.currency_type_id ? String(data.currency_type_id) : "1")
       setCurrency(data.currency_type_id ? Number(data.currency_type_id) : 1)
     }
@@ -230,6 +232,25 @@ export default function ContextDetailsPage(): ReactNode {
                   errorMessage={formState.errors.quantity_alert?.message}
                 />
 
+                <Input
+                  size="lg"
+                  radius="md"
+                  type="number"
+                  control={control}
+                  variant="bordered"
+                  disabled={!editMode}
+                  name="quantity_box"
+                  isRequired={editMode}
+                  isReadOnly={!editMode}
+                  className="remove-arrow"
+                  labelPlacement="outside"
+                  label={t("quantity_box")}
+                  aria-label="price_services_form"
+                  defaultValue={isNew ? " " : " "}
+                  classNames={{ input: "no-spinner" }}
+                  errorMessage={formState.errors.quantity_box?.message}
+                />
+
                 <Select
                   size="lg"
                   radius="md"
@@ -264,7 +285,7 @@ export default function ContextDetailsPage(): ReactNode {
                   control={control}
                   variant="bordered"
                   disabled={!editMode}
-                 
+
                   isReadOnly={!editMode}
                   className="col-span-1"
                   aria-label="SKU_Inventory_form"
@@ -311,7 +332,7 @@ export default function ContextDetailsPage(): ReactNode {
                 labelPlacement="outside"
                 className="grid grid-cols-1"
                 aria-label="description_product_form"
-               /// errorMessage={formState.errors.description?.message}
+              /// errorMessage={formState.errors.description?.message}
               />
 
             </form>

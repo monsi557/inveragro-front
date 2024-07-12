@@ -13,7 +13,8 @@ import {
   ModalContent,
   useDisclosure,
   CardHeader,
-
+  Select,
+  SelectItem,
   // Table,
   // TableHeader,
   // TableBody,
@@ -44,6 +45,10 @@ export default function ClientSideCard({ t,
   // projectsLoading,
   // projectSelector,
   // setProjectSelector,
+  vouchers,
+  vouchersLoading,
+  voucher,
+  setVoucher,
   isNew,
   //methodpaySelector,
   //setMethodpaySelector
@@ -59,6 +64,7 @@ export default function ClientSideCard({ t,
   const [direction, setDirection] = useState<string>("");
   const [document_type_id, setDocument_type_id] = useState<string>("");
   const [clientType, setClientType] = useState<number>(1)
+  const [filterVouchers, setFilterVouchers] = useState(vouchers)
 
 
   console.log(clientType)
@@ -85,6 +91,10 @@ export default function ClientSideCard({ t,
     setPhone(() => (incData && incData.phone_number ? incData.phone_number : ""));
     setClientType(() => (incData && incData.client_type_id ? incData.client_type_id : ""))
     setDocument_type_id(() => (incData && incData.Document_Type ? incData.Document_Type.id + "" : ""));
+    if (incData?.client_type_id && isNew) {
+      setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
+      setVoucher(new Set([]))
+    }
 
     console.log(incData)
     onOpenChange();
@@ -100,6 +110,7 @@ export default function ClientSideCard({ t,
       setPhone(() => data.phone_number ?? "");
       setClientType(() => data && data.client_type_id ? data.client_type_id : 1)
       setDocument_type_id(() => (data && data.Document_Type ? data.Document_Type.id + "" : ""));
+      setFilterVouchers(vouchers)
   
     }
     setInvoiceData((old: any) => ({ ...old, indirectCosts }))
@@ -125,6 +136,7 @@ export default function ClientSideCard({ t,
                 errorMessage={errors?.name}
                 label={t("name")}
                 variant="bordered"
+                 aria-label="name"
                 onChange={() => { }}
                 labelPlacement="outside"
                 onValueChange={() => { }}
@@ -136,6 +148,7 @@ export default function ClientSideCard({ t,
                 onChange={() => { }}
                 label={t("client_doc")}
                 labelPlacement="outside"
+                 aria-label="doc_client_form"
                 onValueChange={() => { }}
                 errorMessage={errors?.rnc}
                 endContent={
@@ -188,111 +201,13 @@ export default function ClientSideCard({ t,
         </Card>
         <Card isBlurred>
           <CardHeader className="flex justify-between px-4">
-            <h4 className="text-xl font-medium leading-tight">{t("pre_bill")}</h4>
+            <h4 className="text-xl font-medium leading-tight">{t("bill")}</h4>
           </CardHeader>
-          <CardBody className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* <Select
-              isRequired
-              isDisabled={!isNew}
-              variant="bordered"
-              label={t("select_currency")}
-              onChange={({ target: { value } }) => {
-                setInvoiceData({ ...invoiceData, currency_type_id: value !== undefined ? value : 1 })
-              }}
-              labelPlacement="outside"
-              errorMessage={errors?.currency_type_id}
-              items={currencyOptions ?? []}
-              isLoading={currencyOptionsLoading}
-              selectedKeys={invoiceData?.currency_type_id ? String(invoiceData?.currency_type_id) : "0"}
-            >
-
-              {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select> */}
-            {/* <Select
-              isRequired
-              variant="bordered"
-              label={t("method_pay")}
-              onChange={({ target: { value } }) => { setMethodpaySelector(value) }}
-              labelPlacement="outside"
-              errorMessage={errors?.method_type_id}
-              selectedKeys={methodpaySelector ? String(methodpaySelector) : ""}
-            >
-              <SelectItem key={1} value={1}>
-                Efectivo
-              </SelectItem>
-              <SelectItem key={2} value={2}>
-                Transferencia
-              </SelectItem>
-              <SelectItem key={3} value={3}>
-                Ck
-              </SelectItem>
-              <SelectItem key={4} value={4}>
-                Tarjeta de credito
-              </SelectItem>
-
-            </Select> */}
-            {/* <Select
-              isRequired
-              variant="bordered"
-              label={t("sell_type")}
-              onChange={({ target: { value } }) => { setInvoiceData({ ...invoiceData, payment_type_id: value !== undefined ? value : 1 }) }}
-              labelPlacement="outside"
-              errorMessage={errors?.payment_type_id}
-              selectedKeys={String(invoiceData?.payment_type_id)}
-              items={paymentType ?? []}
-              isLoading={paymentTypeLoading}
-
-            >
-              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select> */}
-            {/* <Select
-              isRequired
-              variant="bordered"
-              label={t("bill_type")}
-              onChange={({ target: { value } }) => {
-                setInvoiceData({ ...invoiceData, billing_type_id: value })
-              }}
-              labelPlacement="outside"
-              errorMessage={errors?.billing_type_id}
-              selectedKeys={String(invoiceData?.billing_type_id)}
-              defaultSelectedKeys={String(invoiceData?.billing_type_id)}
-              items={billingType ?? []}
-              isLoading={billingTypeLoading}
-            >
-              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select> */}
-            {/* <Select
-              variant="bordered"
-              label={t("projects")}
-              onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                setProjectSelector(e.target.value)
-              }}
-              labelPlacement="outside"
-              errorMessage={errors?.project_id}
-              selectedKeys={[String(projectSelector)]}
-              multiple={false}
-              //  defaultSelectedKeys={String(invoiceData?.project_id)}
-              items={projects ?? []}
-              isLoading={projectsLoading}
-            >
-              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-            </Select> */}
-
-            {/* <div className="grid grid-cols-1" dir="ltr">
-              <Input value={invoiceData?.rnc} onChange={(e) => {
-                setInvoiceData({ ...invoiceData, rnc: e.target.value })
-              }} label={t("rnc")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.rnc} />
-            </div> */}
-            {/* {Number(invoiceData?.currency_type_id) === 2 ?
-              <Input type="number" value={invoiceData?.currency_rate} onChange={(e) => {
-                setInvoiceData({ ...invoiceData, currency_rate: e.target.value })
-              }} label={t("currency_rate")} dir="rtl" labelPlacement="outside" variant="bordered" errorMessage={errors.currency_rate} />
-              : ""
-            } */}
+          <CardBody className="grid grid-cols-1 md:grid-cols-2 gap-4">        
             {!isNew ? <Input
 
               type="date"
-              label={t("pre_invoice_date")}
+              label={t("invoice_date")}
               errorMessage={errors?.invoice_date}
               variant="bordered"
               onChange={(e) => {
@@ -310,6 +225,43 @@ export default function ClientSideCard({ t,
                 // console.log(new Date(e.target.value).toDateString())
                 // setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
               }} /> */}
+               {
+              name !== "" ?
+                <div>
+                  {isNew ? <>
+                    <Select
+                      variant="bordered"
+                      labelPlacement="outside"
+                      isDisabled={!isNew}
+                      label={t("vouchers")}
+                      onChange={({ target: { value } }) => {
+                        setVoucher(value)
+                      }}
+                      multiple={false}
+                      errorMessage={errors?.voucher_id}
+                      selectedKeys={[voucher]}
+                      items={filterVouchers ?? []}
+
+                      isLoading={vouchersLoading}
+                    >
+                      {(item) => <SelectItem key={item.voucher_number} >{"B010-" + (item.voucher_number).toString()}</SelectItem>}
+
+                    </Select>
+                    {/* <p className="ml-3 text-xs">comprobante: B{voucher}</p> */}
+                  </> :
+                    <Input readOnly
+                      isDisabled={true}
+                      value={voucher}
+                      variant="bordered"
+                      labelPlacement="outside"
+                      label={t("vouchers")}
+                    />
+
+                  }
+
+                </div> : ""
+            }
+
 
             <Input
               value={invoiceData?.comment}

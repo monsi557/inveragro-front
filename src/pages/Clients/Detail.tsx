@@ -3,14 +3,14 @@ import {
   //DetailsUSDClientsTable, 
   DetailsClientInventoryTable
 } from "@/components";
-import { Input as NextuiInput, Autocomplete, AutocompleteItem, Button, Card, CardBody, CardHeader, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
+import { Input as NextuiInput, Autocomplete, AutocompleteItem, Button, Card, CardBody, CardHeader, Select, SelectItem, Tab, Tabs, Checkbox } from "@nextui-org/react";
 import { addInventory, createClient, getClient, getClientInventory, updateClient } from "@/api/clients";
 import { ClientFormSchema, type ClientFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 import {
   getBillingTypeSelector,
   getClientOptionsSelector, getInventory,
-  getPaymentTypeSelector, 
+  getPaymentTypeSelector,
   getSelectorClientStatus,
 } from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -62,9 +62,6 @@ export default function ContextDetailsPage(): ReactNode {
   });
 
 
-
-  console.log(clinetInventory, clientInventoryLoading)
-
   // Form Hook
   const { register, formState, handleSubmit, control, reset, setValue } = useForm<ClientFormType>({
     resolver: zodResolver(ClientFormSchema),
@@ -83,7 +80,8 @@ export default function ContextDetailsPage(): ReactNode {
       client_type_id: "1",
       payment_type_id: "1",
       method_type_id: "1",
-      billing_type_id: "1"
+      billing_type_id: "1",
+      discount_by_box: false
 
 
     },
@@ -95,9 +93,13 @@ export default function ContextDetailsPage(): ReactNode {
   // State
   const [editMode, setEditMode] = useState(isNew);
   const [selectedValue, setSelectedValue] = useState("1");
+  const [methodpaySelector, setMethodpaySelector] = useState("1");
+  const [paymentTypeSelector, setPaymentTypeSelector] = useState("1");
+  const [billTypeSelector, setBillTypeSelector] = useState("1");
   const [clientTypeId, setClientTypeId] = useState("1")
   const [productValue, setProductValue] = useState<number | null>(null);
   const [producPrice, setProductPrice] = useState("");
+  const [discountByBox, setDiscountByBox] = useState(false);
   const [edit, setEdit] = useState(false);
 
   // Functions
@@ -109,6 +111,7 @@ export default function ContextDetailsPage(): ReactNode {
 
 
   function handleManifest(data: ClientFormType) {
+    data.discount_by_box = discountByBox
     if (isNew) {
       toast.promise(createClient(data), {
         loading: t("loading"),
@@ -187,6 +190,9 @@ export default function ContextDetailsPage(): ReactNode {
 
       setClientTypeId(data.client_type_id)
       setSelectedValue(() => selectedStatus);
+      setMethodpaySelector(data.method_type_id + "")
+      setPaymentTypeSelector(data.payment_type_id + "")
+      setBillTypeSelector(data.billing_type_id + "")
     }
   }, [data]);
 
@@ -431,10 +437,10 @@ export default function ContextDetailsPage(): ReactNode {
               //  items={clientStatus ?? []}
               isLoading={clientStatusLoading}
               // errorMessage={formState.errors.method_type_id?.message}
-              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              selectedKeys={isLoading || methodpaySelector === "" ? [] : [methodpaySelector + ""]}
               {...register("method_type_id", {
                 onChange: ({ target: { value } }) => {
-                  setSelectedValue(value);
+                  setMethodpaySelector(value);
                   return value;
                 },
               })}
@@ -467,10 +473,10 @@ export default function ContextDetailsPage(): ReactNode {
               items={billingType ?? []}
               isLoading={billingTypeLoading}
               // errorMessage={formState.errors.payment_type_id?.message}
-              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              selectedKeys={isLoading || billTypeSelector === "" ? [] : [billTypeSelector + ""]}
               {...register("billing_type_id", {
                 onChange: ({ target: { value } }) => {
-                  setSelectedValue(value);
+                  setBillTypeSelector(value);
                   return value;
                 },
               })}
@@ -490,16 +496,23 @@ export default function ContextDetailsPage(): ReactNode {
               items={paymentType ?? []}
               isLoading={paymentTypeLoading}
               // errorMessage={formState.errors.payment_type_id?.message}
-              selectedKeys={isLoading || selectedValue === "" ? [] : [selectedValue + ""]}
+              selectedKeys={isLoading || paymentTypeSelector === "" ? [] : [paymentTypeSelector + ""]}
               {...register("payment_type_id", {
                 onChange: ({ target: { value } }) => {
-                  setSelectedValue(value);
+                  setPaymentTypeSelector(value);
                   return value;
                 },
               })}
             >
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
+            <div>
+              <label>{t("Descuento por porcentage ? ")}</label>
+              <Checkbox isSelected={discountByBox} onValueChange={setDiscountByBox}>
+
+              </Checkbox>
+            </div>
+
 
 
 
@@ -576,7 +589,7 @@ export default function ContextDetailsPage(): ReactNode {
                     isLoading={inventoryLoading}
                     selectedKey={productValue}
                     onSelectionChange={(key: any) => {
-                      if(edit){
+                      if (edit) {
                         setEdit(false)
                       }
                       if (key !== null) {

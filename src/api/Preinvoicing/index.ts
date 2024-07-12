@@ -84,6 +84,19 @@ export async function createInvoice(data?: PreInvoiceFormType): TIncType<TInvoic
   return response;
 }
 
+export async function createFromPreInvoice(data?: PreInvoiceFormType): TIncType<TInvoice> {
+
+  const [response, error] = await appFetch<TInvoice>({
+    httpMethod: "POST",
+    uri: `PreInvoices/CreateInvoice`,
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+
 export async function reportSales(csr?: number, data?: any) {
   const [response, error] = await appFetch<any>({
     httpMethod: "POST",

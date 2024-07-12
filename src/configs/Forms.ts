@@ -84,7 +84,8 @@ export const ClientFormSchema = Z.object({
   client_type_id: Z.string(),
   payment_type_id: Z.any(),
   method_type_id: Z.any(),
-  billing_type_id: Z.any()
+  billing_type_id: Z.any(),
+  discount_by_box: Z.boolean(),
   
  
 });
@@ -171,7 +172,8 @@ export const InventoryFormSchema = Z.object({
   status_id: Z.string(),
   description: Z.any(),
   quantity_alert: Z.string(),
-  currency_type_id:Z.string()
+  currency_type_id:Z.string(),
+  quantity_box: Z.string(),
 });
 
 export type InventoryFormType = Z.infer<typeof InventoryFormSchema>;
@@ -238,6 +240,7 @@ export const InvoiceFormSchema = Z.object({
 export type InvoiceFormType = Z.infer<typeof InvoiceFormSchema>;
 
 export const PreInvoiceFormSchema = Z.object({
+  id: Z.any(),
   comment: Z.any(),
   notes:Z.string(),
   client_Id: Z.number(),

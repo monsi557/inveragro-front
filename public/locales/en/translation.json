@@ -179,7 +179,7 @@
      "List": "List",
      "total": "Total",
      "sub_total": "Sub Total",
-     "total_discount": "Discount (%)",
+     "total_discount": "Discount",
      "taxes": "Taxes (0.18) %",
      "total_to_pay": "Total to Pay",
      "print_invoc": "Print Invoice",

@@ -1,8 +1,8 @@
-import { BillingTable, ClientCard, IsEditButton } from "@/components";
+import { BillingTable, ClientCardPrebill, IsEditButton } from "@/components";
 import { commonPrice, defaultInvoiceData, offsetHorario, setCommonPrice, useActualContextID, useLang, } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure, Checkbox } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
-import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice } from "@/api/Preinvoicing";
+import { createFromPreInvoice, createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice } from "@/api/Preinvoicing";
 import { useQuery } from "@tanstack/react-query";
 import { PreInvoiceFormSchema, PreInvoiceFormType, useAppStore } from "@/configs";
 
@@ -152,7 +152,7 @@ export default function ContextDetailsPage(): ReactNode {
       created_by_id: Number(invoiceData?.ClientId),
       total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
       // @ts-ignore
-      total_discount: discountWithPorcent  ? discount + "%" : commonPrice(discount),
+      total_discount: discountWithPorcent ? discount + "%" : commonPrice(discount),
       billing_type_id: Number(invoiceData?.clientData?.billing_type_id),
       payment_type_id: Number(invoiceData?.clientData?.payment_type_id),
       method_type_id: Number(invoiceData?.clientData?.method_type_id),
@@ -164,7 +164,7 @@ export default function ContextDetailsPage(): ReactNode {
       credit: invoiceData?.credit,
       invoice_date: date,
       project_id: Number.isNaN(Number(projectSelector)) ? null : Number(projectSelector),
-  
+
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
       iTbis: invoiceData.iTbis ? setCommonPrice(invoiceData.iTbis) : 0,
       iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
@@ -210,7 +210,6 @@ export default function ContextDetailsPage(): ReactNode {
 
     // if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
 
-
     let updatedata: PreInvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -219,9 +218,9 @@ export default function ContextDetailsPage(): ReactNode {
       created_by_id: Number(invoiceData?.ClientId),
       total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
       total_discount: discount,
-      billing_type_id: 1,
-      payment_type_id: 1,
-      method_type_id:1,
+      billing_type_id: Number(invoiceData?.clientData?.billing_type_id),
+      payment_type_id: Number(invoiceData?.clientData?.payment_type_id),
+      method_type_id: Number(invoiceData?.clientData?.method_type_id),
       currency_type_id: 1,
       detail_type_id: 0,
       rnc: "",
@@ -237,7 +236,7 @@ export default function ContextDetailsPage(): ReactNode {
       isItbisConstruction: isItbisConstruction,
       comment: invoiceData?.comment,
       discountByPorcent: discountWithPorcent
-      
+
     }
 
     try {
@@ -259,7 +258,7 @@ export default function ContextDetailsPage(): ReactNode {
         });
       }
       else {
-        toast.promise( updateInvoice(updatedata, data.id), {
+        toast.promise(updateInvoice(updatedata, data.id), {
           loading: t("loading"),
           error: () => {
             setIsLoading(() => false);
@@ -280,6 +279,71 @@ export default function ContextDetailsPage(): ReactNode {
     }
 
   }
+
+  async function legalSaveInvoice() {
+    if (!invoiceData?.ClientId) return toast.error(t("select_client"))
+    if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
+
+
+    // if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
+
+    let updatedata: PreInvoiceFormType = {
+      id: data.id,
+      notes: "",
+      client_Id: Number(invoiceData.ClientId),
+      suppliers_Id: 1,
+      currency_rate: 0,
+      created_by_id: Number(invoiceData?.ClientId),
+      total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
+      total_discount: discount,
+      billing_type_id:invoiceData?.clientData?.billing_type_id ? Number(invoiceData?.clientData?.billing_type_id) : Number(invoiceData?.billing_type_id),
+      payment_type_id: invoiceData?.clientData?.payment_type_id ? Number(invoiceData?.clientData?.payment_type_id) : Number(invoiceData?.payment_type_id),
+      method_type_id: invoiceData?.clientData?.method_type_id ? Number(invoiceData?.clientData?.method_type_id) : Number(invoiceData?.method_type_id),
+      currency_type_id: 1,
+      detail_type_id: 0,
+      rnc: "",
+      invoice_items: content,
+      indirect_costs: indirectCosts,
+      credit: invoiceData?.credit,
+      invoice_date: new Date(),
+      project_id: 1,
+      subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
+      iTbis: invoiceData.iTbis ? setCommonPrice(invoiceData.iTbis) : 0,
+      iTbisConstruction: invoiceData.iTbisConstruction ? setCommonPrice(invoiceData.iTbisConstruction) : 0,
+      isItbis: isItbis,
+      isItbisConstruction: isItbisConstruction,
+      comment: invoiceData?.comment,
+      discountByPorcent: discountWithPorcent
+
+    }
+
+    try {
+      PreInvoiceFormSchema.parse(updatedata);
+
+
+
+      toast.promise(createFromPreInvoice(updatedata), {
+        loading: t("loading"),
+        error: () => {
+          setIsLoading(() => false);
+          return t("err_cre_serv");
+        },
+        success: () => {
+          nav("/Invoicing/List", { unstable_viewTransition: true });
+          return t("dn_upt_serv");
+        },
+      });
+
+    } catch (error) {
+      // Los datos no son válidos, actualiza los errores
+      if (error instanceof z.ZodError) {
+        console.log(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}))
+        setErrors(error.errors.reduce((acc, curr) => ({ ...acc, [curr.path[0]]: curr.message }), {}));
+      }
+    }
+
+  }
+
 
   function macroClick() {
 
@@ -318,6 +382,7 @@ export default function ContextDetailsPage(): ReactNode {
         clone[manipulatedIdx]["itemId"] = value.id;
         clone[manipulatedIdx]["singlePrice"] = value.price;
         //    clone[manipulatedIdx]["description"] = value.description;
+        clone[manipulatedIdx]["quantity_box"] = parseInt(value.quantity_box);
         clone[manipulatedIdx]["total"] = Number(clone[manipulatedIdx]["quantity"]) * Number(clone[manipulatedIdx]["singlePrice"]);
         break;
       case "quantity":
@@ -376,6 +441,7 @@ export default function ContextDetailsPage(): ReactNode {
             name: e.Product_or_Service?.name ? e.Product_or_Service.name : e.name,
             description: e.Product_or_Service?.description ? e.Product_or_Service.description : e.description,
             quantity: e.quantity,
+            quantity_box: e.Product_or_Service?.quantity_box ? e.Product_or_Service.quantity_box : e.quantity_box,
             singlePrice: e.price,
             itemId: e.Product_or_Service?.id ? e.Product_or_Service.id : null,
             total: e.total
@@ -434,18 +500,18 @@ export default function ContextDetailsPage(): ReactNode {
         0.0
       );
       let discountable = 0
-      if (discountWithPorcent) {
+      if (!invoiceData.clientData?.discount_by_box) {
+
         discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       } else {
-        if (content?.length > 0) {
-          const discountByBox = content.length * 5
-          setDiscount(discountByBox)
-          discountable =  parseFloat(discount - discountByBox + "");
-        } else {
-          discountable = parseFloat(discount + "");
-        }
+        //aqui va el descuento por caja
+        content.forEach((item) => {
+          let boxes = 0
+          boxes = item?.quantity_box && item.quantity >= item.quantity_box ? item.quantity / item.quantity_box : 0
+          discountable += parseInt(String(boxes)) * 5
+        });
+        setDiscount(parseFloat(String(discountable)))
       }
-
       const preSum = parseFloat(subTotal - discountable + "");
       let ITBIS = isFormal ? parseFloat((preSum * 0.18).toFixed(2)) : 0;
 
@@ -475,10 +541,11 @@ export default function ContextDetailsPage(): ReactNode {
           {/* {editMode ? <Button color="danger" variant="bordered"  >
             {t("delete")}
           </Button> : ""} */}
-          {/* <Button color="primary" variant="bordered"  onClick={() => onGenerateTicket('print')}>
-            generar ticket
 
-          </Button> */}
+          {!isNew ? <Button color="success" variant="bordered" onClick={legalSaveInvoice}>
+            Generar factura
+
+          </Button> : ""}
           {/* <Button color="primary" onClick={() => onGenerateTicket('b64')}>
             IMPRIMIR TICKET
           </Button> */}
@@ -497,7 +564,7 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
 
       <section className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-1">
-        <ClientCard t={t}
+        <ClientCardPrebill t={t}
           dataCollectorFn={clientDataCollector}
           data={invoiceData.clientData}
           invoiceData={invoiceData ? invoiceData : undefined}
@@ -568,12 +635,12 @@ export default function ContextDetailsPage(): ReactNode {
               <Input readOnly value={invoiceData.subTotal} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
 
-            <div className="flex" dir="ltr">
+            {/* <div className="flex" dir="ltr">
               <label>{t("Descuento por porcentage ?")}</label>
               <Checkbox isSelected={discountWithPorcent} onValueChange={setDiscountWithPorcent}>
 
               </Checkbox>
-            </div>
+            </div> */}
             <div className="grid grid-cols-2" dir="ltr">
               <label className="col-span-1">{t("total_discount")}</label>
               <Input
@@ -581,7 +648,7 @@ export default function ContextDetailsPage(): ReactNode {
                 max={100}
                 type="number"
                 defaultValue={""}
-                disabled={!discountWithPorcent}
+                disabled={invoiceData.clientData?.discount_by_box}
                 variant="bordered"
                 value={discount + ""}
                 labelPlacement="outside"

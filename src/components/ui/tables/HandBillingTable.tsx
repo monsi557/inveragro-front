@@ -78,8 +78,9 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
               onChange={(e) => {
                 if (e !== null) {
 
-
+                    
                   const res: any = items.filter((art: any) => art.id === Number(e.target.value))
+                  console.log(res)
                   // setItems(newItems)
                   updateItemQty(res[0], id, "item");
 

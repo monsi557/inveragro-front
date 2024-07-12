@@ -28,6 +28,7 @@ export type TInventory = {
   quantity_alert?: number;
   month?: any;
   currency_type_id?: string;
+  quantity_box?: number;
 };
 
 export type TProjects = {
@@ -63,6 +64,7 @@ export type TClients = {
   contact_phone?: string;
   Document_Type?: TGIdNamePair;
   comment?: string;
+  discount_by_box?: boolean;
 };
 
 export type TSuppliers = {
@@ -251,6 +253,7 @@ export type TPricingsTableItem = {
   description: string;
   singlePrice: number;
   itemId: number | null;
+  quantity_box?: number;
 };
 
 export type TEquipmentType = {

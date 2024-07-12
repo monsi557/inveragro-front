@@ -184,7 +184,7 @@
      "List": "Lista",
      "total": "Total",
      "sub_total": "Sub Total",
-     "total_discount": "Descuento (%)",
+     "total_discount": "Descuento",
      "taxes": "Impuestos (0.18) %",
      "total_to_pay": "Total a pagar",
      "print_invoc": "Imprimir Factura",
@@ -391,5 +391,6 @@
      "sell_price": "Precio de venta",
      "select_product": "Seleccione un producto",
      "complete_the_form": "Complete el formulario",
-     "error_adding_product": "Error al agregar el producto"
+     "error_adding_product": "Error al agregar el producto",
+     "quantity_box":"Artículos por caja"
 }
