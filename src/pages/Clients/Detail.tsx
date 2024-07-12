@@ -193,6 +193,7 @@ export default function ContextDetailsPage(): ReactNode {
       setMethodpaySelector(data.method_type_id + "")
       setPaymentTypeSelector(data.payment_type_id + "")
       setBillTypeSelector(data.billing_type_id + "")
+      setDiscountByBox(data.discount_by_box || false)
     }
   }, [data]);
 

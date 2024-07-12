@@ -243,7 +243,7 @@
      "service_USD_invoices": "Facturas en Dolares del servicio",
      "inventory_USD_invoices": "Facturas en Dolares del producto",
      "inventory_DOP_invoices": "Facturas en Pesos del producto",
-     "pclc": "El costo no puede ser menor al precio",
+     "pclc": "El costo no puede ser mayor al precio",
      "err_cre_serv": "Error al crear el servicio",
      "dn_cre_serv": "Servicio creado de manera correcta",
      "err_upt_serv": "Error actualizando el servicio",
