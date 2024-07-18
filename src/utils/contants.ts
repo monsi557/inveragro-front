@@ -63,6 +63,11 @@ export const TOTAL_MENU_OPTIONS: Array<IMenuOption> = [
     route: "/Clients/List",
   },
   {
+    icon: "company",
+    title: "Company",
+    route: "/Companys/List",
+  },
+  {
     icon: "suppliers",
     title: "Suppliers",
     route: "/Suppliers/List",

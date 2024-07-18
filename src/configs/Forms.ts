@@ -75,7 +75,7 @@ export const ClientFormSchema = Z.object({
   email: Z.any(),
   address: Z.string().min(1),
   status_type_id: Z.string(),
-  document: Z.string().min(1),
+  document:Z.any(),
   document_type_id: Z.string(),
   phone_number: Z.any(),
   contact_name: Z.any(),
@@ -85,12 +85,25 @@ export const ClientFormSchema = Z.object({
   payment_type_id: Z.any(),
   method_type_id: Z.any(),
   billing_type_id: Z.any(),
+  companyId: Z.any(),
   discount_by_box: Z.boolean(),
   
  
 });
 
 export type ClientFormType = Z.infer<typeof ClientFormSchema>;
+
+export const CompanyFormSchema = Z.object({
+  id: Z.any(),
+  name: Z.string().min(1),
+  email: Z.any(),
+  rnc: Z.string().min(1),
+  phone_number: Z.any(),
+  contact_name: Z.any(),
+  contact_email: Z.any(),
+ 
+});
+export type CompanyFormType = Z.infer<typeof CompanyFormSchema>;
 
 export const SupplierFormSchema = Z.object({
   id: Z.any(),

@@ -67,6 +67,22 @@ export type TClients = {
   discount_by_box?: boolean;
 };
 
+
+export type TCompany = {
+  id?: number;
+  name?: string;
+  email?: string;
+  status?: string;
+  address?: string;
+  rnc?: string;
+  contact_name?: string;
+  phone_number?: string;
+  contact_email?: string;
+  contact_phone?: string;
+  Document_Type?: TGIdNamePair;
+
+
+};
 export type TSuppliers = {
   id?: number;
   name?: string;

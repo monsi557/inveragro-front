@@ -392,5 +392,21 @@
      "select_product": "Seleccione un producto",
      "complete_the_form": "Complete el formulario",
      "error_adding_product": "Error al agregar el producto",
-     "quantity_box":"Artículos por caja"
+     "quantity_box":"Artículos por caja",
+     "companys": "Empresas",
+     "company": "Empresa",
+     "company_name": "Nombre de la empresa",
+     "company_rnc": "RNC de la empresa",
+     "company_address": "Dirección de la empresa",
+     "company_phone": "Teléfono de la empresa",
+     "company_email": "Correo de la empresa",
+     "company_contact": "Contacto de la empresa",
+     "company_contact_phone": "Teléfono del contacto",
+     "company_contact_email": "Correo del contacto",
+     "company_contact_position": "Posición del contacto",
+     "company_contact_department": "Departamento del contacto",
+     "company_contact_area": "Área del contacto",
+     "company_contact_document": "Documento del contacto",
+     "create_company": "Crear empresa",
+     "company_data": "Datos de la empresa"
 }

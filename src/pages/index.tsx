@@ -31,6 +31,10 @@ const ClientsRootElement = loadable(() => import("./Clients/index.tsx"));
 const ClientsListPage = loadable(() => import("./Clients/List.tsx"));
 const ClientsDetailsPage = loadable(() => import("./Clients/Detail.tsx"));
 
+const CompanysRootElement = loadable(() => import("./Company/index.tsx"));
+const CompanysListPage = loadable(() => import("./Company/List.tsx"));
+const CompanysDetailsPage = loadable(() => import("./Company/Detail.tsx"));
+
 const SuppliersRootElement = loadable(() => import("./Suppliers/index.tsx"));
 const SuppliersListPage = loadable(() => import("./Suppliers/List.tsx"));
 const SuppliersDetailsPage = loadable(() => import("./Suppliers/Details.tsx"));
@@ -202,6 +206,25 @@ export const TOTAL_APP_ROUTES: Array<RouteObject> = [
       },
     ],
   },
+
+    // Companys
+    {
+      path: "/Companys",
+      caseSensitive: true,
+      errorElement: <Error500 />,
+      element: <CompanysRootElement />,
+      children: [
+        {
+          path: ":id",
+          element: <CompanysDetailsPage />,
+        },
+        {
+          path: "List",
+          caseSensitive: true,
+          element: <CompanysListPage />,
+        },
+      ],
+    },
 
   // Suppliers
   {

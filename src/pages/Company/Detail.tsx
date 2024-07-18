@@ -1,0 +1,301 @@
+import {
+  IsEditButton, Input,
+  //DetailsUSDClientsTable, 
+
+} from "@/components";
+import {   Button, Card, CardBody,} from "@nextui-org/react";
+
+import {  CompanyFormSchema, CompanyFormType} from "@/configs";
+import { type ReactNode, useState, useRef, useEffect } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useActualContextID, useLang } from "@/utils";
+import { useQuery } from "@tanstack/react-query";
+import { Trash } from "@phosphor-icons/react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { createCompany, getCompany, updateCompany } from "@/api/companys";
+
+export default function ContextDetailsPage(): ReactNode {
+  // Hooks
+  const { t } = useLang();
+  const { id, isNew, nav } = useActualContextID();
+
+  // Queryed Hooks
+
+
+  // const { data: inventory, isLoading: inventoryLoading } = useQuery({
+  //   queryKey: [`Client-Inventory`],
+  //   queryFn: () => getInventory(),
+  // })
+
+  // const { data: clinetInventory, isLoading: clientInventoryLoading, isFetching } = useQuery({
+  //   queryKey: [`Client-Inventory-${id}`],
+  //   queryFn: () => getClientInventory(id),
+  // })
+
+
+  const { data, isLoading } = useQuery({
+    queryKey: [`Company-Profile-${id}`],
+    queryFn: () => getCompany(id),
+  });
+
+
+  // Form Hook
+  const {formState, handleSubmit, control, reset, setValue } = useForm<CompanyFormType>({
+   resolver: zodResolver(CompanyFormSchema),
+    defaultValues: {
+      id: 0,
+      name: "",
+      email: "",
+      rnc: "",
+      phone_number: "",
+      contact_name: "",
+      contact_email: "",
+  
+   
+
+    },
+  });
+
+  // Form Ref
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // State
+  const [editMode, setEditMode] = useState(isNew);
+
+
+  // Functions
+
+
+  function handleManifest(data: CompanyFormType) {
+    if (isNew) {
+      toast.promise(createCompany(data), {
+        loading: t("loading"),
+        success: (response) => {
+          nav("/Clients/List", { unstable_viewTransition: true });
+          return response ? response.message : "Ok";
+        },
+        error: (e) => {
+          console.log(e.message)
+          return t("dn_crtd_emp");
+        },
+      });
+    } else {
+      toast.promise(updateCompany({ ...data }), {
+        loading: t("loading"),
+        error: t("dn_up_cli"),
+        success: (response) => {
+          nav("/Companys/List", { unstable_viewTransition: true });
+          return response ? response.message : "Ok";
+        },
+      });
+    }
+  }
+
+  function legalSave() {
+    const curr = formRef.current;
+    if (curr) curr.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
+
+  function macroClick() {
+    if (!editMode) {
+      setEditMode((old) => !old);
+      return;
+    }
+  }
+
+  function formClean() {
+    reset();
+ //   setSelectedValue("");
+  }
+
+
+
+  useEffect(() => {
+    if (data && !isLoading) {
+
+      setValue("id", id);
+      setValue("name", data.name ?? "");
+      setValue("email", data.email ?? "");
+      setValue("rnc", data.rnc ?? "");
+      setValue("phone_number", data.phone_number ?? "");
+      setValue("contact_name", data.contact_name ?? "");
+      setValue("contact_email", data.contact_email ?? "");
+
+
+    }
+  }, [data]);
+
+  return (
+    <section className="text-foreground">
+      <section className="flex justify-between gap-4 mb-4">
+        <div className="flex gap-2 mt-2 font-bold">
+          <p>{t("status")} : </p>
+          <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
+        </div>
+        <IsEditButton t={t} is={editMode} pressAction={editMode ? legalSave : macroClick} />
+      </section>
+
+      <Card isBlurred className="">
+        <CardBody>
+          <div className="flex justify-between w-full gap-4">
+            <p className="mb-2 text-xl">{t("company_data")}</p>
+            {isNew && (
+              <Button onPress={formClean} isLoading={isLoading} color="danger" variant="ghost">
+                {!isLoading && (
+                  <>
+                    {t("reset_form")}
+                    <Trash size={20} />
+                  </>
+                )}
+              </Button>
+            )}
+          </div>
+          <form
+            ref={formRef}
+            onSubmit={handleSubmit(handleManifest)}
+            className="grid grid-cols-1 gap-4 pt-2 pb-2 md:grid-cols-4"
+          >
+            <Input
+              size="lg"
+              type="text"
+              radius="md"
+              name="name"
+              control={control}
+              variant="bordered"
+              disabled={!editMode}
+              isRequired={editMode}
+              isReadOnly={!editMode}
+              label={t("company_name")}
+              labelPlacement="outside"
+              aria-label="firstname_user_form"
+              defaultValue={editMode ? "" : " "}
+              errorMessage={formState.errors.name?.message}
+            />
+
+            <Input
+              size="lg"
+              radius="md"
+              type="email"
+              name="email"
+              control={control}
+              variant="bordered"
+              disabled={!editMode}
+              isRequired={editMode}
+              isReadOnly={!editMode}
+              labelPlacement="outside"
+              label={t("company_email")}
+              aria-label="firstname_user_form"
+              defaultValue={editMode ? "" : " "}
+            //   errorMessage={formState.errors.email?.message}
+            />
+
+            <Input
+              size="lg"
+              type="text"
+              radius="md"
+              name="rnc"
+              control={control}
+              variant="bordered"
+              disabled={!editMode}
+              isRequired={editMode}
+              isReadOnly={!editMode}
+              label={t("company_rnc")}
+              labelPlacement="outside"
+              aria-label="document_user_form"
+              defaultValue={editMode ? "" : " "}
+              errorMessage={formState.errors.rnc?.message}
+              endContent={
+                <>
+                  <label className="sr-only" htmlFor="doc_id_type">
+                    Document Id Type
+                  </label>
+                  <select
+                    id="doc_id_type"
+                    disabled={true}
+                    required={false}
+                    aria-readonly={editMode}
+                    className="border-0 rounded-md outline-none bg-background text-small"
+                  >
+                    <option key={3} value={3}>
+                      RNC
+                    </option>
+                  </select>
+                </>
+              }
+            />
+
+            <Input
+              size="lg"
+              type="tel"
+              radius="md"
+              maxLength={20}
+              control={control}
+              variant="bordered"
+              name="phone_number"
+              disabled={!editMode}
+              //  isRequired={editMode}
+              isReadOnly={!editMode}
+              labelPlacement="outside"
+              label={t("phone_number")}
+              aria-label="firstname_user_form"
+              defaultValue={editMode ? "" : " "}
+            // pattern="[0-1]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}"
+            //  errorMessage={formState.errors.phone_number?.message}
+            />
+
+            <Input
+              size="lg"
+              type="text"
+              radius="md"
+              control={control}
+              variant="bordered"
+              name="contact_name"
+              disabled={!editMode}
+              //  isRequired={editMode}
+              isReadOnly={!editMode}
+              labelPlacement="outside"
+              label={t("contact_name")}
+              aria-label="firstname_user_form"
+              defaultValue={editMode ? "" : " "}
+            // errorMessage={formState.errors.contact_name?.message}
+            />
+
+            <Input
+              size="lg"
+              radius="md"
+              type="email"
+              control={control}
+              variant="bordered"
+              name="contact_email"
+              disabled={!editMode}
+              //   isRequired={editMode}
+              isReadOnly={!editMode}
+              labelPlacement="outside"
+              label={t("contact_email")}
+              aria-label="firstname_user_form"
+              defaultValue={editMode ? "" : " "}
+            //   errorMessage={formState.errors.contact_email?.message}
+            />
+
+          
+
+     
+
+     
+          
+
+
+
+
+
+          
+
+   
+          </form>
+        </CardBody>
+      </Card>
+  
+    </section>
+  );
+}

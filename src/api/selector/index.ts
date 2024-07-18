@@ -56,6 +56,15 @@ export async function getSelectorClientStatus(): TIncType<Array<TGIdNamePair>> {
   return response;
 }
 
+export async function getSelectorCompanyList(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/CompanyList",
+  });
+  if (err) throw new Error(err.message);
+  return response;
+}
+
 export async function getSelectorClientType(): TIncType<Array<TGIdNamePair>> {
   const [response, err] = await appFetch<Array<TGIdNamePair>>({
     httpMethod: "GET",

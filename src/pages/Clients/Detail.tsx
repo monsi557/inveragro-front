@@ -12,6 +12,7 @@ import {
   getClientOptionsSelector, getInventory,
   getPaymentTypeSelector,
   getSelectorClientStatus,
+  getSelectorCompanyList,
 } from "@/api/selector";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
@@ -29,6 +30,11 @@ export default function ContextDetailsPage(): ReactNode {
   const { data: clientStatus, isLoading: clientStatusLoading } = useQuery({
     queryKey: ["select-client-status"],
     queryFn: getSelectorClientStatus,
+  });
+
+  const { data: companyList, isLoading: companyListLoading } = useQuery({
+    queryKey: ["select-company-list"],
+    queryFn: getSelectorCompanyList,
   });
 
   const { data: clientOptions, isLoading: clientOptionsLoading } = useQuery({
@@ -81,6 +87,7 @@ export default function ContextDetailsPage(): ReactNode {
       payment_type_id: "1",
       method_type_id: "1",
       billing_type_id: "1",
+      companyId:"1",
       discount_by_box: false
 
 
@@ -95,6 +102,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [selectedValue, setSelectedValue] = useState("1");
   const [methodpaySelector, setMethodpaySelector] = useState("1");
   const [paymentTypeSelector, setPaymentTypeSelector] = useState("1");
+  const [companySelector, setCompanySelector] = useState("1");
   const [billTypeSelector, setBillTypeSelector] = useState("1");
   const [clientTypeId, setClientTypeId] = useState("1")
   const [productValue, setProductValue] = useState<number | null>(null);
@@ -111,6 +119,7 @@ export default function ContextDetailsPage(): ReactNode {
 
 
   function handleManifest(data: ClientFormType) {
+
     data.discount_by_box = discountByBox
     if (isNew) {
       toast.promise(createClient(data), {
@@ -261,7 +270,7 @@ export default function ContextDetailsPage(): ReactNode {
             //   errorMessage={formState.errors.email?.message}
             />
 
-            <Input
+            {/* <Input
               size="lg"
               type="text"
               radius="md"
@@ -301,7 +310,30 @@ export default function ContextDetailsPage(): ReactNode {
                   </select>
                 </>
               }
-            />
+            /> */}
+                <Select
+              size="lg"
+              radius="md"
+              variant="bordered"
+              label={t("company")}
+              disabled={!editMode}
+              //  isRequired={editMode}
+              //   isDisabled={!editMode}
+              disallowEmptySelection
+              labelPlacement="outside"
+              items={ companyList?? []}
+              isLoading={companyListLoading}
+              // errorMessage={formState.errors.payment_type_id?.message}
+              selectedKeys={isLoading || companySelector === "" ? [] : [companySelector + ""]}
+              {...register("companyId", {
+                onChange: ({ target: { value } }) => {
+                  setCompanySelector(value);
+                  return value;
+                },
+              })}
+            >
+              {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+            </Select>
 
             <Input
               size="lg"
