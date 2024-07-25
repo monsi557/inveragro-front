@@ -92,16 +92,18 @@ export default function ClientSideCard({ t,
     setClientType(() => (incData && incData.client_type_id ? incData.client_type_id : ""))
     setDocument_type_id(() => (incData && incData.Document_Type ? incData.Document_Type.id + "" : ""));
     if (incData?.client_type_id && isNew) {
-      setFilterVouchers(vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : [])
-      setVoucher(new Set([]))
+     const filterVoucher = vouchers ? vouchers.filter((vh) => vh.voucher_type_id === incData?.client_type_id) : []
+      setFilterVouchers(filterVoucher)
+      setVoucher(filterVoucher[0].voucher_number)
+    //  setVouchers(vouchers ?? [])
     }
 
-    console.log(incData)
+
     onOpenChange();
     setInvoiceData((old: any) => ({ ...old, clientData: incData }));
     dataCollectorFn && dataCollectorFn(incData);
   }
-
+console.log(voucher)
   useEffect(() => {
     if (data) {
       setName(() => data.name ?? "");
@@ -225,7 +227,14 @@ export default function ClientSideCard({ t,
                 // console.log(new Date(e.target.value).toDateString())
                 // setInvoiceData({ ...invoiceData, invoice_date: e.target.value })
               }} /> */}
-               {
+               <Input readOnly
+                      isDisabled={true}
+                      value={voucher ? "B010-" + (voucher).toString() : "" }
+                      variant="bordered"
+                      labelPlacement="outside"
+                      label={t("vouchers")}
+                    />
+               {/* {
               name !== "" ?
                 <div>
                   {isNew ? <>
@@ -247,7 +256,7 @@ export default function ClientSideCard({ t,
                       {(item) => <SelectItem key={item.voucher_number} >{"B010-" + (item.voucher_number).toString()}</SelectItem>}
 
                     </Select>
-                    {/* <p className="ml-3 text-xs">comprobante: B{voucher}</p> */}
+                   
                   </> :
                     <Input readOnly
                       isDisabled={true}
@@ -260,7 +269,7 @@ export default function ClientSideCard({ t,
                   }
 
                 </div> : ""
-            }
+            } */}
 
 
             <Input
