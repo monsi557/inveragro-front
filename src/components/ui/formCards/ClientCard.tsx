@@ -13,8 +13,7 @@ import {
   ModalContent,
   useDisclosure,
   CardHeader,
-  Select,
-  SelectItem,
+
   // Table,
   // TableHeader,
   // TableBody,
@@ -46,7 +45,7 @@ export default function ClientSideCard({ t,
   // projectSelector,
   // setProjectSelector,
   vouchers,
-  vouchersLoading,
+
   voucher,
   setVoucher,
   isNew,
@@ -67,7 +66,7 @@ export default function ClientSideCard({ t,
   const [filterVouchers, setFilterVouchers] = useState(vouchers)
 
 
-  console.log(clientType)
+  console.log(clientType, filterVouchers)
   // const actualizarCostosIndirectos = (propiedad: any, cantidad: any, precio: any) => {
   //  console.log(propiedad, cantidad, precio)
   //   // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
