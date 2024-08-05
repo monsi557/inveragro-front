@@ -74,7 +74,7 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
               variant="bordered"
             
           ///  defaultSelectedKeys={item.itemId ? String(item.itemId) : ""}
-               selectedKeys={item.itemId ? String(item.itemId) : ""}
+               selectedKeys={item.itemId ? [String(item.itemId)] : ""}
               onChange={(e) => {
                 if (e !== null) {
 
