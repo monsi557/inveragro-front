@@ -381,7 +381,6 @@ console.log(invoiceData.total)
   // Effect
   useEffect(() => {
     if (data && !isFetching) {
-
       setDiscount(data?.total_discount ? data?.total_discount : 0)
       if (data.Details) {
 
@@ -418,6 +417,7 @@ console.log(invoiceData.total)
           credit: data.credit,
           invoice_date: data?.invoice_date.slice(0, 10),
           comment: data?.comment,
+          total_discount: data.total_discount
         })
         setDiscountWithPorcent(data?.discountByPorcent ? data?.discountByPorcent : true)
         setProjectSelector(data.project_id)
@@ -479,6 +479,7 @@ console.log(invoiceData.total)
       console.log(commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + indirectCosts.sureties.total + indirectCosts.employment_benefits.total + preSum + ITBIS + ITBISCONSTRICTION + "")))
       setInvoiceData((old) => ({
         ...old,
+        total_discount: discountable,
         indirectCosts: indirectCosts,
         iTbisConstruction: commonPrice(parseFloat(ITBISCONSTRICTION + "")),
         iTbis: commonPrice(parseFloat(ITBIS + "")),
@@ -611,7 +612,7 @@ console.log(invoiceData.total)
                 defaultValue={""}
                 disabled={true}
                 variant="bordered"
-                value={commonPrice(String(discount))}
+                value={commonPrice(String(invoiceData.total_discount))}
                 labelPlacement="outside"
               //     onChange={({ target: { value } }) => setDiscount(value === "" ? 0 : parseFloat(value))}
               />
