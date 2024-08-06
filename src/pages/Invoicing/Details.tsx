@@ -133,7 +133,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   // SUC => Single Use Consts
   // const isFormal = invoiceData.billing_type_id === "1";
-
+console.log(invoiceData.total)
   // Functions
   const onGenerateTicket = async (output: any) => {
     setBase64('');
@@ -455,7 +455,8 @@ export default function ContextDetailsPage(): ReactNode {
       console.log(invoiceData.clientData?.discount_by_box)
       console.log(content)
       if (!invoiceData.clientData?.discount_by_box) {
-        discountable = subTotal * (invoiceData.clientData?.discount !== 0 && invoiceData.clientData?.discount !== undefined ? invoiceData.clientData?.discount : 100) / 100
+        discountable = subTotal / 100 * (invoiceData.clientData?.discount !== undefined && invoiceData.clientData?.discount  !== 0 ?  invoiceData.clientData?.discount : 0)
+        setDiscount(discountable)
         // discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       } else {
         //aqui va el descuento por caja
@@ -475,7 +476,7 @@ export default function ContextDetailsPage(): ReactNode {
       let ITBISFORSERVICE = parseFloat((preSum * 0.18).toFixed(2));
       let ITBISCONSTRICTION = ITBISFORSERVICE * 0.1
       if (!isItbisConstruction) ITBISCONSTRICTION = 0
-
+      console.log(commonPrice(parseFloat(indirectCosts.technical_direction.total + indirectCosts.administrative_expenses.total + indirectCosts.transport.total + indirectCosts.social_security.total + indirectCosts.reimbursable_insurance.total + indirectCosts.tax.total + indirectCosts.sureties.total + indirectCosts.employment_benefits.total + preSum + ITBIS + ITBISCONSTRICTION + "")))
       setInvoiceData((old) => ({
         ...old,
         indirectCosts: indirectCosts,
@@ -607,11 +608,10 @@ export default function ContextDetailsPage(): ReactNode {
               <Input
                 dir="rtl"
                 max={100}
-                type="number"
                 defaultValue={""}
                 disabled={true}
                 variant="bordered"
-                value={discount + ""}
+                value={commonPrice(String(discount))}
                 labelPlacement="outside"
               //     onChange={({ target: { value } }) => setDiscount(value === "" ? 0 : parseFloat(value))}
               />
@@ -636,7 +636,7 @@ export default function ContextDetailsPage(): ReactNode {
 
             <div className="grid grid-cols-2" dir="ltr">
               <label>{t("total_to_pay")}</label>
-              <Input readOnly value={invoiceData.total} dir="rtl" labelPlacement="outside" variant="bordered" />
+              <Input readOnly value={invoiceData.total + ""} dir="rtl" labelPlacement="outside" variant="bordered" />
             </div>
           </CardBody>
         </Card>
