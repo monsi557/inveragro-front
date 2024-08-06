@@ -65,6 +65,7 @@ export type TClients = {
   Document_Type?: TGIdNamePair;
   comment?: string;
   discount_by_box?: boolean;
+  discount?: number;
 };
 
 

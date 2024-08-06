@@ -87,6 +87,7 @@ export const ClientFormSchema = Z.object({
   billing_type_id: Z.any(),
   companyId: Z.any(),
   discount_by_box: Z.boolean(),
+  discount: Z.any(),
   
  
 });

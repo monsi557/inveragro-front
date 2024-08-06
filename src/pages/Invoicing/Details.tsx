@@ -82,6 +82,7 @@ export default function ContextDetailsPage(): ReactNode {
 
     // Billing_data: content
   });
+  console.log(invoiceData.clientData)
   const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
@@ -211,7 +212,6 @@ export default function ContextDetailsPage(): ReactNode {
   // Form Hook
 
   async function legalSave() {
-    console.log(invoiceData)
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
     if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
     if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
@@ -229,7 +229,7 @@ export default function ContextDetailsPage(): ReactNode {
       created_by_id: Number(invoiceData?.ClientId),
       total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
       total_discount: discount,
-      billing_type_id:invoiceData?.clientData?.billing_type_id ? Number(invoiceData?.clientData?.billing_type_id) : Number(invoiceData?.billing_type_id),
+      billing_type_id: invoiceData?.clientData?.billing_type_id ? Number(invoiceData?.clientData?.billing_type_id) : Number(invoiceData?.billing_type_id),
       payment_type_id: invoiceData?.clientData?.payment_type_id ? Number(invoiceData?.clientData?.payment_type_id) : Number(invoiceData?.payment_type_id),
       method_type_id: invoiceData?.clientData?.method_type_id ? Number(invoiceData?.clientData?.method_type_id) : Number(invoiceData?.method_type_id),
       currency_type_id: 1,
@@ -384,14 +384,14 @@ export default function ContextDetailsPage(): ReactNode {
 
       setDiscount(data?.total_discount ? data?.total_discount : 0)
       if (data.Details) {
-        
+
         const items = data.Details.map((e: any, index: number) => {
 
           return {
             id: index + 1,
             name: e.Product_or_Service?.name ? e.Product_or_Service.name : e.name,
             description: e.Product_or_Service?.description ? e.Product_or_Service.description : e.description,
-            quantity:e.quantity,
+            quantity: e.quantity,
             quantity_box: e.Product_or_Service?.quantity_box ? e.Product_or_Service.quantity_box : e.quantity_box,
             singlePrice: e.price,
             itemId: e.Product_or_Service?.id ? e.Product_or_Service.id : null,
@@ -455,13 +455,13 @@ export default function ContextDetailsPage(): ReactNode {
       console.log(invoiceData.clientData?.discount_by_box)
       console.log(content)
       if (!invoiceData.clientData?.discount_by_box) {
-
-        discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
+        discountable = subTotal * (invoiceData.clientData?.discount !== 0 && invoiceData.clientData?.discount !== undefined ? invoiceData.clientData?.discount : 100) / 100
+        // discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       } else {
         //aqui va el descuento por caja
         content.forEach((item) => {
           let boxes = 0
-          boxes = item?.quantity_box  && item.quantity >= item.quantity_box ? item.quantity / item.quantity_box : 0
+          boxes = item?.quantity_box && item.quantity >= item.quantity_box ? item.quantity / item.quantity_box : 0
           discountable += parseInt(String(boxes)) * 5
         });
         console.log(discountable)
@@ -609,11 +609,11 @@ export default function ContextDetailsPage(): ReactNode {
                 max={100}
                 type="number"
                 defaultValue={""}
-                disabled={invoiceData.clientData?.discount_by_box}
+                disabled={true}
                 variant="bordered"
                 value={discount + ""}
                 labelPlacement="outside"
-                onChange={({ target: { value } }) => setDiscount(value === "" ? 0 : parseFloat(value))}
+              //     onChange={({ target: { value } }) => setDiscount(value === "" ? 0 : parseFloat(value))}
               />
             </div>
             {/* <div className="grid grid-cols-2" dir="ltr">

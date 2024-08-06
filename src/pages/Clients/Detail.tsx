@@ -87,8 +87,9 @@ export default function ContextDetailsPage(): ReactNode {
       payment_type_id: "1",
       method_type_id: "1",
       billing_type_id: "1",
-      companyId:"1",
-      discount_by_box: false
+      companyId: "1",
+      discount_by_box: false,
+      discount: 0
 
 
     },
@@ -311,7 +312,7 @@ export default function ContextDetailsPage(): ReactNode {
                 </>
               }
             /> */}
-                <Select
+            <Select
               size="lg"
               radius="md"
               variant="bordered"
@@ -321,7 +322,7 @@ export default function ContextDetailsPage(): ReactNode {
               //   isDisabled={!editMode}
               disallowEmptySelection
               labelPlacement="outside"
-              items={ companyList?? []}
+              items={companyList ?? []}
               isLoading={companyListLoading}
               // errorMessage={formState.errors.payment_type_id?.message}
               selectedKeys={isLoading || companySelector === "" ? [] : [companySelector + ""]}
@@ -540,12 +541,31 @@ export default function ContextDetailsPage(): ReactNode {
               {(item) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
             </Select>
             <div>
-              <label>{t("Descuento por porcentage ? ")}</label>
+              <label>{t("Descuento por caja ? ")}</label>
               <Checkbox isSelected={discountByBox} onValueChange={setDiscountByBox}>
 
               </Checkbox>
-            </div>
 
+              { !discountByBox ?
+                <Input
+                  size="lg"
+                  radius="md"
+                  type="number"
+                  control={control}
+                  variant="bordered"
+                  name="discount"
+                  disabled={!editMode}
+                  //   isRequired={editMode}
+                  isReadOnly={!editMode}
+                  labelPlacement="outside"
+                  label={t("discount")}
+                  aria-label="discount_form"
+                  defaultValue={editMode ? "" : " "}
+                //   errorMessage={formState.errors.contact_email?.message}
+                />:""
+              }
+
+            </div>
 
 
 
