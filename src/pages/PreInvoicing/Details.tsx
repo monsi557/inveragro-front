@@ -283,7 +283,9 @@ export default function ContextDetailsPage(): ReactNode {
   async function legalSaveInvoice() {
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
     if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
-
+    if (invoiceData?.clientData?.billing_type_id) return toast.error(t("select_billing"))
+    if (invoiceData?.clientData?.payment_type_id) return toast.error(t("select_payment"))
+    if (invoiceData?.clientData?.method_type_id) return toast.error(t("select_method_pay"))
 
     // if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
 
