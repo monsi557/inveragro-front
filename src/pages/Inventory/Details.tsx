@@ -107,13 +107,13 @@ export default function ContextDetailsPage(): ReactNode {
       setValue("id", id);
       setValue("name", data.name ?? " ");
       setValue("SKU", data.SKU ?? " ");
-      setValue("quantity", data.quantity + "" ?? "");
-      setValue("description", data.description ?? "");
+      setValue("quantity", data.quantity + "" );
+      setValue("description", data.description );
       setValue("cost", data.cost ? data.cost + "" : "0");
       setValue("price", data.price ? data.price + "" : "0");
-      setValue("quantity_alert", data.quantity_alert + "" ?? "");
+      setValue("quantity_alert", data.quantity_alert + "" );
       setValue("status_id", data.status_id ? data.status_id + "" : "1");
-      setValue("quantity_box", data.quantity_box + "" ?? "");
+      setValue("quantity_box", data.quantity_box + "");
       setValue("currency_type_id", data.currency_type_id ? String(data.currency_type_id) : "1")
       setCurrency(data.currency_type_id ? Number(data.currency_type_id) : 1)
     }

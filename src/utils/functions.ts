@@ -225,7 +225,7 @@ export function filterAppRoutes(userProf?: IUser): Array<RouteObject> {
     if (curr.path === "/Home")
       return [...old, userProf?.user_type?.id === 1 ? AdminHomePageObject : EmployeeHomePageObject];
     if (!curr.children?.length) return [...old, curr];
-    const ttPaths = curr.children.map((x) => ({ filteredId: (`${curr.path}/` ?? "") + x.path, ...x }));
+    const ttPaths = curr.children.map((x) => ({ filteredId: (`${curr.path}/`) + x.path, ...x }));
     const filteredActual = ttPaths.filter((x) => {
       return (userProf?.routes ?? [])
         .map((x) => x.Route.route?.toLowerCase())
