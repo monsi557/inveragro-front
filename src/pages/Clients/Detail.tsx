@@ -120,7 +120,7 @@ export default function ContextDetailsPage(): ReactNode {
 
 
   function handleManifest(data: ClientFormType) {
-
+    
     data.discount_by_box = discountByBox
     if (isNew) {
       toast.promise(createClient(data), {
@@ -135,6 +135,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
       });
     } else {
+      data.id = id
       toast.promise(updateClient({ ...data }), {
         loading: t("loading"),
         error: t("dn_up_cli"),
@@ -182,8 +183,8 @@ export default function ContextDetailsPage(): ReactNode {
   useEffect(() => {
     if (data && !isLoading) {
       const selectedStatus = data.Status ? data.Status.id + "" : "1";
-
-      setValue("id", id);
+      console.log(data)
+      setValue("id", data.id);
       setValue("name", data.name ?? "");
       setValue("email", data.email ?? "");
       setValue("address", data.address ?? "");
@@ -205,6 +206,7 @@ export default function ContextDetailsPage(): ReactNode {
       setPaymentTypeSelector(data.payment_type_id + "")
       setBillTypeSelector(data.billing_type_id + "")
       setDiscountByBox(data.discount_by_box || false)
+      setCompanySelector(data?.companyId ? data.companyId.toString() : "1")
     }
   }, [data]);
 
@@ -398,7 +400,7 @@ export default function ContextDetailsPage(): ReactNode {
               variant="bordered"
               name="contact_phone"
               disabled={!editMode}
-              isRequired={editMode}
+            //  isRequired={editMode}
               isReadOnly={!editMode}
               labelPlacement="outside"
               label={t("contact_phone")}

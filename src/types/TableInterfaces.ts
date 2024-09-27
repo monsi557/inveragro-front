@@ -66,6 +66,7 @@ export type TClients = {
   comment?: string;
   discount_by_box?: boolean;
   discount?: number;
+  companyId?: number;
 };
 
 
