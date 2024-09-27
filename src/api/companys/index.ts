@@ -17,7 +17,7 @@ export async function getCompany(id: string): TIncType<TCompany> {
   const [data, error] = await appFetch<TCompany>({
     hasAuth: true,
     httpMethod: "GET",
-    uri: `Clients/GetSingle/${id}`,
+    uri: `Company/GetSingle/${id}`,
   });
   if (error) throw new Error(error.message);
   return data;
