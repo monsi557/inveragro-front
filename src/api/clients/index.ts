@@ -99,3 +99,15 @@ export async function addInventory(data: any): TIncType<TSMR> {
   if (error) throw new Error(error.message);
   return response;
 }
+
+export async function updateInventory(data: any): TIncType<TSMR> {
+  const [response, error] = await appFetch<TSMR>({
+    hasAuth: true,
+    httpMethod: "PATCH",
+    uri: "Clients/updateInventory",
+    body: JSON.stringify(data),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}

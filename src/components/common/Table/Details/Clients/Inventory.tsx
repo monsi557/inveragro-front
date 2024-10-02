@@ -17,12 +17,12 @@ export interface IClientInventory extends ICommonDetailTableProps {
     }[];
     loading: boolean;
     isFetching: boolean;
-    onRowAction: (id: number) => void;
+    onRowAction: (id: any) => void;
 }
 
 export default function App(props: IClientInventory) {
     // const { t, changeLang, nav, id, isDisabled } = props;
-    const { t, data, loading, isFetching, onRowAction } = props;
+    const { t, data, loading, isFetching, onRowAction} = props;
 
     const columns = [
         {
@@ -49,7 +49,10 @@ export default function App(props: IClientInventory) {
     {
         if (data) {
             return (
-                <Table onRowAction={(k: any) => onRowAction(k)} aria-label="Example table with dynamic content">
+                <Table
+                  //  selectionMode="single"
+                    onSelectionChange={(e)=>onRowAction(new Set(e))}
+                    aria-label="Inventory Table">
                     <TableHeader columns={columns}>
                         {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
                     </TableHeader>
