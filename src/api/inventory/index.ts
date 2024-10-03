@@ -1,4 +1,4 @@
-import { appFetch, queryfy } from "@/utils";
+import { appFetch } from "@/utils";
 
 import type { InventoryFormType } from "@/configs";
 import type { IGPAP, TIncType, TInventory, TInvoice, TSMR } from "@/types";
@@ -6,7 +6,7 @@ import type { IGPAP, TIncType, TInventory, TInvoice, TSMR } from "@/types";
 export async function getAllInventory(csr?: number, query?: string): TIncType<IGPAP<TInventory>> {
   const [response, error] = await appFetch<IGPAP<TInventory>>({
     httpMethod: "GET",
-    uri: `Inventory/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Inventory/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;

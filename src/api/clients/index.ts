@@ -1,4 +1,4 @@
-import { appFetch, queryfy, sanitize } from "@/utils";
+import { appFetch, sanitize } from "@/utils";
 
 import type { ClientFormType } from "@/configs";
 import type { IGPAP, TIncType, TClients, TSMR, TInvoice } from "@/types";
@@ -6,7 +6,7 @@ import type { IGPAP, TIncType, TClients, TSMR, TInvoice } from "@/types";
 export async function getAllClients(csr?: number, query?: string): TIncType<IGPAP<TClients>> {
   const [response, error] = await appFetch<IGPAP<TClients>>({
     httpMethod: "GET",
-    uri: `Clients/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Clients/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;
