@@ -50,7 +50,7 @@ export default function App(props: IClientInventory) {
         if (data) {
             return (
                 <Table
-                  //  selectionMode="single"
+                   selectionMode="single"
                     onSelectionChange={(e)=>onRowAction(new Set(e))}
                     aria-label="Inventory Table">
                     <TableHeader columns={columns}>

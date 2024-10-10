@@ -111,3 +111,13 @@ export async function updateInventory(data: any): TIncType<TSMR> {
   if (error) throw new Error(error.message);
   return response;
 }
+
+export async function deleteInventory(id: string): TIncType<TSMR> {
+  const [response, error] = await appFetch<TSMR>({
+    hasAuth: true,
+    httpMethod: "DELETE",
+    uri: `Clients/DeleteInventory/${id}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}

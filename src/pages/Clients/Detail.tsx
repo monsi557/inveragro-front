@@ -4,7 +4,7 @@ import {
   DetailsClientInventoryTable
 } from "@/components";
 import { Input as NextuiInput, Autocomplete, AutocompleteItem, Button, Card, CardBody, CardHeader, Select, SelectItem, Tab, Tabs, Checkbox } from "@nextui-org/react";
-import { addInventory, createClient, getClient, getClientInventory, updateClient, updateInventory } from "@/api/clients";
+import { addInventory, createClient, deleteInventory, getClient, getClientInventory, updateClient, updateInventory } from "@/api/clients";
 import { ClientFormSchema, type ClientFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 import {
@@ -17,7 +17,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
-import { Trash, PencilLine, PlusCircle } from "@phosphor-icons/react";
+import { Trash, PencilLine, PlusCircle, ArrowsClockwise } from "@phosphor-icons/react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -111,13 +111,13 @@ export default function ContextDetailsPage(): ReactNode {
   const [producPrice, setProductPrice] = useState("");
   const [discountByBox, setDiscountByBox] = useState(false);
   const [edit, setEdit] = useState(false);
+  const [deleteItem, setDeleteItem] = useState(undefined)
 
   // Functions
 
   function onRowAction(id: Set<any>) {
-    const id2 = (id.values().next().value)
-    setEdit(true)
-    setProductValue(id2)
+    const idItem = (id.values().next().value)
+    setDeleteItem(idItem)
   }
 
   function handleManifest(data: ClientFormType) {
@@ -146,6 +146,17 @@ export default function ContextDetailsPage(): ReactNode {
         },
       });
     }
+  }
+
+  function handledeleteItem(id: any) {
+
+    toast.promise(deleteInventory(id), {
+      loading: t("loading"),
+      success: (response) => {
+        return response ? response.message : "Ok";
+      },
+      error: t("dn_del_cli"),
+    });
   }
 
   function legalSave() {
@@ -638,8 +649,18 @@ export default function ContextDetailsPage(): ReactNode {
             <div className="flex gap-4">
 
               <Card isBlurred className="p-2 basis-3/4">
-                <CardHeader>
+                <CardHeader className="flex justify-between">
                   <p className="mb-2 text-xl">{t("clie_inve_data")}</p>
+                  <div className="flex gap-2 justify-center mb-2">
+                    <button onClick={() => nav(0)} className="flex items-center gap-2  rounded  p-2"><ArrowsClockwise size={20} /></button>
+                    {deleteItem ?
+
+                      <button onClick={() => handledeleteItem(deleteItem)} className="flex items-center gap-2 bg-[#df1b1b] rounded  text-white p-2"><Trash size={20} />Eliminar articulo</button>
+
+                      : ""
+                    }
+                  </div>
+
                 </CardHeader>
                 <DetailsClientInventoryTable nav={nav} t={t} data={clinetInventory?.data} loading={clientInventoryLoading} isFetching={isFetching} onRowAction={onRowAction} />
               </Card>
@@ -647,10 +668,10 @@ export default function ContextDetailsPage(): ReactNode {
                 <CardHeader>
                   <div className="flex gap-2 justify-center mb-2">
                     <p className="text-xl">{edit ? t("edit_product") : t("add_products")}</p>
-                    { !edit ?
-                      <button onClick={()=>setEdit(true)}><PencilLine size={20}/></button>
+                    {!edit ?
+                      <button onClick={() => setEdit(true)}><PencilLine size={20} /></button>
                       :
-                      <button onClick={()=>setEdit(false)}><PlusCircle size={20}/></button>
+                      <button onClick={() => setEdit(false)}><PlusCircle size={20} /></button>
 
                     }
                   </div>
