@@ -57,7 +57,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   // Internal State
   //@ts-ignore
-  const { isOpen, onOpen, onClose } = useDisclosure();
+  const { isOpen, onOpen, onClose, onOpenChange } = useDisclosure();
   const [discount, setDiscount] = useState(0);
   const [editMode, setEditMode] = useState(isNew);
   const [isLoading, setIsLoading] = useState(isFetching);
@@ -82,7 +82,7 @@ export default function ContextDetailsPage(): ReactNode {
 
     // Billing_data: content
   });
-  console.log(invoiceData.clientData)
+
   const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
@@ -133,7 +133,7 @@ export default function ContextDetailsPage(): ReactNode {
 
   // SUC => Single Use Consts
   // const isFormal = invoiceData.billing_type_id === "1";
-console.log(invoiceData.total)
+
   // Functions
   const onGenerateTicket = async (output: any) => {
     setBase64('');
@@ -151,8 +151,6 @@ console.log(invoiceData.total)
     if (!invoiceData?.ClientId) return toast.error(t("select_client"))
     if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
 
-
-    console.log(invoiceData?.clientData)
     const response = await generateTicket(output, {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -216,10 +214,7 @@ console.log(invoiceData.total)
     if (content.length < 1) return toast.error(t("Agrega articulos al detalle de la factura"))
     if (Number.isNaN(Number(voucher))) return toast.error(t("select_voucher"))
 
-
-
     // if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
-
 
     let updatedata: InvoiceFormType = {
       notes: "",
@@ -401,7 +396,6 @@ console.log(invoiceData.total)
         setContent(items)
       }
       if (!isNew) {
-        console.log(data)
         setInvoiceData({
           ...invoiceData,
           clientData: data.Client,
@@ -419,7 +413,7 @@ console.log(invoiceData.total)
           comment: data?.comment,
           total_discount: data.total_discount
         })
-        setDiscountWithPorcent(data?.discountByPorcent ? data?.discountByPorcent : true)
+        setDiscountWithPorcent(data?.Client?.discount_by_box ? !data?.Client?.discount_by_box : false)
         setProjectSelector(data.project_id)
         setMethodpaySelector(data.method_type_id)
         // @ts-ignore
@@ -452,10 +446,8 @@ console.log(invoiceData.total)
         0.0
       );
       let discountable = 0
-      console.log(invoiceData.clientData?.discount_by_box)
-      console.log(content)
       if (!invoiceData.clientData?.discount_by_box) {
-        discountable = subTotal / 100 * (invoiceData.clientData?.discount !== undefined && invoiceData.clientData?.discount  !== 0 ?  invoiceData.clientData?.discount : 0)
+        discountable = subTotal / 100 * (invoiceData.clientData?.discount !== undefined && invoiceData.clientData?.discount !== 0 ? invoiceData.clientData?.discount : 0)
         setDiscount(discountable)
         // discountable = parseFloat((subTotal / 100) * parseFloat(discount + "") + "");
       } else {
@@ -496,9 +488,9 @@ console.log(invoiceData.total)
           <p className={editMode ? "text-green-500" : ""}>{editMode ? t("editing") : t("reading")}</p>
         </div>
         <div className="flex gap-2 flex-wrap md:flex-nowrap">
-          {/* {editMode ? <Button color="danger" variant="bordered"  >
+          {editMode ? <Button color="danger" variant="bordered" onClick={() => onOpenChange()}>
             {t("delete")}
-          </Button> : ""} */}
+          </Button> : ""}
           {/* <Button color="primary" variant="bordered"  onClick={() => onGenerateTicket('print')}>
             generar ticket
 
@@ -654,7 +646,7 @@ console.log(invoiceData.total)
             <ModalHeader className="flex flex-col gap-1">Alerta</ModalHeader>
             <ModalBody>
               <p>
-                Esta accion es definitiva, desea eliminar la factura
+                Esta acción es definitiva, La factura será eliminada y el comprobante utilizado será colocado como disponible para su uso
               </p>
 
             </ModalBody>
