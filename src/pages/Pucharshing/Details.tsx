@@ -108,7 +108,7 @@ export default function ContextDetailsPage(): ReactNode {
       toast.promise(createPucharse(dt), {
         loading: t("loading"),
         success: (response) => {
-          nav("/Pucharshing/List", { unstable_viewTransition: true });
+          nav("/Pucharshing/List", {  });
           return response ? response?.message : "Ok";
         },
         error: () => {
@@ -121,7 +121,7 @@ export default function ContextDetailsPage(): ReactNode {
         loading: t("loading"),
         error: t("dn_up_sup"),
         success: (response) => {
-          nav("/Pucharshing/List", { unstable_viewTransition: true });
+          nav("/Pucharshing/List", {  });
           return response ? response?.message : "Ok";
         },
       });

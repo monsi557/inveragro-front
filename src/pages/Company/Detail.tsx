@@ -72,7 +72,7 @@ export default function ContextDetailsPage(): ReactNode {
       toast.promise(createCompany(data), {
         loading: t("loading"),
         success: (response) => {
-          nav("/Companys/List", { unstable_viewTransition: true });
+          nav("/Companys/List", {  });
           return response ? response.message : "Ok";
         },
         error: (e) => {
@@ -85,7 +85,7 @@ export default function ContextDetailsPage(): ReactNode {
         loading: t("loading"),
         error: t("dn_up_cli"),
         success: (response) => {
-          nav("/Companys/List", { unstable_viewTransition: true });
+          nav("/Companys/List", {  });
           return response ? response.message : "Ok";
         },
       });

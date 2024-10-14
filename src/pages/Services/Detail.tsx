@@ -90,7 +90,7 @@ console.log("test")
           return t("err_cre_serv");
         },
         success: () => {
-          nav("/Services/List", { unstable_viewTransition: true });
+          nav("/Services/List", {  });
           return t("dn_cre_serv");
         },
       });
@@ -102,7 +102,7 @@ console.log("test")
           return t("err_upt_serv");
         },
         success: () => {
-          nav("/Services/List", { unstable_viewTransition: true });
+          nav("/Services/List", {  });
           return t("dn_upt_serv");
         },
       });

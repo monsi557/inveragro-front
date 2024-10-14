@@ -84,7 +84,7 @@ export default function ContextDetailsPage(): ReactNode {
         loading: t("loading"),
         error: t("dn_cr_inve"),
         success: (_response) => {
-          nav("/Inventory/List", { unstable_viewTransition: true });
+          nav("/Inventory/List", {  });
           return "Ok";
         },
       });
@@ -93,7 +93,7 @@ export default function ContextDetailsPage(): ReactNode {
         loading: t("loading"),
         error: t("dn_up_inve"),
         success: (_response) => {
-          nav("/Inventory/List", { unstable_viewTransition: true });
+          nav("/Inventory/List", {  });
           return "Ok";
         },
       });

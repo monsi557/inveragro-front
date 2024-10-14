@@ -130,7 +130,7 @@ export default function ContextDetailsPage(): ReactNode {
           return t(e?.message);
         },
         success: () => {
-          nav("/Invoicing/List", { unstable_viewTransition: true });
+          nav("/Invoicing/List", {  });
           return t("dn_cre_serv");
         },
       });

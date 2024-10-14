@@ -104,7 +104,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         success: (response) => {
           setIsLoading(false);
-          nav("/Settings/Users", { unstable_viewTransition: true });
+          nav("/Settings/Users", {  });
           return response ? response.message : "Ok";
         },
       });
@@ -117,7 +117,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         success: (response) => {
           setIsLoading(false);
-          nav("/Settings/Users", { unstable_viewTransition: true });
+          nav("/Settings/Users", {  });
           return response ? response.message : "Ok";
         },
       });

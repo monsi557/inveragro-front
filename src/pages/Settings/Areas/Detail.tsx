@@ -61,7 +61,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         success: (response) => {
           setIsLoading(false);
-          nav("/Settings/Area", { unstable_viewTransition: true });
+          nav("/Settings/Area", {  });
           return response ? response.message : "Ok";
         },
       });
@@ -74,7 +74,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         success: (response) => {
           setIsLoading(false);
-          nav("/Settings/Area", { unstable_viewTransition: true });
+          nav("/Settings/Area", {  });
           return response ? response.message : "Ok";
         },
       });

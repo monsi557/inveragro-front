@@ -21,7 +21,7 @@ export default function PageWrapper({ children }: { children?: ReactNode }): Rea
   // Functions
   function handleLogOut(): void {
     removeCookie(() => setUser(undefined));
-    nav("/", { unstable_viewTransition: true });
+    nav("/", {  });
   }
 
   function handleClose(e: MouseEvent): void {

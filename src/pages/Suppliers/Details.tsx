@@ -75,7 +75,7 @@ export default function ContextDetailsPage(): ReactNode {
 
         },
         success: (response) => {
-          nav("/Suppliers/List", { unstable_viewTransition: true });
+          nav("/Suppliers/List", {  });
           return response ? response.message : "Ok";
         },
       });
@@ -92,7 +92,7 @@ export default function ContextDetailsPage(): ReactNode {
 
         },
         success: (response) => {
-          nav("/Suppliers/List", { unstable_viewTransition: true });
+          nav("/Suppliers/List", {  });
           return response ? response.message : "Ok";
         },
       });

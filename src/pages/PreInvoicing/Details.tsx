@@ -252,7 +252,7 @@ export default function ContextDetailsPage(): ReactNode {
             else return t("asegurece de llenar los campos correctamente e intente denuevo");
           },
           success: () => {
-            nav("/PreInvoicing/List", { unstable_viewTransition: true });
+            nav("/PreInvoicing/List", {  });
             return t("dn_cre_serv");
           },
         });
@@ -265,7 +265,7 @@ export default function ContextDetailsPage(): ReactNode {
             return t("err_cre_serv");
           },
           success: () => {
-            nav("/PreInvoicing/List", { unstable_viewTransition: true });
+            nav("/PreInvoicing/List", {  });
             return t("dn_upt_serv");
           },
         });
@@ -331,7 +331,7 @@ export default function ContextDetailsPage(): ReactNode {
           return t("err_cre_serv");
         },
         success: () => {
-          nav("/Invoicing/List", { unstable_viewTransition: true });
+          nav("/Invoicing/List", {  });
           return t("dn_upt_serv");
         },
       });
@@ -364,7 +364,7 @@ export default function ContextDetailsPage(): ReactNode {
         return t("err_cre_serv");
       },
       success: () => {
-        nav("/Invoicing/List", { unstable_viewTransition: true });
+        nav("/Invoicing/List", {  });
         return t("inv_delete");
       },
     })

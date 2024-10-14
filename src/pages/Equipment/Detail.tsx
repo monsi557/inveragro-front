@@ -77,7 +77,7 @@ export default function ContextDetailsPage(): ReactNode {
             return t("asegurese que todos los campos esten correctamente e intente de nuevo")
           },
           success: (response) => {
-            nav("/Equipments/List", { unstable_viewTransition: true });
+            nav("/Equipments/List", {  });
             return response ? response.message : "Ok";
           },
         });
@@ -94,7 +94,7 @@ export default function ContextDetailsPage(): ReactNode {
             return t("dn_cr_us")
           },
           success: (response) => {
-            nav("/Equipments/List", { unstable_viewTransition: true });
+            nav("/Equipments/List", {  });
             return response ? response.message : "Ok";
           },
         });

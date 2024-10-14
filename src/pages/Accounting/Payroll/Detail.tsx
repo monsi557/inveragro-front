@@ -224,7 +224,7 @@ export default function ContextDetailsPage(): ReactNode {
             return t(e?.message);
           },
           success: () => {
-            nav("/Accounting/Payroll", { unstable_viewTransition: true });
+            nav("/Accounting/Payroll", {  });
             return t("dn_cre_serv");
           },
         });
@@ -237,7 +237,7 @@ export default function ContextDetailsPage(): ReactNode {
             return t(e?.message);
           },
           success: () => {
-            nav("/Accounting/Payroll", { unstable_viewTransition: true });
+            nav("/Accounting/Payroll", {  });
             return t("dn_cre_serv");
           },
         });

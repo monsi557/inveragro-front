@@ -15,7 +15,7 @@ export default function UserMenu(props: IUserMenuProps): ReactElement {
   // const nav = useNavigate();
 
   // function goToProf() {
-  //   nav(`/Settings/Profile/${JSON.stringify({ val: id })}`, { unstable_viewTransition: true });
+  //   nav(`/Settings/Profile/${JSON.stringify({ val: id })}`, {  });
   // }
 
   return (

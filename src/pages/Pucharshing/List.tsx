@@ -83,7 +83,7 @@ export default function ContextListPage(): ReactNode {
         return "Hubo un error"
       },
       success: (response: any) => {
-        nav("/Pucharshing/List", { unstable_viewTransition: true });
+        nav("/Pucharshing/List", {  });
         return response ? response?.message : "Compra Actualizada";
       },
     });

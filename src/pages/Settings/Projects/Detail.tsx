@@ -65,7 +65,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         success: (response) => {
           setIsLoading(false);
-          nav("/Settings/Employee", { unstable_viewTransition: true });
+          nav("/Settings/Employee", {  });
           return response ? response.message : "Ok";
         },
       });
@@ -78,7 +78,7 @@ export default function ContextDetailsPage(): ReactNode {
         },
         success: (response) => {
           setIsLoading(false);
-          nav("/Settings/Employee", { unstable_viewTransition: true });
+          nav("/Settings/Employee", {  });
           return response ? response.message : "Ok";
         },
       });

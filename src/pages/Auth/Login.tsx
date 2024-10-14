@@ -42,7 +42,7 @@ export default function LoginPage(): ReactNode {
           setIsLoading((_) => {
             if (response) {
               setUser({ ...{ ...response, JWT: "" } });
-              nav("/Home", { replace: true, unstable_viewTransition: true });
+              nav("/Home", { replace: true,  });
             }
             return false;
           });

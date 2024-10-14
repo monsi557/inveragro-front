@@ -127,7 +127,7 @@ export default function ContextDetailsPage(): ReactNode {
       toast.promise(createClient(data), {
         loading: t("loading"),
         success: (response) => {
-          nav("/Clients/List", { unstable_viewTransition: true });
+          nav("/Clients/List", {  });
           return response ? response.message : "Ok";
         },
         error: (e) => {
@@ -141,7 +141,7 @@ export default function ContextDetailsPage(): ReactNode {
         loading: t("loading"),
         error: t("dn_up_cli"),
         success: (response) => {
-          nav("/Clients/List", { unstable_viewTransition: true });
+          nav("/Clients/List", {  });
           return response ? response.message : "Ok";
         },
       });
