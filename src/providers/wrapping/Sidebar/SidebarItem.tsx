@@ -12,7 +12,6 @@ function CommonChip({ route = "", active, alert, icon, isOpen, text }: ISideBarI
     <Tooltip content={text} showArrow placement="right" as="li" offset={10} isDisabled={isOpen} color="primary">
       <Link
         to={route}
-        unstable_viewTransition
         className={`relative flex items-center py-2 px-3 my-1 font-medium rounded-md cursor-pointer overflow-hidden transition-all group
             ${
               active
@@ -83,7 +82,7 @@ export default function SidebarItem(props: ISideBarItemProps): ReactElement {
                     delay: (0.1 + k) / 10,
                   }}
                 >
-                  <Link key={k} to={sr} unstable_viewTransition>
+                  <Link key={k} to={sr}>
                     <motion.div
                       className="px-6 py-1"
                       exit={{ opacity: 0 }}

@@ -94,7 +94,7 @@ export default function MobileSidebar(props: IMobileSidebarProps): ReactNode {
                                 delay: (0.1 + k) / 10,
                               }}
                             >
-                              <Link key={k} to={sr} unstable_viewTransition>
+                              <Link key={k} to={sr}>
                                 <motion.div
                                   className="px-6 py-1"
                                   exit={{ opacity: 0 }}

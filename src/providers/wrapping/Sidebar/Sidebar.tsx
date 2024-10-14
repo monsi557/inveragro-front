@@ -51,7 +51,7 @@ export default function Sidebar({ isOpen, handle, options = [], onOpen }: ISideb
       >
         <nav className="flex flex-col h-full shadow-sm">
           <div className="flex items-center justify-center p-4  border-b border-foreground">
-            <NavLink end to="/Home" className="flex" replace unstable_viewTransition>
+            <NavLink end to="/Home" className="flex" replace>
               <Image
                 width={80}
                 height={50}
