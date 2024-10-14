@@ -50,7 +50,7 @@ export default function HomePage(): ReactNode {
       <section className="grid grid-cols-1 gap-4 py-4 md:grid-cols-4">
         {/* <StatsCard
           onClick={() => nav(`/Invoicing/List`, {
-            unstable_viewTransition: true,
+            
             preventScrollReset: true,
           })}
           icon="money"
@@ -61,7 +61,7 @@ export default function HomePage(): ReactNode {
         /> */}
         <StatsCard
           onClick={() => nav(`/Invoicing/List`, {
-            unstable_viewTransition: true,
+            
             preventScrollReset: true,
           })}
           icon="money"
@@ -72,7 +72,7 @@ export default function HomePage(): ReactNode {
         />
         <StatsCard
           onClick={() => nav(`/Pucharshing/List`, {
-            unstable_viewTransition: true,
+            
             preventScrollReset: true,
           })}
           icon="money"
@@ -84,7 +84,7 @@ export default function HomePage(): ReactNode {
 
         <StatsCard
           onClick={() => nav(`/Pucharshing/List`, {
-            unstable_viewTransition: true,
+            
             preventScrollReset: true,
           })}
           icon="money"
@@ -95,7 +95,7 @@ export default function HomePage(): ReactNode {
         />
           {/* <StatsCard
           onClick={() => nav(`/Settings/Employee`, {
-            unstable_viewTransition: true,
+            
             preventScrollReset: true,
           })}
           icon="User"
@@ -106,7 +106,7 @@ export default function HomePage(): ReactNode {
         />
         <StatsCard
           onClick={() => nav(`/Projects/List`, {
-            unstable_viewTransition: true,
+            
             preventScrollReset: true,
           })}
           icon="Proyects"

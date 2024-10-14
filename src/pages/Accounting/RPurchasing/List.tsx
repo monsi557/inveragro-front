@@ -72,7 +72,7 @@ export default function App() {
   };
 
   function rowClickHandler(k: Key) {
-    nav(`/Pucharshing/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
+    nav(`/Pucharshing/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
   }
 
   const modalData = (data: TPucharshing[]) => {

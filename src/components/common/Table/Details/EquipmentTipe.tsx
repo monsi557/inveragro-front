@@ -79,7 +79,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   function goSeeDetails(k: Key) {
     if (nav) {
       nav(`/Settings/Equipment/${JSON.stringify({ val: k })}`, {
-        unstable_viewTransition: true,
+        
         preventScrollReset: true,
       });
     }

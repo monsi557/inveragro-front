@@ -83,7 +83,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
 
   function goSeeDetails(k: Key) {
     if (nav) {
-      nav(`/Invoicing/${JSON.stringify({ val: k, isUS: true })}`, { unstable_viewTransition: true, preventScrollReset: true });
+      nav(`/Invoicing/${JSON.stringify({ val: k, isUS: true })}`, {  preventScrollReset: true });
     }
   }
 

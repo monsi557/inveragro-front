@@ -78,7 +78,7 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
   function goSeeDetails() {
     if (nav) {
       nav(`/Projects/List`, {
-        unstable_viewTransition: true,
+        
         preventScrollReset: true,
       });
     }

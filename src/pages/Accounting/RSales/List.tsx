@@ -68,7 +68,7 @@ export default function App() {
   };
 
   function rowClickHandler(k: Key) {
-    nav(`/Invoicing/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
+    nav(`/Invoicing/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
   }
 
   const modalData = (data: TInvoice[]) => {

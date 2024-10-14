@@ -57,11 +57,11 @@ export default function ContextListPage(): ReactNode {
   }
 
   function rowClickHandler(k: Key) {
-    nav(`/Clients/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
+    nav(`/Clients/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
   }
 
   function goCreate() {
-    nav(`/Clients/${JSON.stringify({ val: "new" })}`, { unstable_viewTransition: true, preventScrollReset: true });
+    nav(`/Clients/${JSON.stringify({ val: "new" })}`, {  preventScrollReset: true });
   }
 
   function handlePageChange(next: number) {

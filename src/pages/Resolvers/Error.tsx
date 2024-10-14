@@ -9,7 +9,7 @@ export default function Error500(): ReactNode {
   const nav = useNavigate();
 
   function goBack() {
-    nav(-1 as To, { unstable_viewTransition: true, preventScrollReset: true, replace: true });
+    nav(-1 as To, {  preventScrollReset: true, replace: true });
   }
 
   return (

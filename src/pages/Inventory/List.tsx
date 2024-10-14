@@ -60,12 +60,12 @@ export default function ContextListPage(): ReactNode {
   }
 
   function rowClickHandler(k: Key) {
-    nav(`/Inventory/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
+    nav(`/Inventory/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
   }
 
   function goCreate() {
     nav(`/Inventory/${JSON.stringify({ val: "new" })}`, {
-      unstable_viewTransition: true,
+      
       preventScrollReset: true,
     });
   }

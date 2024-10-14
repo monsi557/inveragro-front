@@ -61,14 +61,14 @@ export default function ContextListPage(): ReactNode {
 
   function rowClickHandler(k: Key) {
     nav(`/Settings/Employee/${JSON.stringify({ val: k })}`, {
-      unstable_viewTransition: true,
+      
       preventScrollReset: true,
     });
   }
 
   function goCreate() {
     nav(`/Settings/Employee/${JSON.stringify({ val: "new" })}`, {
-      unstable_viewTransition: true,
+      
       preventScrollReset: true,
     });
   }

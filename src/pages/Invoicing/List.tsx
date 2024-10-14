@@ -87,12 +87,12 @@ export default function ContextListPage(): ReactNode {
   };
 
   function rowClickHandler(k: Key) {
-    nav(`/Invoicing/${JSON.stringify({ val: k })}`, { unstable_viewTransition: true, preventScrollReset: true });
+    nav(`/Invoicing/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
   }
 
   function goCreate() {
     nav(`/Invoicing/${JSON.stringify({ val: "new" })}`, {
-      unstable_viewTransition: true,
+      
       preventScrollReset: true,
     });
   }
