@@ -104,9 +104,9 @@ export default function ContextDetailsPage(): ReactNode {
   const [selectedValue, setSelectedValue] = useState("1");
   const [methodpaySelector, setMethodpaySelector] = useState("1");
   const [paymentTypeSelector, setPaymentTypeSelector] = useState("1");
-  const [companySelector, setCompanySelector] = useState(null);
+  const [companySelector, setCompanySelector] = useState<any>(undefined);
   const [billTypeSelector, setBillTypeSelector] = useState("1");
-  const [clientTypeId, setClientTypeId] = useState<any>(undefined)
+  const [clientTypeId, setClientTypeId] = useState("")
   const [productValue, setProductValue] = useState<any>("");
   const [producPrice, setProductPrice] = useState("");
   const [discountByBox, setDiscountByBox] = useState(false);
@@ -231,7 +231,7 @@ export default function ContextDetailsPage(): ReactNode {
       setPaymentTypeSelector(data.payment_type_id + "")
       setBillTypeSelector(data.billing_type_id + "")
       setDiscountByBox(data.discount_by_box || false)
-      setCompanySelector(data.companyId ? data.companyId.toString() : null as any) // Casting to any to handle type error
+      setCompanySelector(data.companyId ? data.companyId.toString(): undefined) // Casting to any to handle type error
     }
   }, [data]);
 
