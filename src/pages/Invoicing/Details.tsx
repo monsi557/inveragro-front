@@ -2,7 +2,7 @@ import { BillingTable, ClientCard, IsEditButton } from "@/components";
 import { commonPrice, defaultInvoiceData, offsetHorario, setCommonPrice, useActualContextID, useLang, } from "@/utils";
 import { Button, Card, CardBody, CardHeader, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
-import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
+import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, nullInvoiceDOP, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
 import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
 
@@ -259,7 +259,7 @@ export default function ContextDetailsPage(): ReactNode {
             else return t("asegurece de llenar los campos correctamente e intente denuevo");
           },
           success: () => {
-            nav("/Invoicing/List", {  });
+            nav("/Invoicing/List", {});
             return t("dn_cre_serv");
           },
         });
@@ -272,7 +272,7 @@ export default function ContextDetailsPage(): ReactNode {
             return t("err_cre_serv");
           },
           success: () => {
-            nav("/Invoicing/List", {  });
+            nav("/Invoicing/List", {});
             return t("dn_upt_serv");
           },
         });
@@ -300,15 +300,31 @@ export default function ContextDetailsPage(): ReactNode {
     toast.promise(deleteInvoiceDOP(data.id), {
       loading: t("loading"),
       error: () => {
+        nav("/Invoicing/List", {});
         setIsLoading(() => false);
-        return t("err_cre_serv");
+        return t("");
       },
       success: () => {
-        nav("/Invoicing/List", {  });
+        nav("/Invoicing/List", {});
         return t("inv_delete");
       },
     })
   }
+
+  function nullInvoice() {
+    toast.promise(nullInvoiceDOP(data.id), {
+      loading: t("loading"),
+      error: () => {
+        setIsLoading(() => false);
+        return t("err_cre_serv");
+      },
+      success: () => {
+        nav("/Invoicing/List", {});
+        return t("inv_delete");
+      },
+    })
+  }
+
 
   function deleteItem(item?: TPricingsTableItem): void {
     setContent((old) => structuredClone(old)?.filter((x) => x.id !== item?.id));
@@ -636,7 +652,7 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
     </section>
     <Modal
-      size={'xs'}
+      size={'sm'}
       isOpen={isOpen}
       onClose={onClose}
     >
@@ -646,16 +662,21 @@ export default function ContextDetailsPage(): ReactNode {
             <ModalHeader className="flex flex-col gap-1">Alerta</ModalHeader>
             <ModalBody>
               <p>
-                Esta acción es definitiva, La factura será eliminada y el comprobante utilizado será colocado como disponible para su uso
+                Esta acción es definitiva, La factura será eliminada o anulada y el comprobante utilizado será colocado como disponible para su uso
               </p>
 
             </ModalBody>
             <ModalFooter>
-              <Button color="danger" variant="light" onPress={onClose}>
+              <Button color="default" variant="light" onPress={onClose}>
                 {t("Cancelar")}
               </Button>
-              <Button color="primary" onPress={deleteInvoice}>
-                {t("Aceptar")}
+
+              <Button color="warning" onPress={nullInvoice}>
+                {t("Anular factura")}
+              </Button>
+
+              <Button color="danger" onPress={deleteInvoice}>
+                {t("Eliminar factura")}
               </Button>
             </ModalFooter>
           </>

@@ -146,6 +146,20 @@ export async function deleteInvoiceDOP(id?: string): TIncType<TInvoice> {
   return response;
 }
 
+export async function nullInvoiceDOP(id?: string): TIncType<TInvoice> {
+
+  if (id === "new") return {};
+  const [response, error] = await appFetch<any>({
+    httpMethod: "DELETE",
+    uri: `Invoices/NullVoucher/${id}`,
+    body:  JSON.stringify({}),
+    extraHeaders: [{ "Content-Type": "application/json" }],
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+
 
 
 export async function updateInvoiceUS(data?: InvoiceFormType, id?: string): TIncType<TInvoice> {
