@@ -409,5 +409,8 @@
      "company_contact_document": "Documento del contacto",
      "create_company": "Crear empresa",
      "company_data": "Datos de la empresa",
-     "discount": "Descuento por porcentaje %"
+     "discount": "Descuento por porcentaje %",
+     "nulls": "NULLS",
+     "see_nulls": "Ver facturas anuladas",
+     "see_not_nulls": "Ver facturas no anuladas"
 }

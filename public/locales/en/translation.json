@@ -323,6 +323,9 @@
      "sell_price":"Sell price",
      "select_product":"Select product",
      "complete_the_form":"Complete the form",
-     "error_adding_product":"Error adding product"
+     "error_adding_product":"Error adding product",
+     "nulls":"NULLS",
+     "see_nulls":"See null invoices",
+     "see_not_nulls":"See not null invoices"
      
 }
