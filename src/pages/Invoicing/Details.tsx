@@ -320,7 +320,7 @@ export default function ContextDetailsPage(): ReactNode {
       },
       success: () => {
         nav("/Invoicing/List", {});
-        return t("inv_delete");
+        return t("factura anulada");
       },
     })
   }
