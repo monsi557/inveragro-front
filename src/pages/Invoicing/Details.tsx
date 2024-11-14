@@ -154,7 +154,7 @@ export default function ContextDetailsPage(): ReactNode {
     const response = await generateTicket(output, {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
-      suppliers_Id: 1,
+      suppliers_Id: user?.id ? Number(user?.id) : 1,
       currency_rate: 0,
       created_by_id: Number(invoiceData?.ClientId),
       total_ammount: invoiceData.total !== undefined ? parseFloat(invoiceData.total.replace(/[^0-9.-]+/g, "")) : 0,
