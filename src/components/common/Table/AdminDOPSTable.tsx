@@ -1,7 +1,7 @@
 import { type ReactNode, type Key, useMemo, useState, useCallback } from "react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { getDOPInvoices } from "@/api/dashboard";
-import { commonPrice, useTablePagination } from "@/utils";
+import { commonPrice, offsetHorario, useTablePagination } from "@/utils";
 import {
   Card,
   Table,
@@ -18,7 +18,7 @@ import {
 } from "@nextui-org/react";
 
 import type { GTableHeader, ICommonDetailTableProps, TInvoice } from "@/types";
-import { format } from "date-fns";
+import { addMinutes, format } from "date-fns";
 
 export default function DetailContextTable(props: ICommonDetailTableProps): ReactNode {
   // Props
@@ -99,7 +99,8 @@ export default function DetailContextTable(props: ICommonDetailTableProps): Reac
         return <p className="text-center">{item[columnKey]?.name}</p>;
 
       case "invoice_date":
-        return <p className="text-center"> {item[columnKey] ? format(new Date(item[columnKey]), 'dd/MM/yyyy') : ""}</p>;
+        const invoiceDate = addMinutes(new Date(item[columnKey]), offsetHorario)
+         return <p> {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
       case "total_ammount":
         return <p className="text-center">{item[columnKey] ? commonPrice(item[columnKey]) : "0"}</p>
       default:
