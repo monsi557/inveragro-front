@@ -205,7 +205,7 @@ console.log(voucher)
             <h4 className="text-xl font-medium leading-tight">{t("bill")}</h4>
           </CardHeader>
           <CardBody className="grid grid-cols-1 md:grid-cols-2 gap-4">        
-            {!isNew ? <Input
+            {<Input
 
               type="date"
               label={t("invoice_date")}
@@ -216,7 +216,7 @@ console.log(voucher)
               }}
               labelPlacement="outside"
               value={invoiceData?.invoice_date}
-            /> : ""}
+            /> }
             {/* <DatePicker className="max-w-[284px]"
                variant="bordered" 
                labelPlacement="outside"
