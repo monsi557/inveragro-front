@@ -211,6 +211,15 @@ export async function getInventory() {
   return response;
 }
 
+export async function getClientSelector(){
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: `Selectors/ClientList`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 
 
 

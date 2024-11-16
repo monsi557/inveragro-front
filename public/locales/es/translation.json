@@ -412,5 +412,6 @@
      "discount": "Descuento por porcentaje %",
      "nulls": "NULLS",
      "see_nulls": "Ver facturas anuladas",
-     "see_not_nulls": "Ver facturas no anuladas"
+     "see_not_nulls": "Ver facturas no anuladas",
+     "client":"Cliente"
 }

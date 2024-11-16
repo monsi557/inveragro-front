@@ -155,13 +155,13 @@ export default function CommonPrintableComponent(props: ICommonPrintable): React
     doc.text(`FECHA: ${props?.date}`, 105, 40);
     // doc.text("NCF: B0100000283", 105, 40);
 
-    doc.text("MIKROG INGENIERIA S.R.L", 15, 45);
+    doc.text("INVERAGRO", 15, 45);
     doc.text(`Nombre: ${props.employee?.first_name + " " + props?.employee?.last_name}`, 105, 45);
 
-    doc.text("RNC: 131389767", 15, 50);
+    doc.text("RNC: 130739692", 15, 50);
     doc.text(`Documento del Empleado: ${props.employee?.document}`, 105, 50);
 
-    doc.text("Calle 4ta No. 10 La Esperilla, Santo Domingo Oeste", 15, 55);
+    doc.text("C/Manuel Garcia Costa 150 Hato Nuevo Factoria KM. 22", 15, 55);
     doc.text(`Contacto: ${props.employee?.phone_number ? props.employee?.phone_number : ""}`, 105, 55);
 
     autoTable(doc, {

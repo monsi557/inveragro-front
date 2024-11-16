@@ -9,7 +9,7 @@ import { reportSales } from "@/api/invoicing";
 import SelectMonth from "@/components/common/SelectMonth";
 import SelectDay from "@/components/common/SelectDay";
 import SelectYear from "@/components/common/SelectYear";
-import { getProjecSelector } from "@/api/selector";
+import { getClientSelector, } from "@/api/selector";
 import { useQuery } from "@tanstack/react-query";
 import { addMinutes, format } from "date-fns";
 import { es } from 'date-fns/locale';
@@ -29,7 +29,8 @@ export default function App() {
     end_day: 1,
     end_mounth: 1,
     end_year: 3025,
-    project_id: undefined
+    project_id: undefined,
+    client_id: undefined
   });
   // Hooks
   const nav = useNavigate();
@@ -50,9 +51,14 @@ export default function App() {
   });
 
 
-  const { data: projects, isLoading: projectsLoading } = useQuery({
-    queryKey: ["select-projectSelector"],
-    queryFn: getProjecSelector,
+  // const { data: projects, isLoading: projectsLoading } = useQuery({
+  //   queryKey: ["select-projectSelector"],
+  //   queryFn: getProjecSelector,
+  // });
+
+  const { data: clients, isLoading: clientsLoading } = useQuery({
+    queryKey: ["select-clientSelector"],
+    queryFn: getClientSelector,
   });
 
 
@@ -68,7 +74,7 @@ export default function App() {
   };
 
   function rowClickHandler(k: Key) {
-    nav(`/Invoicing/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
+    nav(`/Invoicing/${JSON.stringify({ val: k })}`, { preventScrollReset: true });
   }
 
   const modalData = (data: TInvoice[]) => {
@@ -203,7 +209,8 @@ export default function App() {
     }
   }, []);
 
-  const projecto = queryValue?.project_id ? projects?.find((pj) => pj.id === Number(queryValue?.project_id)) : undefined
+  //const projecto = queryValue?.project_id ? projects?.find((pj) => pj.id === Number(queryValue?.project_id)) : undefined
+  const cliento = queryValue?.client_id ? clients?.find((pj: any) => pj.id === Number(queryValue?.client_id)) : undefined
   const columns: GTableHeader<TInvoice> = [
     { name: t("NCF"), uid: "voucher_id", },
     { name: t("client_name"), uid: "Client", },
@@ -223,7 +230,7 @@ export default function App() {
 
     </div>
     <div >
-      <Select
+      {/* <Select
 
         className=""
         variant="bordered"
@@ -234,6 +241,23 @@ export default function App() {
         items={projects ?? []}
         isLoading={projectsLoading}
         onChange={(e) => changeFilter("project_id", e.target.value)}
+      // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
+      // selectedKeys={[(projectId ?? 1).toString()]}
+      >
+
+        {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+      </Select> */}
+      <Select
+
+        className=""
+        variant="bordered"
+        label={t("client")}
+
+        labelPlacement="outside"
+        // errorMessage={formState.errors?.project_id?.message}
+        items={clients ?? []}
+        isLoading={clientsLoading}
+        onChange={(e) => changeFilter("client_id", e.target.value)}
       // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
       // selectedKeys={[(projectId ?? 1).toString()]}
       >
@@ -256,7 +280,7 @@ export default function App() {
     <Button color="primary" onPress={voidRefetch} className="my-4 mr-4" variant="ghost">
       {t("search")}
     </Button>
-    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets, project: projecto, total: total, name: 'Reporte_de_ventas' })} className="my-4" variant="ghost">
+    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets,  client: cliento, total: total, name: 'Reporte_de_ventas' })} className="my-4" variant="ghost">
       {t("print")}
     </Button>
     <Table

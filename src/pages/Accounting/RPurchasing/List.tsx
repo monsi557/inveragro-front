@@ -1,4 +1,4 @@
-import { Key, ReactNode, useCallback,  useMemo, useState } from "react";
+import { Key, ReactNode, useCallback, useMemo, useState } from "react";
 import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Select, SelectItem, Tooltip, useDisclosure, Spinner, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter } from "@nextui-org/react";
 
 
@@ -10,7 +10,7 @@ import SelectDay from "@/components/common/SelectDay";
 import SelectYear from "@/components/common/SelectYear";
 import { reportShopping } from "@/api/pucharshing";
 import { useQuery } from "@tanstack/react-query";
-import { getProjecSelector } from "@/api/selector";
+import { getClientSelector, } from "@/api/selector";
 import { addMinutes, format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { GTableHeader, TPucharshing } from "@/types";
@@ -29,10 +29,11 @@ export default function App() {
     end_day: 1,
     end_mounth: 1,
     end_year: 3025,
-    project_id: undefined
+    project_id: undefined,
+    client_id: undefined
   });
   // Hooks
- const nav = useNavigate();
+  const nav = useNavigate();
   const { t, } = useLang();
 
   // Internal State
@@ -41,14 +42,19 @@ export default function App() {
   const [showingItems,] = useState(10);
 
   // Queryed Hooks
-  const { flatData, refetch, isFetching} = useTablePagination<any>({
+  const { flatData, refetch, isFetching } = useTablePagination<any>({
     queryKey: ["PayrollCommonList", queryValue],
     queryCaller: (pageParam: number) => reportShopping(pageParam, queryValue),
   });
 
-  const { data: projects, isLoading: projectsLoading } = useQuery({
-    queryKey: ["select-projectSelector"],
-    queryFn: getProjecSelector,
+  // const { data: projects, isLoading: projectsLoading } = useQuery({
+  //   queryKey: ["select-projectSelector"],
+  //   queryFn: getProjecSelector,
+  // });
+
+  const { data: clients, isLoading: clientsLoading } = useQuery({
+    queryKey: ["select-clientSelector"],
+    queryFn: getClientSelector,
   });
 
   // Constants
@@ -72,7 +78,7 @@ export default function App() {
   };
 
   function rowClickHandler(k: Key) {
-    nav(`/Pucharshing/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
+    nav(`/Pucharshing/${JSON.stringify({ val: k })}`, { preventScrollReset: true });
   }
 
   const modalData = (data: TPucharshing[]) => {
@@ -125,14 +131,14 @@ export default function App() {
       case "Payment_type":
         return <p className="text-center">{item[columnKey]?.name}</p>;
 
-        case "create_time":
-          const createDate = addMinutes(new Date(item[columnKey]), offsetHorario)
-          return <p > {item[columnKey] ? format(createDate, 'dd/MM/yyyy') : ""}</p>;
-  
-  
-        case "invoice_date":
-          const invoiceDate = addMinutes(new Date(item[columnKey]), offsetHorario)
-          return <p > {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
+      case "create_time":
+        const createDate = addMinutes(new Date(item[columnKey]), offsetHorario)
+        return <p > {item[columnKey] ? format(createDate, 'dd/MM/yyyy') : ""}</p>;
+
+
+      case "invoice_date":
+        const invoiceDate = addMinutes(new Date(item[columnKey]), offsetHorario)
+        return <p > {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
       case "mounth":
         // console.log(item[columnKey])
         const nombreDelMes = format(new Date(2024, Number(item?.mounth), - 1, 1), 'MMMM', { locale: es });
@@ -182,7 +188,8 @@ export default function App() {
     }
   }, []);
 
-  const projecto = queryValue?.project_id ? projects?.find((pj) => pj.id === Number(queryValue?.project_id)) : undefined
+  //  const projecto = queryValue?.project_id ? projects?.find((pj) => pj.id === Number(queryValue?.project_id)) : undefined
+  const cliento = queryValue?.client_id ? clients?.find((pj: any) => pj.id === Number(queryValue?.client_id)) : undefined
 
   return (<>
     <div>
@@ -191,7 +198,7 @@ export default function App() {
     </div>
     <br />
     <div >
-      <Select
+      {/* <Select
 
         className=""
         variant="bordered"
@@ -202,6 +209,24 @@ export default function App() {
         items={projects ?? []}
         isLoading={projectsLoading}
         onChange={(e) => changeFilter("project_id", e.target.value)}
+      // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
+      // selectedKeys={[(projectId ?? 1).toString()]}
+      >
+
+        {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+      </Select> */}
+
+      <Select
+
+        className=""
+        variant="bordered"
+        label={t("client")}
+
+        labelPlacement="outside"
+        // errorMessage={formState.errors?.project_id?.message}
+        items={clients ?? []}
+        isLoading={clientsLoading}
+        onChange={(e) => changeFilter("client_id", e.target.value)}
       // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
       // selectedKeys={[(projectId ?? 1).toString()]}
       >
@@ -224,7 +249,7 @@ export default function App() {
     <Button color="primary" onPress={voidRefetch} className="my-4 mr-4" variant="ghost"  >
       {t("search")}
     </Button>
-    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets, project: projecto, total: total, name: 'Reporte_de_compra' })} className="my-4" variant="ghost">
+    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets, client: cliento, total: total, name: 'Reporte_de_compra' })} className="my-4" variant="ghost">
       {t("print")}
     </Button>
     <Table
@@ -307,10 +332,10 @@ export default function App() {
             </ModalBody>
             <ModalFooter>
               <Button color="danger" variant="light" onPress={onClose}>
-               {t("Cerrar")}
+                {t("Cerrar")}
               </Button>
             </ModalFooter>
-         
+
           </>
         )}
       </ModalContent>

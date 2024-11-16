@@ -326,6 +326,7 @@
      "error_adding_product":"Error adding product",
      "nulls":"NULLS",
      "see_nulls":"See null invoices",
-     "see_not_nulls":"See not null invoices"
+     "see_not_nulls":"See not null invoices",
+     "client":"Client"
      
 }
