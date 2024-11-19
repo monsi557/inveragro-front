@@ -311,7 +311,6 @@ export default function ContextListPage(): ReactNode {
       <p>{t("sw_nf")}</p>
     );
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
-
   return (
     <>
       <p className="text-3xl font-medium leading-tight">{t("invoicing")} <Button isIconOnly color={seeNulls ? "success":"warning"} variant="flat" onPress={() => setSeeNulls(!seeNulls)}>{!seeNulls ?<TrashSimple />  : <Check />}</Button></p>
@@ -339,7 +338,7 @@ export default function ContextListPage(): ReactNode {
                 </TableColumn>
               )}
             </TableHeader>
-            <TableBody items={!seeNulls ? items.filter((item) => item?.currency_type_id === 1) : items.filter((item) => item?.currency_type_id === 1 && item?.delete === true)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+            <TableBody items={!seeNulls ? items.filter((item) => item?.currency_type_id === 1 && item?.delete === false) : items.filter((item) => item?.currency_type_id === 1 && item?.delete === true)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
               {(item) => (
                 <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
               )}

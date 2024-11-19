@@ -648,6 +648,7 @@ export const generateInvoiceExcel = (data: any, date: string, printInfo: any, fi
   // Crear una hoja de trabajo (worksheet)
 
   let total = 0
+
   const worksheet = XLSX.utils.aoa_to_sheet([
     ['INVERAGRO', '', '', '', '', `Cliente: ${printInfo?.name ? printInfo?.name : ""}`],  // Fila para el título
     [`FECHA: ${date}`],
@@ -658,6 +659,7 @@ export const generateInvoiceExcel = (data: any, date: string, printInfo: any, fi
     ["RNC", t("NCF"), t("client_name"), t("invoice_date"), t("create_time"), t("Subtotal"), t("ITB 10%"), t("ITBIS"), t("total_ammount"),], // Fila para los encabezados de columnas de datos
     ...data.map((e: TInvoice) => {
       total = Number(e?.total_ammount) + total
+      console.log(e?.Client)
       return (
         [
           e?.Client?.document,
