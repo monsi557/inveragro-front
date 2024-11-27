@@ -58,7 +58,7 @@ export default function ContextListPage(): ReactNode {
 
   // Constants
   const columns: GTableHeader<TInvoice> = [
-    { name: t("Id"), uid: "id", },
+    // { name: t("Id"), uid: "id", },
     { name: t("NCF"), uid: "voucher_id", },
     { name: t("client_name"), uid: "Client", },
     { name: t("billing_type"), uid: "Billing_type", },
