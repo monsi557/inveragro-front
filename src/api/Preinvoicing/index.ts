@@ -9,7 +9,7 @@ export async function getAllInvoice(csr?: number, query?: string, range?:RangeVa
   const to = range?.end.year + "-" + range?.end.month + "-" + range?.end.day
   const [response, error] = await appFetch<IGPAP<TInvoice>>({
     httpMethod: "GET",
-    uri: `PreInvoices/Get?currPage=${csr}&name=${query}&from=${from}&to=${to}`,
+    uri: `PreInvoices/Get?currPage=${csr}&query=${query}&from=${from}&to=${to}`,
   });
   if (error) throw new Error(error.message);
   return response;
