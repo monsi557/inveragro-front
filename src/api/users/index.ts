@@ -1,4 +1,4 @@
-import { appFetch, parseFormData, queryfy } from "@/utils";
+import { appFetch, parseFormData } from "@/utils";
 
 import type { UserFormType } from "@/configs";
 import type { IGPAP, TDetailedUser, TIncType, TSMR, TUsers } from "@/types";
@@ -6,7 +6,7 @@ import type { IGPAP, TDetailedUser, TIncType, TSMR, TUsers } from "@/types";
 export async function getAllUsers(csr?: number, query?: string): TIncType<IGPAP<TUsers>> {
   const [response, error] = await appFetch<IGPAP<TUsers>>({
     httpMethod: "GET",
-    uri: `Users/Get?currPage=${csr}${queryfy(query)}`,
+    uri: `Users/Get?currPage=${csr}&name=${query}`,
   });
   if (error) throw new Error(error.message);
   return response;
