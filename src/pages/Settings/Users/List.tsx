@@ -119,7 +119,7 @@ export default function ContextListPage(): ReactNode {
             className="pt-1"
             variant="bordered"
             value={filterValue}
-            placeholder={t("sbid")}
+            placeholder={t("sbname")}
             labelPlacement="outside"
             onValueChange={onSearchChange}
             onClear={() => setFilterValue("")}
