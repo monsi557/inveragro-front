@@ -83,7 +83,7 @@ export default function ContextDetailsPage(): ReactNode {
     // Billing_data: content
   });
 
-  const date = format(addMinutes(new Date(), offsetHorario), 'dd/MM/yyyy')
+  const date = invoiceData?.invoice_date ? format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'dd/MM/yyyy') : format(new Date(), 'dd/MM/yyyy')
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
     {
