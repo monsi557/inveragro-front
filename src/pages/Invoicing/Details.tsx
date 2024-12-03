@@ -330,11 +330,13 @@ export default function ContextDetailsPage(): ReactNode {
 
 
   function deleteItem(item?: TPricingsTableItem): void {
+    if(!isNew) return
     setContent((old) => structuredClone(old)?.filter((x) => x.id !== item?.id));
   }
 
   function updateItemQty(value: any, item: any, property: string): void {
-    console.log(value)
+   if(!isNew) return
+
     const clone = structuredClone(content);
     const manipulatedIdx = clone.findIndex((x) => x.id === item);
     switch (property) {
@@ -372,7 +374,7 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   function handleAdd() {
-
+ if(!isNew) return
     setContent((old) => [
       ...old,
       {
