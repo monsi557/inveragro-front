@@ -83,7 +83,9 @@ export default function ContextDetailsPage(): ReactNode {
     // Billing_data: content
   });
 
-  const date = invoiceData?.invoice_date ? format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'dd/MM/yyyy') : format(new Date(), 'dd/MM/yyyy')
+ // const date = format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'dd/MM/yyyy') 
+  let newdate =  invoiceData.invoice_date ?  format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'MM/dd/yyyy'): new Date()
+
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
     {
@@ -169,7 +171,7 @@ export default function ContextDetailsPage(): ReactNode {
       invoice_items: res,
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
-      invoice_date: date,
+      invoice_date: newdate,
       project_id: Number.isNaN(Number(projectSelector)) ? null : Number(projectSelector),
       voucher_id: Number(voucher),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
@@ -216,6 +218,7 @@ export default function ContextDetailsPage(): ReactNode {
 
     // if (Number(invoiceData.billing_type_id) === 1 && (!invoiceData?.rnc || invoiceData.rnc === "")) return toast.error(t("select_rnc"))
 
+
     let updatedata: InvoiceFormType = {
       notes: "",
       client_Id: Number(invoiceData.ClientId),
@@ -233,7 +236,7 @@ export default function ContextDetailsPage(): ReactNode {
       invoice_items: content,
       indirect_costs: indirectCosts,
       credit: invoiceData?.credit,
-      invoice_date: date,
+      invoice_date: newdate,
       project_id: 1,
       voucher_id: Number(voucher),
       subtotal: invoiceData.subTotal ? setCommonPrice(invoiceData.subTotal) : 0,
