@@ -83,8 +83,8 @@ export default function ContextDetailsPage(): ReactNode {
     // Billing_data: content
   });
 
- // const date = format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'dd/MM/yyyy') 
-  let newdate =  invoiceData.invoice_date ?  format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'MM/dd/yyyy'): new Date()
+  // const date = format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'dd/MM/yyyy') 
+  let newdate = invoiceData.invoice_date ? format(addMinutes(new Date(invoiceData?.invoice_date), offsetHorario), 'MM/dd/yyyy') : new Date()
 
   const [errors, setErrors] = useState<object>([])
   const [indirectCosts, setIndirectCosts] = useState<any>(
@@ -330,12 +330,12 @@ export default function ContextDetailsPage(): ReactNode {
 
 
   function deleteItem(item?: TPricingsTableItem): void {
-    if(!isNew) return
+    if (!isNew) return
     setContent((old) => structuredClone(old)?.filter((x) => x.id !== item?.id));
   }
 
   function updateItemQty(value: any, item: any, property: string): void {
-   if(!isNew) return
+    if (!isNew) return
 
     const clone = structuredClone(content);
     const manipulatedIdx = clone.findIndex((x) => x.id === item);
@@ -374,7 +374,7 @@ export default function ContextDetailsPage(): ReactNode {
   }
 
   function handleAdd() {
- if(!isNew) return
+    if (!isNew) return
     setContent((old) => [
       ...old,
       {

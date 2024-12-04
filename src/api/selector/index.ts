@@ -1,6 +1,6 @@
 import { appFetch } from "@/utils";
 
-import type {  TAppRoute, TGIdNamePair, TIncType,  } from "@/types";
+import type { TAppRoute, TGIdNamePair, TIncType, } from "@/types";
 
 export async function GetSelectorUserType(): TIncType<Array<TGIdNamePair>> {
   const [response, err] = await appFetch<Array<TGIdNamePair>>({
@@ -128,13 +128,13 @@ export async function getEquipmentTypeSelector(): TIncType<Array<TGIdNamePair>> 
   return response;
 }
 
-  export async function getProvincesSelector(): TIncType<Array<TGIdNamePair>> {
-    const [response, err] = await appFetch<Array<TGIdNamePair>>({
-      httpMethod: "GET",
-      uri: "Selectors/Provinces",
-    });
-    if (err) throw new Error(err.message);
-    return response;
+export async function getProvincesSelector(): TIncType<Array<TGIdNamePair>> {
+  const [response, err] = await appFetch<Array<TGIdNamePair>>({
+    httpMethod: "GET",
+    uri: "Selectors/Provinces",
+  });
+  if (err) throw new Error(err.message);
+  return response;
 }
 
 export async function getProjectStatusSelector(): TIncType<Array<TGIdNamePair>> {
@@ -207,11 +207,11 @@ export async function getInventory() {
     httpMethod: "GET",
     uri: `Selectors/Inventory`,
   });
-  if (error) throw new Error(error.message);
+  if (error) return [];
   return response;
 }
 
-export async function getClientSelector(){
+export async function getClientSelector() {
   const [response, error] = await appFetch<any>({
     httpMethod: "GET",
     uri: `Selectors/ClientList`,
@@ -221,6 +221,25 @@ export async function getClientSelector(){
 }
 
 
+export async function getClientByCompanySelector(companyId?: any) {
+  console.log(companyId)
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: companyId ? `Selectors/ClientByCompanyList?id=${companyId}` : 'Selectors/ClientByCompanyList',
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
+
+export async function getClientServicesandProduct(id?: any) {
+  const [response, error] = await appFetch<any>({
+    httpMethod: "GET",
+    uri: id ? `Selectors/ClientInventorySelector?id=${id}` : `Selectors/Inventory`,
+  });
+  if (error) return [];
+  return response;
+}
 
 
 

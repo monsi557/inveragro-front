@@ -414,5 +414,11 @@
      "see_nulls": "Ver facturas anuladas",
      "see_not_nulls": "Ver facturas no anuladas",
      "client":"Cliente",
-     "rpword": "Recuperar contraseña"
+     "rpword": "Recuperar contraseña", 
+     "item": "Artículo",
+     "items": "Articulos",
+     "total_items": "Costo Total de articulos",
+     "quantity_items": "Cantidad de articulos",
+     "total_sale_item": "Venta total del articulo"
+     
 }

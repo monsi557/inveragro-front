@@ -1,4 +1,4 @@
-import { Key, ReactNode, useCallback, useMemo, useState } from "react";
+import { Key, ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Select, SelectItem, useDisclosure, ModalFooter, Modal, ModalContent, ModalHeader, ModalBody, Tooltip, Spinner } from "@nextui-org/react";
 
 
@@ -9,7 +9,7 @@ import { reportSales } from "@/api/invoicing";
 import SelectMonth from "@/components/common/SelectMonth";
 import SelectDay from "@/components/common/SelectDay";
 import SelectYear from "@/components/common/SelectYear";
-import { getClientSelector, } from "@/api/selector";
+import { getClientByCompanySelector, getClientServicesandProduct, getSelectorCompanyList, } from "@/api/selector";
 import { useQuery } from "@tanstack/react-query";
 import { addMinutes, format } from "date-fns";
 import { es } from 'date-fns/locale';
@@ -30,7 +30,9 @@ export default function App() {
     end_mounth: 1,
     end_year: 3025,
     project_id: undefined,
-    client_id: undefined
+    client_id: undefined,
+    company_id: undefined,
+    product_id: undefined
   });
   // Hooks
   const nav = useNavigate();
@@ -50,16 +52,25 @@ export default function App() {
     queryCaller: (pageParam: number) => reportSales(pageParam, queryValue),
   });
 
-
-  // const { data: projects, isLoading: projectsLoading } = useQuery({
-  //   queryKey: ["select-projectSelector"],
-  //   queryFn: getProjecSelector,
-  // });
-
-  const { data: clients, isLoading: clientsLoading } = useQuery({
-    queryKey: ["select-clientSelector"],
-    queryFn: getClientSelector,
+  const { data: company, isLoading: companyLoading } = useQuery({
+    queryKey: ["select-companySelector"],
+    queryFn: getSelectorCompanyList,
   });
+
+  const companyo = queryValue.company_id ? company?.find((pj: any) => pj.id === Number(queryValue?.company_id)) : undefined
+
+  const { data: clients, isLoading: clientsLoading, refetch: refechClient } = useQuery({
+    queryKey: [`Client-${companyo}`],
+    queryFn: () => getClientByCompanySelector(companyo?.id),
+  })
+
+  const cliento = queryValue?.client_id ? clients?.find((pj: any) => pj.id === Number(queryValue?.client_id)) : undefined
+
+
+  const { data: products, isLoading: productsLoading, refetch: refechProducts } = useQuery({
+    queryKey: [`select-productsSelector-${cliento}`],
+    queryFn: () => getClientServicesandProduct(cliento?.id) 
+  })
 
 
   // Constants
@@ -90,6 +101,15 @@ export default function App() {
   //   }
   // }, [tableData]);
 
+  useEffect(() => {
+    refechClient()
+  }, [companyo])
+
+  useEffect(() => {
+    refechProducts()
+  }, [cliento])
+
+
   function voidRefetch() {
     refetch();
     setPage(1);
@@ -113,6 +133,7 @@ export default function App() {
 
   const changeFilter = (propiedad: any, value: any) => {
     // Crear un nuevo objeto con la misma estructura pero con los valores actualizados
+
     const payloadata = {
       ...queryValue,
       [propiedad]: value
@@ -122,8 +143,9 @@ export default function App() {
 
 
   const renderCell = useCallback((item: any, columnKey: Key) => {
-
     switch (columnKey) {
+      case "Items":
+        return <p className="text-center">{item.Items}</p>
       case "Created_by":
         return <p className="text-center">{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
 
@@ -134,7 +156,7 @@ export default function App() {
         return <p className="text-center">{item[columnKey]?.name}</p>;
 
       case "Payment_type":
-        return <p className="text-center">{item[columnKey]?.name}</p>;
+        return <p className="text-center">{t(item[columnKey]?.name)}</p>;
 
       case "invoice_date":
         const invoiceDate = addMinutes(new Date(item[columnKey]), offsetHorario)
@@ -142,7 +164,6 @@ export default function App() {
         return <p className="text-center"> {item[columnKey] ? format(invoiceDate, 'dd/MM/yyyy') : ""}</p>;
 
       case "create_time":
-
         const fechaConOffset = addMinutes(item.create_time ? new Date(item?.create_time) : new Date(), offsetHorario)
         // @ts-ignore
         return <p> {item[columnKey] ? format(fechaConOffset, 'dd/MM/yyyy') : ""}</p>;
@@ -210,7 +231,6 @@ export default function App() {
   }, []);
 
   //const projecto = queryValue?.project_id ? projects?.find((pj) => pj.id === Number(queryValue?.project_id)) : undefined
-  const cliento = queryValue?.client_id ? clients?.find((pj: any) => pj.id === Number(queryValue?.client_id)) : undefined
   const columns: GTableHeader<TInvoice> = [
     { name: t("NCF"), uid: "voucher_id", },
     { name: t("client_name"), uid: "Client", },
@@ -226,44 +246,68 @@ export default function App() {
 
   return (<>
     <div>
-      <p className="text-xl font-medium leading-tight">{t("report_sales")}</p>
+      <p className="text-xl font-medium leading-tight">{t("report_sales")}
+      </p>
 
     </div>
     <div >
-      {/* <Select
 
-        className=""
-        variant="bordered"
-        label={t("projects")}
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
 
-        labelPlacement="outside"
-        // errorMessage={formState.errors?.project_id?.message}
-        items={projects ?? []}
-        isLoading={projectsLoading}
-        onChange={(e) => changeFilter("project_id", e.target.value)}
-      // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
-      // selectedKeys={[(projectId ?? 1).toString()]}
-      >
+        <Select
 
-        {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-      </Select> */}
-      <Select
+          className=""
+          variant="bordered"
+          label={t("company")}
 
-        className=""
-        variant="bordered"
-        label={t("client")}
+          labelPlacement="outside"
+          // errorMessage={formState.errors?.project_id?.message}
+          items={company ?? []}
+          isLoading={companyLoading}
+          onChange={(e) => { changeFilter("company_id", e.target.value) }}
+        // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
+        // selectedKeys={[(projectId ?? 1).toString()]}
+        >
+          {
+            (item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
 
-        labelPlacement="outside"
-        // errorMessage={formState.errors?.project_id?.message}
-        items={clients ?? []}
-        isLoading={clientsLoading}
-        onChange={(e) => changeFilter("client_id", e.target.value)}
-      // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
-      // selectedKeys={[(projectId ?? 1).toString()]}
-      >
+        </Select>
 
-        {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
-      </Select>
+        <Select
+
+          className=""
+          variant="bordered"
+          label={t("client")}
+
+          labelPlacement="outside"
+          // errorMessage={formState.errors?.project_id?.message}
+          items={clients ?? []}
+          isLoading={clientsLoading}
+          onChange={(e) => changeFilter("client_id", e.target.value)}
+        // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
+        // selectedKeys={[(projectId ?? 1).toString()]}
+        >
+
+          {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+        </Select>
+        <Select
+
+          className=""
+          variant="bordered"
+          label={t("item")}
+
+          labelPlacement="outside"
+          // errorMessage={formState.errors?.project_id?.message}
+          items={products ?? []}
+          isLoading={productsLoading}
+          onChange={(e) => changeFilter("product_id", e.target.value)}
+        // {...register("project_id", { onChange: ({ target: { value: v } }) => setSelectedProject(+v) })}
+        // selectedKeys={[(projectId ?? 1).toString()]}
+        >
+
+          {(item: any) => <SelectItem key={item.id}>{t(item.name)}</SelectItem>}
+        </Select>
+      </div>
       <section className="grid grid-cols-3 gap-3 my-3 ">
         <SelectDay label={t("start_day")} name="start_day" setValue={changeFilter} />
         <SelectMonth name="start_mounth" setValue={changeFilter} />
@@ -280,7 +324,15 @@ export default function App() {
     <Button color="primary" onPress={voidRefetch} className="my-4 mr-4" variant="ghost">
       {t("search")}
     </Button>
-    <Button color="success" onPress={() => printReport({ head: [[t("year"), t("month"), t("total")]], body: elemets,  client: cliento, total: total, name: 'Reporte_de_ventas' })} className="my-4" variant="ghost">
+    <Button color="success"
+      onPress={() => printReport({
+        head: [[t("year"), t("month"), t("total")]],
+        body: elemets,
+        client: cliento,
+        total: total,
+        name: t("report_sales")
+      })}
+      className="my-4" variant="ghost">
       {t("print")}
     </Button>
     <Table
@@ -306,13 +358,23 @@ export default function App() {
       <TableHeader>
         <TableColumn key="year">{t("year")}</TableColumn>
         <TableColumn key="mounth">{t("month")}</TableColumn>
-        <TableColumn key="total">{t("total")}</TableColumn>
-        <TableColumn key="actions">{t("Acción")}</TableColumn>
+        {
+          <TableColumn key="Items">{queryValue.product_id ? t("quantity_items") : ""}</TableColumn>
+        }
+        <TableColumn key="total">{queryValue.product_id ? t("total_sale_item") : t("total")}</TableColumn>
+        <TableColumn key="actions">{t("invoices")}</TableColumn>
       </TableHeader>
       <TableBody items={items}>
         {(item) => (
           <TableRow key={item.key}>
-            {(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}
+            {(columnKey) => {
+              if (columnKey === "Items") {
+
+                return <TableCell>{queryValue.product_id ? renderCell(item, columnKey) : ""}</TableCell>
+              }
+              return (<TableCell>{renderCell(item, columnKey)}</TableCell>)
+            }
+            }
           </TableRow>
         )}
       </TableBody>
@@ -324,7 +386,7 @@ export default function App() {
             <ModalHeader className="flex gap-1">
               <div>
                 <p>
-                  Facturas
+                  {t("invoices")}
                 </p>
                 <br />
                 <div className="flex gap-2">
