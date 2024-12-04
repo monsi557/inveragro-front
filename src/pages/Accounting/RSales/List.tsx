@@ -145,7 +145,7 @@ export default function App() {
   const renderCell = useCallback((item: any, columnKey: Key) => {
     switch (columnKey) {
       case "Items":
-        return <p className="text-center">{item.Items}</p>
+        return <p>{item.Items}</p>
       case "Created_by":
         return <p className="text-center">{item[columnKey]?.first_name + " " + item[columnKey]?.last_name}</p>;
 
