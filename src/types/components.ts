@@ -141,6 +141,15 @@ export interface ICommonDetailTableProps extends ITranslatableComponent {
   topContent?: any
 }
 
+export interface NullDetailTableProps extends ICommonDetailTableProps {
+  readonly?: boolean;
+  id?: string | number;
+  isDisabled?: boolean;
+  nav: NavigateFunction;
+  topContent?: any
+  range: any
+}
+
 export interface ICommonPrintable extends ITranslatableComponent { }
 
 export interface IBillingTableProps extends ITranslatableComponent {
@@ -158,12 +167,12 @@ export interface IBillingModalProps extends ITranslatableComponent {
   hasButton?: boolean;
   isFetching?: boolean;
   billData?: TActionCommonBillings;
-  voucher?:any
-  show?:any
-  setShow?:any
-  isItbis?:boolean;
+  voucher?: any
+  show?: any
+  setShow?: any
+  isItbis?: boolean;
   isItbisConstruction?: boolean
-  
+
 }
 
 export interface ITClientTableProps extends ITranslatableComponent {
@@ -199,7 +208,7 @@ export interface CommonSideCardProps<G> extends ITranslatableComponent {
   setProjectSelector?: any,
   methodpaySelector?: any,
   setMethodpaySelector?: any
-  setClientType?:any
+  setClientType?: any
 
 }
 
