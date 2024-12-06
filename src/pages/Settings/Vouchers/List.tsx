@@ -3,7 +3,7 @@ import { createBashVoucher, getAllBashVoucher } from "@/api/vouchers";
 import { IconDropdown } from "@/components";
 import { TBash } from "@/types";
 import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
-import { DateValue, parseDate } from "@internationalized/date";
+import { parseDate } from "@internationalized/date";
 import { Card, CardBody, CardHeader, Input, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Pagination, Button, Select, SelectItem, DatePicker } from "@nextui-org/react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
@@ -26,7 +26,7 @@ export default function ContextListPage(): ReactNode {
 
   const [end, setEnd] = useState('')
   const [voucherType, setVoucherType] = useState('')
-  const [date, setDate] = useState<DateValue>(parseDate("2024-04-04"));
+  const [date, setDate] = useState<any>(parseDate("2024-04-04"));
 
 
 

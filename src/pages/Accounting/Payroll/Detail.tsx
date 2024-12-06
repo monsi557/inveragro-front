@@ -8,7 +8,7 @@ import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalConten
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { DatePicker } from "@nextui-org/react";
-import { DateValue, parseDate } from "@internationalized/date";
+import { parseDate } from "@internationalized/date";
 
 
 
@@ -35,7 +35,7 @@ export default function ContextDetailsPage(): ReactNode {
   const [extraHour35, setExtraHour35] = useState(0)
   const [typecalc, setTypeCalc] = useState(false)
   const [selectProjects, setSelectedProject] = useState<Set<number>>(new Set([]));
-  const [date, setDate] = useState<DateValue>(parseDate("2024-04-04"));
+  const [date, setDate] = useState<any>(parseDate("2024-04-04"));
   const [employee, setEmployee] = useState<TEmployee>({
     id: 0,
     salary: 0,
