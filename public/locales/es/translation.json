@@ -419,6 +419,7 @@
      "items": "Articulos",
      "total_items": "Costo Total de articulos",
      "quantity_items": "Cantidad de articulos",
-     "total_sale_item": "Venta total del articulo"
+     "total_sale_item": "Venta total del articulo",
+      "noAccess": "Sin autorizacion"
      
 }

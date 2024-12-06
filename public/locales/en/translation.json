@@ -333,5 +333,6 @@
      "items": "Items",
      "total_items": "Total items cost",
      "quantity_items": "Quantity of items",
-     "total_sale_item": "Total sale of the item"
+     "total_sale_item": "Total sale of the item",
+     "noAccess": "Without authorization"
 }

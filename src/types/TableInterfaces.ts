@@ -201,7 +201,6 @@ export type TInvoice = {
   Project?: TProjects
   voucher_id?: number
   rnc?: string
-  delete?: boolean
 
 };
 

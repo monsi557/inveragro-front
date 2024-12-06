@@ -24,6 +24,17 @@ export async function getAllInvoiceUS(csr?: number, query?: string): TIncType<IG
   return response;
 }
 
+export async function getAllNull(csr?: number, query?: string, range?:RangeValue<any>): TIncType<IGPAP<TInvoice>> {
+  const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day
+  const to = range?.end.year + "-" + range?.end.month + "-" + range?.end.day
+  const [response, error] = await appFetch<IGPAP<TInvoice>>({
+    httpMethod: "GET",
+    uri: `Invoices/GetNulls?currPage=${csr}&name=${query}&from=${from}&to=${to}`,
+  });
+  if (error) throw new Error(error.message);
+  return response;
+}
+
 
 export async function getCreditInvoice(csr?: number, query?: string, order?:string): TIncType<IGPAP<TInvoice>> {
   const [response, error] = await appFetch<IGPAP<TInvoice>>({

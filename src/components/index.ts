@@ -19,6 +19,7 @@ export { default as DetailsUSDServicesTable } from "./common/Table/Details/Servi
 
 export { default as DetailsDOPInvoicingTable } from "./common/Table/Details/Invoicing/DOP.tsx";
 export { default as DetailsUSDInvoicingTable } from "./common/Table/Details/Invoicing/USD.tsx";
+export { default as DetailsNULLInvoicingTable } from "./common/Table/Details/Invoicing/NULL.tsx";
 
 export { default as DetailsDOPProductsTable } from "./common/Table/Details/Inventory/DOP.tsx";
 export { default as DetailsUSDProductsTable } from "./common/Table/Details/Inventory/USD.tsx";

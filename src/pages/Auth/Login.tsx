@@ -43,7 +43,7 @@ export default function LoginPage(): ReactNode {
             if (response) {
               setUser({ ...{ ...response, JWT: "" } });
               if (response.routes) {
-                nav(response.routes[0].Route.route, { replace: true, });
+                nav(response?.routes[0]?.Route?.route, { replace: true, });
               } else {
                 nav('/Home', { replace: true, });
               }

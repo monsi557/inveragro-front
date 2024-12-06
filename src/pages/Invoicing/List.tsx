@@ -1,9 +1,9 @@
 import { type ReactNode, type Key, useState, useMemo, useCallback } from "react";
-import { ArrowsClockwise, Check, MagnifyingGlass, Plus, TrashSimple } from "@phosphor-icons/react";
+import { ArrowsClockwise, MagnifyingGlass, Plus,  } from "@phosphor-icons/react";
 import { DropdownIconClasses, commonPrice, generateInvoiceExcel, offsetHorario, printTableinvoice, useLang, useTablePagination } from "@/utils";
 import { getAllInvoice } from "@/api/invoicing";
 import { useNavigate } from "react-router-dom";
-import { IconDropdown, DetailsUSDInvoicingTable } from "@/components";
+import { IconDropdown, DetailsUSDInvoicingTable, DetailsNULLInvoicingTable } from "@/components";
 import {
   Input,
   Table,
@@ -38,7 +38,6 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
-  const [seeNulls, setSeeNulls] = useState(false);
   const [range, setRange] = useState<RangeValue<any>>({
     start: parseDate("2024-04-01"),
     end: parseDate("2025-04-08"),
@@ -313,7 +312,7 @@ export default function ContextListPage(): ReactNode {
   }, [flatData, pages, page, showingItems, isFetching, changeLang]);
   return (
     <>
-      <p className="text-3xl font-medium leading-tight">{t("invoicing")} <Button isIconOnly color={seeNulls ? "success":"warning"} variant="flat" onPress={() => setSeeNulls(!seeNulls)}>{!seeNulls ?<TrashSimple />  : <Check />}</Button></p>
+      <p className="text-3xl font-medium leading-tight">{t("invoicing")}</p>
       <br />
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("DOP")}>
@@ -338,7 +337,7 @@ export default function ContextListPage(): ReactNode {
                 </TableColumn>
               )}
             </TableHeader>
-            <TableBody items={!seeNulls ? items.filter((item) => item?.currency_type_id === 1 && item?.delete === false) : items.filter((item) => item?.currency_type_id === 1 && item?.delete === true)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
+            <TableBody items={ items.filter((item) => item?.currency_type_id === 1)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
               {(item) => (
                 <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
               )}
@@ -353,29 +352,16 @@ export default function ContextListPage(): ReactNode {
             isDisabled={false}
             topContent={topContent}
           />
-          {/* <Table
-          isCompact
-          topContent={topContent}
-          topContentPlacement="outside"
-          bottomContent={bottomContent}
-          onRowAction={rowClickHandler}
-          bottomContentPlacement="outside"
-          aria-label="Invoice's Maintenance Table"
-          classNames={{ wrapper: "max-h-[382px]" }}
-        >
-          <TableHeader columns={columns}>
-            {(column) => (
-              <TableColumn key={column.uid} className={column.className}>
-                {column.name}
-              </TableColumn>
-            )}
-          </TableHeader>
-          <TableBody items={items.filter((item) => item?.currency_type_id === 2)} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_inv")}>
-            {(item) => (
-              <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
-            )}
-          </TableBody>
-        </Table> */}
+        </Tab>
+        <Tab key="NULL" title={t("NULLS")}>
+          <DetailsNULLInvoicingTable
+            t={t}
+            nav={nav}
+            changeLang={changeLang}
+            isDisabled={false}
+            topContent={topContent}
+            range={range}
+          />
         </Tab>
       </Tabs>
     </>
