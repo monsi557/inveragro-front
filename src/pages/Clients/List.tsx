@@ -229,7 +229,7 @@ export default function ContextListPage(): ReactNode {
         </TableHeader>
         <TableBody items={items} emptyContent={isFetching ? <Spinner color="primary" /> : t("nf_cnt")}>
           {(item) => (
-            <TableRow key={item.id}>{(columnKey) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
+            <TableRow key={item.id}>{(columnKey:any) => <TableCell>{renderCell(item, columnKey)}</TableCell>}</TableRow>
           )}
         </TableBody>
       </Table>
