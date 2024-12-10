@@ -1,7 +1,6 @@
 import loadable from "@loadable/component";
 
 import type { RouteObject } from "react-router-dom";
-import NotAccess from "./Resolvers/NoAccess.tsx";
 
 // Routes
 
@@ -107,7 +106,7 @@ export const AdminHomePageObject: RouteObject = {
 export const EmployeeHomePageObject: RouteObject = {
   path: "/Home",
   errorElement: <Error500 />,
-  element: <NotAccess />,
+  element: <AdminHomePage />,
 };
 
 export const TOTAL_APP_ROUTES: Array<RouteObject> = [

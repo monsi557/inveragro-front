@@ -42,11 +42,11 @@ export default function LoginPage(): ReactNode {
           setIsLoading((_) => {
             if (response) {
               setUser({ ...{ ...response, JWT: "" } });
-              if (response.routes) {
-                nav(response?.routes[0]?.Route?.route, { replace: true, });
-              } else {
+              // if (response.routes) {
+              //   nav(response?.routes[0]?.Route?.route, { replace: true, });
+              // } else {
                 nav('/Home', { replace: true, });
-              }
+              // }
             }
             return false;
           });
