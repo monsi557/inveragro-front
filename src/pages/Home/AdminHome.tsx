@@ -8,11 +8,13 @@ import { commonPrice, useLang } from "@/utils";
 import { AppWrapper } from "@/providers";
 import AdminDOPSTable from "@/components/common/Table/AdminDOPSTable";
 import { useNavigate } from "react-router-dom";
+import { useAppStore } from "@/configs";
 
 export default function HomePage(): ReactNode {
   const { t } = useLang();
   const nav = useNavigate();
   const [selectedTime, setSelectedItem] = useState<any>("All");
+  const user = useAppStore((s) => s.user);
 
   // Query-Hook
   const { data, isLoading, refetch } = useQuery({
@@ -46,9 +48,11 @@ export default function HomePage(): ReactNode {
             )}
           </Button>
         </div>
-      </section>
-      <section className="grid grid-cols-1 gap-4 py-4 md:grid-cols-4">
-        {/* <StatsCard
+      </section>{
+
+        user?.id === 1 || user?.id === 2 ?
+        <section className="grid grid-cols-1 gap-4 py-4 md:grid-cols-4">
+          {/* <StatsCard
           onClick={() => nav(`/Invoicing/List`, {
             
             preventScrollReset: true,
@@ -59,40 +63,40 @@ export default function HomePage(): ReactNode {
           note={t("ttrevUSDdesc")}
           ammount={commonPrice(data?.totalUSDAmmount?._sum.total_ammount ?? "")}
         /> */}
-        <StatsCard
-          onClick={() => nav(`/Invoicing/List`, {
-            
-            preventScrollReset: true,
-          })}
-          icon="money"
-          title={t("ttrevDOP")}
-          note={t("ttrevnDOP")}
-          isLoading={isLoading}
-          ammount={commonPrice(data?.totalDOPAmmount?._sum.total_ammount ?? "")}
-        />
-        <StatsCard
-          onClick={() => nav(`/Pucharshing/List`, {
-            
-            preventScrollReset: true,
-          })}
-          icon="money"
-          title={t("ttspenses") + " "+ "en"+ " "+ "Pesos"}
-          note={t("ttspensesall")}
-          isLoading={isLoading}
-          ammount={commonPrice(data?.totalspenses?._sum.total ?? "")}
-        />
+          <StatsCard
+            onClick={() => nav(`/Invoicing/List`, {
 
-        <StatsCard
-          onClick={() => nav(`/Pucharshing/List`, {
-            
-            preventScrollReset: true,
-          })}
-          icon="money"
-          title={t("ttspenses") + " "+ "en"+ " "+ "Dolares"}
-          note={t("ttspensesall")}
-          isLoading={isLoading}
-          ammount={commonPrice(data?.totalspensesUS?._sum.total ?? "")}
-        />
+              preventScrollReset: true,
+            })}
+            icon="money"
+            title={t("ttrevDOP")}
+            note={t("ttrevnDOP")}
+            isLoading={isLoading}
+            ammount={commonPrice(data?.totalDOPAmmount?._sum.total_ammount ?? "")}
+          />
+          <StatsCard
+            onClick={() => nav(`/Pucharshing/List`, {
+
+              preventScrollReset: true,
+            })}
+            icon="money"
+            title={t("ttspenses") + " " + "en" + " " + "Pesos"}
+            note={t("ttspensesall")}
+            isLoading={isLoading}
+            ammount={commonPrice(data?.totalspenses?._sum.total ?? "")}
+          />
+
+          <StatsCard
+            onClick={() => nav(`/Pucharshing/List`, {
+
+              preventScrollReset: true,
+            })}
+            icon="money"
+            title={t("ttspenses") + " " + "en" + " " + "Dolares"}
+            note={t("ttspensesall")}
+            isLoading={isLoading}
+            ammount={commonPrice(data?.totalspensesUS?._sum.total ?? "")}
+          />
           {/* <StatsCard
           onClick={() => nav(`/Settings/Employee`, {
             
@@ -115,8 +119,8 @@ export default function HomePage(): ReactNode {
           isLoading={isLoading}
           ammount={data?.totalProjects ?? ""}
         /> */}
-      </section>
-
+        </section>
+      : ""}
       <Tabs aria-label="Options" className="mt-4 border-foreground" variant="bordered">
         <Tab key="DOP" title={t("dop")}>
           <AdminDOPSTable t={t} nav={nav} />
