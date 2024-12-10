@@ -16,7 +16,6 @@ import {
   TableColumn,
   TableHeader,
   DateRangePicker,
-  RangeValue,
 } from "@nextui-org/react";
 
 import type { GTableHeader, TPayrolls } from "@/types";
@@ -34,7 +33,7 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
-  const [range, setRange] = useState<RangeValue<any>>({
+  const [range, setRange] = useState<any>({
     start: parseDate("2024-04-01"),
     end: parseDate("2025-04-08"),
   });

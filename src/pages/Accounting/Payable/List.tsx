@@ -276,8 +276,8 @@ export default function ContextListPage(): ReactNode {
               </DropdownTrigger>
               <DropdownMenu>
 
-                <DropdownItem onClick={() => rowClickHandler(Number(item?.id))}>{t("Ver Detalle")}</DropdownItem>
-                <DropdownItem onClick={(() => updatePayable(Number(item?.id)))} >{t("Colocar como pagada")}</DropdownItem>
+                <DropdownItem key={"Ver Detalle"} onClick={() => rowClickHandler(Number(item?.id))}>{t("Ver Detalle")}</DropdownItem>
+                <DropdownItem key={"Pagada"} onClick={() => updatePayable(Number(item?.id))} >{t("Colocar como pagada")}</DropdownItem>
               </DropdownMenu>
             </Dropdown>
           </div>

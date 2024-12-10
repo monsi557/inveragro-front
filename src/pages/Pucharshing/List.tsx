@@ -15,7 +15,6 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
-  RangeValue,
   Popover,
   PopoverTrigger,
   PopoverContent,
@@ -38,7 +37,7 @@ export default function ContextListPage(): ReactNode {
   const [filterValue, setFilterValue] = useState("");
   const [showingItems, setShowingItems] = useState(10);
   const [readyFetched, setReadyFetched] = useState<Array<number>>([]);
-  const [range, setRange] = useState<RangeValue<any>>({
+  const [range, setRange] = useState<any>({
     start: parseDate("2024-04-01"),
     end: parseDate("2025-04-08"),
   });
