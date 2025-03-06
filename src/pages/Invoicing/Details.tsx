@@ -1,7 +1,8 @@
 import { BillingTable, ClientCard, IsEditButton } from "@/components";
 import { commonPrice, defaultInvoiceData, offsetHorario, setCommonPrice, useActualContextID, useLang, } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Input, useDisclosure } from "@nextui-org/react";
 import { type ReactNode, useState, useEffect } from "react";
+import {  Modal,  ModalContent,  ModalHeader,  ModalBody,  ModalFooter} from "@heroui/modal";
 import { createInvoice, deleteInvoiceDOP, getUniqueInvoice, getUniqueInvoiceUS, nullInvoiceDOP, updateInvoice, updateInvoiceUS } from "@/api/invoicing";
 import { useQuery } from "@tanstack/react-query";
 import { InvoiceFormSchema, InvoiceFormType, useAppStore } from "@/configs";
