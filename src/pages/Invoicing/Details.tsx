@@ -657,7 +657,9 @@ export default function ContextDetailsPage(): ReactNode {
       </section>
     </section>
     <Modal
-      size={'sm'}
+      size="sm"
+      placement="top"
+      disableAnimation={true}
       isOpen={isOpen}
       onClose={onClose}
     >
