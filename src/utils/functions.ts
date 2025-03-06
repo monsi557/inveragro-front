@@ -301,7 +301,7 @@ export function getRouteName(route?: string): string {
  * @param cleanProps Props to be filtered out
  * @returns  Generified Obj
  */
-export function sanitize<G extends {}>(data: G, parser?: Function, cleanProps?: Array<string>): G {
+export function sanitize<G extends {}>(data: any, parser?: Function, cleanProps?: Array<string>): any {
   let parsedData = {};
   Object.entries<any>(data).forEach(([prop, value]) =>
     !(cleanProps ?? []).includes(prop) ? (parsedData = { ...parsedData, [prop]: value }) : null
