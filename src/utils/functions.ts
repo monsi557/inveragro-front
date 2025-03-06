@@ -303,7 +303,7 @@ export function getRouteName(route?: string): string {
  */
 export function sanitize<G extends {}>(data: G, parser?: Function, cleanProps?: Array<string>): G {
   let parsedData = {};
-  Object.entries<G>(data).forEach(([prop, value]) =>
+  Object.entries<any>(data).forEach(([prop, value]) =>
     !(cleanProps ?? []).includes(prop) ? (parsedData = { ...parsedData, [prop]: value }) : null
   );
   return parser ? parser(parsedData) : parsedData;
