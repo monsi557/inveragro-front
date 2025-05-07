@@ -9,7 +9,7 @@ import type { ReactElement } from "react";
 
 export default function UserMenu(props: IUserMenuProps): ReactElement {
   const { userData: { email, firstname, lastname, picture, } = defaultUser, logOut, changeLang, t } = props;
- // const { userData: { email, firstname, lastname, picture, id } = defaultUser, logOut, changeLang, t } = props;
+  // const { userData: { email, firstname, lastname, picture, id } = defaultUser, logOut, changeLang, t } = props;
   const { innerWidth } = useWindowSize();
   const { setTheme, theme } = useTheme();
   // const nav = useNavigate();
@@ -63,7 +63,7 @@ export default function UserMenu(props: IUserMenuProps): ReactElement {
 
         <DropdownItem
           key="change"
-          onClick={changeLang}
+          onClick={() => changeLang()}
           endContent={t && t("lang")}
           startContent={<GlobeHemisphereEast size={20} />}
         >

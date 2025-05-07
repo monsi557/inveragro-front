@@ -79,7 +79,7 @@ export interface INavbarProps extends ITranslatableComponent {
 
 export interface IUserMenuProps extends Pick<INavbarProps, "logOut" | "t"> {
   userData?: Omit<IUser, "role"> & { role: string };
-  changeLang?: MouseEventHandler<HTMLLIElement>;
+  changeLang?: any;
 }
 
 export interface IShowPToggleProps {
