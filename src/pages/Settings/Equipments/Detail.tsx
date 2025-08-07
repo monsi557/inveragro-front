@@ -2,7 +2,7 @@ import { getUniqueEquipmentDetail, createEquipmentType, updateEquipmentType } fr
 import { Input, IsEditButton, Textarea, DetailsEquipmentTipeTable } from "@/components";
 import { type EquipmentTypeFormType, EquipmentTypeFormSchema } from "@/configs";
 import { type ReactNode, useState, useEffect, useRef } from "react";
-import { Button, Card, CardBody } from "@nextui-org/react";
+import { Button, Card, CardBody } from "@heroui/react";
 import { useActualContextID, useLang } from "@/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";

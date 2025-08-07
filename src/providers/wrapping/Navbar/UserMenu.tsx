@@ -1,5 +1,5 @@
 import { SignOut, GlobeHemisphereEast, DotsThree, IdentificationBadge, Sun, Moon } from "@phosphor-icons/react";
-import { Avatar, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, User } from "@nextui-org/react";
+import { Avatar, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, User } from "@heroui/react";
 import { defaultUser, useWindowSize, capitalize } from "@/utils";
 import { useTheme } from "@/providers/ThemeProvider";
 // import { useNavigate } from "react-router-dom";

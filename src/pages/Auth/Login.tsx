@@ -1,5 +1,5 @@
 import { At, Password, PaperPlaneTilt, IdentificationBadge, UserSwitch } from "@phosphor-icons/react";
-import { Tab, Tabs, Card, Input, Image, Button, CardBody, CardHeader } from "@nextui-org/react";
+import { Tab, Tabs, Card, Input, Image, Button, CardBody, CardHeader } from "@heroui/react";
 import { type LoginFormType, useAppStore, LoginFormSchema } from "@/configs";
 import { type ReactNode, useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -92,11 +92,11 @@ export default function LoginPage(): ReactNode {
   return (
     <div className="relative flex min-h-screen">
       <div className={totalClass}>
-        <div className="fixed inset-0 transition-opacity duration-200 bg-black bg-opacity-70" />
+        <div className="fixed inset-0 transition-opacity duration-200 bg-opacity-70" />
         {/* Left Side */}
         <div className="flex-col w-full p-6 md:flex md:items-center md:justify-center sm:w-auto md:h-full xl:w-full md:p-10 lg:p-10 sm:rounded-lg md:rounded-none">
           <div className="w-full max-w-md space-y-8">
-            <Card className="max-w-full  shadow-2xl border-medium flex items-center transition-all">
+            <Card className="max-w-full  shadow-2xl  flex items-center transition-all">
               {/* Headers */}
               <CardHeader className="flex justify-center pt-4">
                 <div className="flex flex-col justify-center gap-1">

@@ -21,7 +21,7 @@ import {
   // TableColumn,
   // TableCell,
   // getKeyValue,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 
 import type { CommonSideCardProps, TClients } from "@/types";

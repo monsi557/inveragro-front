@@ -1,7 +1,7 @@
 import { type ReactNode, type MouseEvent, useRef, useState, useMemo } from "react";
 import { Navigate, ScrollRestoration, useNavigate } from "react-router-dom";
 import { filterUserSelect, removeCookie, useLang } from "@/utils";
-import { useDisclosure } from "@nextui-org/react";
+import { useDisclosure } from "@heroui/react";
 import { Sidebar, Navbar } from "./wrapping";
 import { useAppStore } from "@/configs";
 

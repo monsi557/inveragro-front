@@ -1,4 +1,4 @@
-import { BreadcrumbItem, Breadcrumbs } from "@nextui-org/react";
+import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { type ReactNode, useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { capitalize, useLang } from "@/utils";

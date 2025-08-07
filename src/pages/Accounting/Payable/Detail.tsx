@@ -4,7 +4,7 @@ import { IsEditButton, SearchEmployee } from "@/components";
 //import { useAppStore } from "@/configs";
 import { TEmployee } from "@/types";
 import { useActualContextID, useLang } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Input, Modal, ModalContent, ModalFooter, ModalHeader,  useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Input, Modal, ModalContent, ModalFooter, ModalHeader,  useDisclosure } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 

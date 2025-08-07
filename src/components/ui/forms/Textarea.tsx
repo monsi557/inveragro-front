@@ -1,6 +1,6 @@
 import { Controller, type FieldValues, type Path } from "react-hook-form";
 import { type ReactNode, type Ref, forwardRef } from "react";
-import { Textarea } from "@nextui-org/react";
+import { Textarea } from "@heroui/react";
 
 import type { IntegratedTextAreaProps } from "@/types";
 

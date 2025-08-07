@@ -1,4 +1,4 @@
-import { VisuallyHidden, useSwitch } from "@nextui-org/react";
+import { VisuallyHidden, useSwitch } from "@heroui/react";
 import { Eye, EyeSlash } from "@phosphor-icons/react";
 
 import type { MouseEventHandler, ReactElement } from "react";

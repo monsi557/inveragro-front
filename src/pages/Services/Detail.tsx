@@ -1,5 +1,5 @@
 import { IsEditButton, Input, Textarea, DetailsDOPServicesTable, DetailsUSDServicesTable } from "@/components";
-import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
+import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@heroui/react";
 import { createService, getServiceById, updateService } from "@/api/services";
 import { getCurrencyOptionsSelector, getPoolSelector, getServiceStatusSelector } from "@/api/selector";
 import { type ReactNode, useRef, useState, useEffect } from "react";
@@ -217,7 +217,7 @@ console.log("test")
                     {...register("status_id", { onChange: ({ target: { value: v } }) => setStatus(+v) })}
                   >
                     {(item) => (
-                      <SelectItem key={item.id} value={item.id}>
+                      <SelectItem key={item.id} textValue={item?.id ? String(item.id) : ""}>
                         {item.name}
                       </SelectItem>
                     )}
@@ -240,7 +240,7 @@ console.log("test")
                     {...register("Pool_id", { onChange: ({ target: { value: v } }) => setPoolValue(+v) })}
                   >
                     {(item) => (
-                      <SelectItem key={item.id} value={item.id}>
+                      <SelectItem key={item.id} textValue={item?.id ? String(item.id) : ""}>
                         {item.name}
                       </SelectItem>
                     )}
@@ -263,7 +263,7 @@ console.log("test")
                     {...register("currency_type_id", { onChange: ({ target: { value: v } }) => setCurrency(+v) })}
                   >
                     {(item) => (
-                      <SelectItem key={item.id} value={item.id}>
+                      <SelectItem key={item.id} textValue={item?.id ? String(item.id) : ""}>
                         {t(item.name)}
                       </SelectItem>
                     )}

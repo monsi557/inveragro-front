@@ -1,4 +1,4 @@
-import { Card, CardBody, Spinner } from "@nextui-org/react";
+import { Card, CardBody, Spinner } from "@heroui/react";
 import IconSetter from "@/components/common/IconSetter";
 
 import type { ReactElement } from "react";

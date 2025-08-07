@@ -1,4 +1,4 @@
-import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, Badge } from "@nextui-org/react";
+import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, Badge } from "@heroui/react";
 import { DropdownIconClasses } from "@/utils";
 import { Bell } from "@phosphor-icons/react";
 

@@ -4,7 +4,7 @@ import { IconDropdown } from "@/components";
 import { TBash } from "@/types";
 import { DropdownIconClasses, useLang, useTablePagination } from "@/utils";
 import { parseDate } from "@internationalized/date";
-import { Card, CardBody, CardHeader, Input, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Pagination, Button, Select, SelectItem, DatePicker } from "@nextui-org/react";
+import { Card, CardBody, CardHeader, Input, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Pagination, Button, Select, SelectItem, DatePicker } from "@heroui/react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Key, useCallback, useMemo, useState, type ReactNode } from "react";

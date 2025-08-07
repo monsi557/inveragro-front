@@ -1,5 +1,5 @@
 import  { Key, ReactNode, useCallback, useMemo, useState } from "react";
-import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell,  Button } from "@nextui-org/react";
+import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell,  Button } from "@heroui/react";
 
 
 import { useLang, useTablePagination } from "@/utils";

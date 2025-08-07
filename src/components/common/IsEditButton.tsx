@@ -1,5 +1,5 @@
 import { FloppyDiskBack, PencilSimpleLine } from "@phosphor-icons/react";
-import { Button } from "@nextui-org/react";
+import { Button } from "@heroui/react";
 
 import type { ReactNode } from "react";
 import type { IEditButtonProps } from "@/types";

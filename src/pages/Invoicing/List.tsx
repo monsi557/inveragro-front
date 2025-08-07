@@ -21,7 +21,7 @@ import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { GTableHeader, TInvoice } from "@/types";
 import { addMinutes, format } from "date-fns";

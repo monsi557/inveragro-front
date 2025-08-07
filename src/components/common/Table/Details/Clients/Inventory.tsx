@@ -1,6 +1,6 @@
 import { ICommonDetailTableProps } from "@/types";
 import { commonPrice } from "@/utils";
-import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue, Spinner } from "@nextui-org/react";
+import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue, Spinner } from "@heroui/react";
 
 
 export interface IClientInventory extends ICommonDetailTableProps {

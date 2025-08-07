@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 
 import type { ICommonPrintable } from "@/types";
-import { Button, Card, CardBody, CardHeader, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, Tooltip, getKeyValue, useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, Tooltip, getKeyValue, useDisclosure } from "@heroui/react";
 import { Printer } from "@phosphor-icons/react";
 import jsPDF from "jspdf";
 import 'jspdf-autotable'

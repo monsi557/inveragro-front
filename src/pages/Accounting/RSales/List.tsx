@@ -1,5 +1,5 @@
 import { Key, ReactNode, useCallback, useEffect, useMemo, useState } from "react";
-import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Select, SelectItem, useDisclosure, ModalFooter, Modal, ModalContent, ModalHeader, ModalBody, Tooltip, Spinner } from "@nextui-org/react";
+import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Select, SelectItem, useDisclosure, ModalFooter, Modal, ModalContent, ModalHeader, ModalBody, Tooltip, Spinner } from "@heroui/react";
 
 
 import { commonPrice, generateInvoiceExcel, offsetHorario, printReport, useLang, useTablePagination } from "@/utils";

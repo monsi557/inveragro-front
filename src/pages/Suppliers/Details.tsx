@@ -1,5 +1,5 @@
 import { IsEditButton, Input, DetailsDOPSuppliersTable, DetailsUSDSuppliersTable } from "@/components";
-import { Button, Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
+import { Button, Card, CardBody, Select, SelectItem, Tab, Tabs } from "@heroui/react";
 import { createSupplier, getSupplier, updateSupplier } from "@/api/suppliers";
 import { SupplierFormSchema, type SupplierFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";

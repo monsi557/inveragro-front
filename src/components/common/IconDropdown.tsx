@@ -1,4 +1,4 @@
-import { DropdownTrigger, DropdownMenu, DropdownItem, Dropdown, Button } from "@nextui-org/react";
+import { DropdownTrigger, DropdownMenu, DropdownItem, Dropdown, Button } from "@heroui/react";
 import { DotsThreeOutline } from "@phosphor-icons/react";
 
 import type { ISimpleIconDropDownProps } from "@/types";

@@ -1,6 +1,6 @@
 import { DetailsDOPProductsTable, DetailsUSDProductsTable, Input, IsEditButton, Textarea } from "@/components";
 import { createInventory, getUniqueInventory, updateInventory } from "@/api/inventory";
-import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
+import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@heroui/react";
 import { type InventoryFormType, InventoryFormSchema } from "@/configs";
 import { type ReactNode, useRef, useState, useEffect } from "react";
 import { getCurrencyOptionsSelector, getItemStatusSelector } from "@/api/selector";
@@ -269,7 +269,7 @@ export default function ContextDetailsPage(): ReactNode {
                   {...register("status_id", { onChange: ({ target: { value: v } }) => setStatus(+v) })}
                 >
                   {(item) => (
-                    <SelectItem key={item.id} value={item.id}>
+                    <SelectItem key={item.id} textValue={item?.id ? String(item.id): ""}>
                       {t(item.name)}
                     </SelectItem>
                   )}
@@ -310,7 +310,7 @@ export default function ContextDetailsPage(): ReactNode {
                   {...register("currency_type_id", { onChange: ({ target: { value: v } }) => setCurrency(+v) })}
                 >
                   {(item) => (
-                    <SelectItem key={item.id} value={item.id}>
+                    <SelectItem key={item.id} textValue={item?.id ? String(item.id): ""}>
                       {t(item.name)}
                     </SelectItem>
                   )}

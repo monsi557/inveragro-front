@@ -12,7 +12,7 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { GTableHeader, ITClientTableProps, TSuppliers } from "@/types";
 import { getAllSearchableSuppliers } from "@/api/suppliers";

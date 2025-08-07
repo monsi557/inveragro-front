@@ -3,7 +3,7 @@ import { type ReactNode, useState, useEffect, useRef } from "react";
 import { ProjectFormSchema, ProjectFormType } from "@/configs";
 import { useActualContextID, useLang } from "@/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
+import { Card, CardBody, Select, SelectItem, Tab, Tabs } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { DetailsDOPPSProjecsTable, DetailsDOPProjecsTable, DetailsUSDProjecsTable, Input, IsEditButton, Textarea } from "@/components";
 import { useForm } from "react-hook-form";

@@ -1,4 +1,4 @@
-import { Button, Card, CardBody, Select, SelectItem, Tab, Tabs } from "@nextui-org/react";
+import { Button, Card, CardBody, Select, SelectItem, Tab, Tabs } from "@heroui/react";
 import { createEmployee, getUniqueEmployee, updateEmployee } from "@/api/employee";
 import { EmployeeFormSchema, type EmployeeFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";

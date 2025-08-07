@@ -1,7 +1,7 @@
 import { getDashboardStadistics } from "@/api/dashboard";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { StatsCard } from "@/components";
-import { Button, Tab, Tabs } from "@nextui-org/react";
+import { Button, Tab, Tabs } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { commonPrice, useLang } from "@/utils";

@@ -1,6 +1,6 @@
 import { Controller, type FieldValues, type Path } from "react-hook-form";
 import { type ReactNode, type Ref, forwardRef } from "react";
-import { Input } from "@nextui-org/react";
+import { Input } from "@heroui/react";
 
 import type { IntegratedInputProps } from "@/types";
 

@@ -15,7 +15,7 @@ import {
   CardHeader,
   TableColumn,
   TableHeader,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { GTableHeader, ICommonDetailTableProps, TEquipment } from "@/types";
 

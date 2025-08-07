@@ -24,7 +24,7 @@ import {
   Checkbox,
   //CardHeader,
   CardBody,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { IBillingModalProps } from "@/types";
 import { ReactNode, useState } from "react";

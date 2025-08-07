@@ -3,7 +3,7 @@ import MobileSidebar from "./MobileSidebar.tsx";
 import SidebarItem from "./SidebarItem.tsx";
 import { NavLink } from "react-router-dom";
 // @ts-ignore
-import { Image } from "@nextui-org/react";
+import { Image } from "@heroui/react";
 
 import type { ISidebarProps } from "@/types";
 

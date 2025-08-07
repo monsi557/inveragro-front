@@ -1,5 +1,5 @@
 import type { IMenuOption, TActionCommonBillings, TGIdNamePair, TGIdVoucherPair, TMenuOptionChildrenProp, Theme } from "./common.ts";
-import type { InputProps, TextAreaProps } from "@nextui-org/react";
+import type { InputProps, TextAreaProps } from "@heroui/react";
 import type { TEmployee, TPayrolls, TPricingsTableItem } from "./TableInterfaces.ts";
 import type { Control, FieldValues } from "react-hook-form";
 import type { MouseEventHandler, ReactNode } from "react";

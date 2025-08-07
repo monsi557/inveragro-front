@@ -4,10 +4,10 @@ import { IsEditButton, SearchEmployee } from "@/components";
 //import { useAppStore } from "@/configs";
 import { TEmployee, TPayrolls } from "@/types";
 import { commonPrice, useActualContextID, useLang } from "@/utils";
-import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalContent, ModalFooter, ModalHeader, Select, SelectItem, useDisclosure } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Checkbox, Input, Modal, ModalContent, ModalFooter, ModalHeader, Select, SelectItem, useDisclosure } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
-import { DatePicker } from "@nextui-org/react";
+import { DatePicker } from "@heroui/react";
 import { parseDate } from "@internationalized/date";
 
 
@@ -327,7 +327,7 @@ export default function ContextDetailsPage(): ReactNode {
 
           >
             {!projectsLoading && projects ? projects.map((project: any) => (
-              <SelectItem key={project.id} value={project.value}>
+              <SelectItem key={project.id} textValue={project.value}>
                 {project.name}
               </SelectItem>
             )) : <SelectItem key={"1"}>

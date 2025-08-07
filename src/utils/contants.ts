@@ -1,6 +1,6 @@
 import UserHolder from "@/assets/defaults/base_user.avif";
 import { commonPrice } from "./functions.ts";
-
+import { Variants } from "framer-motion";
 import type { IMenuOption, IUser } from "@/types";
 
 export const HOST: string = import.meta.env.VITE_HOST_ROUTE ?? ("" as const);
@@ -122,7 +122,9 @@ export const AccordeonitemClasses = {
   trigger: "data-[hover=true]:bg-default-100 rounded-lg h-10 ",
 };
 
-export const slideVariants = {
+
+
+export const slideVariants: Variants = {
   initial: {
     scale: 0,
     opacity: 0,
@@ -134,7 +136,7 @@ export const slideVariants = {
     opacity: 1,
     transition: {
       duration: 0.5,
-      ease: [0.645, 0.045, 0.355, 1.0],
+      ease: [0.645, 0.045, 0.355, 1.0] as any,
     },
   },
   upExit: {

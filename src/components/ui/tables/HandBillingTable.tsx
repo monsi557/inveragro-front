@@ -1,5 +1,5 @@
-import { Button, Input, Select, SelectItem, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@nextui-org/react";
-import { type MouseEventHandler, type ReactNode, type Key, useCallback, useMemo, useEffect, useState, } from "react";
+import { Button, Input, Select, SelectItem, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@heroui/react";
+import { type ReactNode, type Key, useCallback, useMemo, useEffect, useState, } from "react";
 import { Plus, XCircle } from "@phosphor-icons/react";
 import { commonPrice } from "@/utils";
 
@@ -90,7 +90,7 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
             >
               {items.map((e: any) => {
                 return (
-                  <SelectItem key={e.id} value={e} >
+                  <SelectItem key={e.id} >
                     {e.name}
                   </SelectItem>
                 )
@@ -166,7 +166,8 @@ export default function HandBillingTable(props: IBillingTableProps): ReactNode {
           size="md"
           variant="ghost"
           color="primary"
-          onClick={handleAdd as MouseEventHandler<HTMLButtonElement>}
+          onPress={() => handleAdd && handleAdd()}
+        
         >
           {t("add")}
           <Plus size={20} />

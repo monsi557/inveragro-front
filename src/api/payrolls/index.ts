@@ -1,7 +1,7 @@
 import { appFetch} from "@/utils";
 
 import type { IGPAP, TIncType, TPayrolls, TSMR } from "@/types";
-import { RangeValue } from "@nextui-org/react";
+import { RangeValue } from "@heroui/react";
 
 export async function getAllPayrolls(csr?: number, query?: string, range?:RangeValue<any>): TIncType<IGPAP<TPayrolls>> {
   const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day

@@ -2,7 +2,7 @@ import { appFetch, queryfy } from "@/utils";
 
 import type { IGPAP, TIncType, TInvoice } from "@/types";
 import { InvoiceFormType, } from "@/configs";
-import { RangeValue } from "@nextui-org/react";
+import { RangeValue } from "@heroui/react";
 
 export async function getAllInvoice(csr?: number, query?: string, range?:RangeValue<any>): TIncType<IGPAP<TInvoice>> {
   const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day

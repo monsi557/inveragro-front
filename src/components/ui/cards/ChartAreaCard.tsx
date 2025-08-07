@@ -1,4 +1,4 @@
-import { Card, CardBody } from "@nextui-org/react";
+import { Card, CardBody } from "@heroui/react";
 import AreaChart from "../charts/Area";
 
 import type { ReactNode } from "react";

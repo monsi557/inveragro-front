@@ -1,6 +1,6 @@
 import AppBreadcrumb from "./AppBreadcrumb.tsx";
 import { List } from "@phosphor-icons/react";
-import { Button } from "@nextui-org/react";
+import { Button } from "@heroui/react";
 import UserMenu from "./UserMenu.tsx";
 
 import type { MouseEventHandler, ReactElement } from "react";

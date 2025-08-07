@@ -16,7 +16,7 @@ import {
   TableColumn,
   TableHeader,
   TableRow,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 
 export default function DetailContextTable(props: ICommonDetailTableProps): ReactNode {

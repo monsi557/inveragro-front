@@ -23,7 +23,7 @@ import {
   DropdownItem,
   Select,
   SelectItem,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { addMinutes, format } from 'date-fns';
 
 import type { GTableHeader, TInvoice } from "@/types";
@@ -105,12 +105,12 @@ export default function ContextListPage(): ReactNode {
 
 
   function rowClickHandler(k: Key) {
-    nav(`/Invoicing/${JSON.stringify({ val: k })}`, {  preventScrollReset: true });
+    nav(`/Invoicing/${JSON.stringify({ val: k })}`, { preventScrollReset: true });
   }
 
   function goCreate() {
     nav(`/Invoicing/${JSON.stringify({ val: "new" })}`, {
-      
+
       preventScrollReset: true,
     });
   }
@@ -191,10 +191,10 @@ export default function ContextListPage(): ReactNode {
                 startContent={<FunnelSimple />}
                 onChange={handleSelectionChange}
               >
-                <SelectItem value="date_asc" key={"date_asc"}>Fecha asc</SelectItem>
-                <SelectItem value="date_desc" key={"date_desc"}>Fecha desc</SelectItem>
-                <SelectItem value="voucher_asc" key={"voucher_asc"}>NCF asc</SelectItem>
-                <SelectItem value="voucher_desc" key={"voucher_desc"}>NCF desc</SelectItem>
+                <SelectItem key={"date_asc"}>Fecha asc</SelectItem>
+                <SelectItem key={"date_desc"}>Fecha desc</SelectItem>
+                <SelectItem key={"voucher_asc"}>NCF asc</SelectItem>
+                <SelectItem key={"voucher_desc"}>NCF desc</SelectItem>
 
               </Select>
               <Button variant="ghost" color="primary" className="w-[100px]  text-right" endContent={<ArrowsClockwise />} onPress={voidRefetch}>Buscar</Button>
@@ -208,7 +208,7 @@ export default function ContextListPage(): ReactNode {
           })}
 
             variant="ghost">
-         PDF
+            PDF
           </Button>
           <Button color="default" onPress={handleDownload}
 

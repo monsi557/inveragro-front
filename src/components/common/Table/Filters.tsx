@@ -1,4 +1,4 @@
-import { Badge, Button, Popover, PopoverContent, PopoverTrigger } from "@nextui-org/react";
+import { Badge, Button, Popover, PopoverContent, PopoverTrigger } from "@heroui/react";
 import { FunnelSimple } from "@phosphor-icons/react";
 
 import type { ReactNode } from "react";

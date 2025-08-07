@@ -11,7 +11,7 @@ import {
     useDisclosure,
 
 
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { TSuppliers } from "@/types";
 import SupplierSearchTable from "../tables/SupplierSearchDataTable";

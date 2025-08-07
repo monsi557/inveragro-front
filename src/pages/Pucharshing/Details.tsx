@@ -1,5 +1,5 @@
 import { IsEditButton, } from "@/components";
-import { Button, Card, CardBody, CardHeader, Checkbox, Input, Select, SelectItem } from "@nextui-org/react";
+import { Button, Card, CardBody, CardHeader, Checkbox, Input, Select, SelectItem } from "@heroui/react";
 import { PurchaseFormSchema, PurchaseFormType, } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
 
@@ -320,16 +320,16 @@ export default function ContextDetailsPage(): ReactNode {
             // errorMessage={errors?.method_type_id}
             selectedKeys={methodpaySelector ? String(methodpaySelector) : ""}
           >
-            <SelectItem key={1} value={1}>
+            <SelectItem key={1} textValue={"1"}>
               Efectivo
             </SelectItem>
-            <SelectItem key={2} value={2}>
+            <SelectItem key={2} textValue={"2"}>
               Transferencia
             </SelectItem>
-            <SelectItem key={3} value={3}>
+            <SelectItem key={3} textValue={"3"}>
               Ck
             </SelectItem>
-            <SelectItem key={4} value={4}>
+            <SelectItem key={4} textValue={"4"}>
               Tarjeta de credito
             </SelectItem>
 

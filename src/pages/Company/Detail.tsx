@@ -3,7 +3,7 @@ import {
   //DetailsUSDClientsTable, 
 
 } from "@/components";
-import {   Button, Card, CardBody,} from "@nextui-org/react";
+import {   Button, Card, CardBody,} from "@heroui/react";
 
 import {  CompanyFormSchema, CompanyFormType} from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";

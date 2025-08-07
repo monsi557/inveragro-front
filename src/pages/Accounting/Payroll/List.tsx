@@ -16,7 +16,7 @@ import {
   TableColumn,
   TableHeader,
   DateRangePicker,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { GTableHeader, TPayrolls } from "@/types";
 import { parseDate } from "@internationalized/date";

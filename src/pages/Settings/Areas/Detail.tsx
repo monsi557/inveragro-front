@@ -4,7 +4,7 @@ import { type AreaFromType, AreaFormSchema } from "@/configs";
 import { DetailsAreaTable, Input, IsEditButton, Textarea } from "@/components";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useActualContextID, useLang } from "@/utils";
-import { Card, CardBody } from "@nextui-org/react";
+import { Card, CardBody } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";

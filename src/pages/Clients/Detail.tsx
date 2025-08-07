@@ -3,7 +3,7 @@ import {
   //DetailsUSDClientsTable, 
   DetailsClientInventoryTable
 } from "@/components";
-import { Input as NextuiInput, Autocomplete, AutocompleteItem, Button, Card, CardBody, CardHeader, Select, SelectItem, Tab, Tabs, Checkbox } from "@nextui-org/react";
+import { Input as NextuiInput, Autocomplete, AutocompleteItem, Button, Card, CardBody, CardHeader, Select, SelectItem, Tab, Tabs, Checkbox } from "@heroui/react";
 import { addInventory, createClient, deleteInventory, getClient, getClientInventory, updateClient, updateInventory } from "@/api/clients";
 import { ClientFormSchema, type ClientFormType } from "@/configs";
 import { type ReactNode, useState, useRef, useEffect } from "react";
@@ -507,16 +507,16 @@ export default function ContextDetailsPage(): ReactNode {
                 },
               })}
             >
-              <SelectItem key={1} value={1}>
+              <SelectItem key={1} textValue={"1"}>
                 Efectivo
               </SelectItem>
-              <SelectItem key={2} value={2}>
+              <SelectItem key={2} textValue={"2"}>
                 Transferencia
               </SelectItem>
-              <SelectItem key={3} value={3}>
+              <SelectItem key={3} textValue={"3"}>
                 Ck
               </SelectItem>
-              <SelectItem key={4} value={4}>
+              <SelectItem key={4} textValue={"4"}>
                 Tarjeta de credito
               </SelectItem>
             </Select>

@@ -1,4 +1,4 @@
-import { Select, SelectItem } from '@nextui-org/react'
+import { Select, SelectItem } from '@heroui/react'
 import { t } from 'i18next'
 
 // Definir la interfaz Year para especificar el tipo de los objetos en el array

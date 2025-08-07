@@ -2,7 +2,7 @@ import { appFetch, sanitize } from "@/utils";
 
 import type { IGPAP, TIncType, TPucharshing, TSMR } from "@/types";
 import { PurchaseFormType } from "@/configs";
-import { RangeValue } from "@nextui-org/react";
+import { RangeValue } from "@heroui/react";
 
 export async function getAllPucharshing(csr?: number, query?: string , range?:RangeValue<any>): TIncType<IGPAP<TPucharshing>> {
   const from = range?.start.year + "-" + range?.start.month + "-" + range?.start.day

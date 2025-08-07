@@ -13,7 +13,7 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { GTableHeader, ICommonDetailTableProps, TInvoice } from "@/types";
 import { getAllInvoiceUS } from "@/api/invoicing";

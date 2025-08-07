@@ -1,4 +1,4 @@
-import { Button, Card, CardBody, Select, SelectItem, Input as NInput} from "@nextui-org/react";
+import { Button, Card, CardBody, Select, SelectItem, Input as NInput} from "@heroui/react";
 import { DetailsEquipmentTable, Input, IsEditButton, SearchEmployee } from "@/components";
 import { createEquipment, getUniqueEquipment, updateEquipment } from "@/api/equipment";
 import { EquipmentFormSchema, type EquipmentFormType } from "@/configs";
@@ -405,7 +405,7 @@ export default function ContextDetailsPage(): ReactNode {
 
               >
                 {!projectsLoading && projects ? projects.map((project: any) => (
-                  <SelectItem key={project.id} value={project.value}>
+                  <SelectItem key={project.id} textValue={project.value}>
                     {project.name}
                   </SelectItem>
                 )) : <SelectItem key={"1"}>

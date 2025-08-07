@@ -14,7 +14,7 @@ import {
   Pagination,
   TableColumn,
   TableHeader,
-} from "@nextui-org/react";
+} from "@heroui/react";
 
 import type { GTableHeader, TCompany } from "@/types";
 import { getAllCompanys } from "@/api/companys";

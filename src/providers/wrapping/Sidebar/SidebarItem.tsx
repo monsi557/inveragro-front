@@ -1,7 +1,7 @@
 import { CaretDown, CaretUp } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { WrapperIconSetter } from "@/components";
-import { Tooltip } from "@nextui-org/react";
+import { Tooltip } from "@heroui/react";
 import { Link } from "react-router-dom";
 
 import type { ISideBarItemProps } from "@/types";

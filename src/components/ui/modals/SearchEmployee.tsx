@@ -1,4 +1,4 @@
-import { Button, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@nextui-org/react";
+import { Button, Modal, ModalContent, ModalFooter, ModalHeader, useDisclosure } from "@heroui/react";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 import { type ReactElement } from "react";
 

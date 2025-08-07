@@ -18,7 +18,7 @@ import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "@nextui-org/react";
+} from "@heroui/react";
 import { DateRangePicker } from "@nextui-org/date-picker";
 
 

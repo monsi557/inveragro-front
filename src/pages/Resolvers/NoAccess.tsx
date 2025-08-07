@@ -1,5 +1,5 @@
 import { type To, useNavigate} from "react-router-dom";
-import { Button } from "@nextui-org/react";
+import { Button } from "@heroui/react";
 import { useLang } from "@/utils";
 
 import type { ReactNode } from "react";
