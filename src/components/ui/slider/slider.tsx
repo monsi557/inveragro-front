@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { cn, slideVariants } from "@/utils";
+import { cn, } from "@/utils";
 
 import type { ImageSliderProps } from "@/types";
 
@@ -76,7 +76,7 @@ export default function ImageSlider(props: ImageSliderProps) {
             initial="initial"
             animate="visible"
             key={currentIndex}
-            variants={slideVariants}
+           // variants={slideVariants}
             src={loadedImages[currentIndex]}
             exit={direction === "up" ? "upExit" : "downExit"}
             className="absolute inset-0 object-cover object-center w-full h-full image"
